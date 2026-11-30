@@ -88,9 +88,9 @@ export const TOURS = {
   ],
   sports: [
     { say: ['第一次打開，先選你看的運動。', 'First time in: pick the sports you watch.'] },
-    { tap: '.sport-grid > :nth-child(1)', say: ['先選最常看的運動', 'First the sport you watch most'] },
-    { tap: '.sport-grid > :nth-child(2)', say: ['再選一個：數字就是先後', 'Then another: the number is the order'] },
-    { tap: '.sport-grid > :nth-child(3)', say: ['想看的都選上', 'Pick every one you watch'] },
+    { tap: '.sport-list > :nth-child(1) > .sp-row', say: ['先選最常看的運動', 'First the sport you watch most'] },
+    { tap: '.sport-list > :nth-child(2) > .sp-row', say: ['再選一個：數字就是先後', 'Then another: the number is the order'] },
+    { tap: '.sport-list > :nth-child(3) > .sp-row', say: ['想看的都選上', 'Pick every one you watch'] },
     { tap: '.sp-done', wait: 6000, say: ['選好了：今天在台灣看得到的比賽，放在一起', 'Done: today’s games you can watch in Taiwan, together'] },
     { tap: 'button.event-row:not(.wide)', wait: 5000, say: ['點一場比賽', 'Tap a game'] },
     { tap: '.match-tabs .q-seg button:last-child', wait: 3000, say: ['兩隊在聯賽排第幾', 'Where both sides stand in the league'] },

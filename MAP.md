@@ -89,7 +89,9 @@ the tree as it stands.
   with look=true (Orbit-Core `ops.js` `startShowcaseLook`; GitHub's own hourly timer ran 2 or 3 of 14 a day) and it looks
   (`scripts/demo/stale.mjs`) and records again once an app's main or the kit is newer than what the live demos were recorded
   from (`_demo/heads.json`, written by `refresh.mjs`; 11-21); a tour step that no
-  longer matches the app (`lib/demos.mjs` `TOURS`) shows as that demo's warning in the deploy.
+  longer matches the app (`lib/demos.mjs` `TOURS`) shows as that demo's warning in the deploy, and `heads.json`'s
+  `failing` keeps since when: a demo failing a whole day reaches Jay's alert mail (Orbit-Core `tools/free-watch.mjs`;
+  Sports had failed unseen 11-26 to 11-30 after its first screen changed).
 - **The numbers refresh by themselves.** The deploy runs on every push and daily at 10:17 Taipei.
   It clones every family repo and recounts commits, lines, tests and days with `scripts/stats.mjs`.
   Nothing in the pages is typed in.
