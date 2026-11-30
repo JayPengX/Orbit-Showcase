@@ -12,7 +12,7 @@ const n = (id, icon, title, line, more = {}) => ({ id, icon, title, line, ...mor
 const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣看得到的比賽：比分、賽程、哪一台在播', 'Games you can watch in Taiwan: scores, schedules, which channel'], {
   app: 'match',
   p: ['比賽資訊散在十幾個網站，而且很多比賽台灣根本看不到。', 'Game info is spread over a dozen sites, and many games can’t even be watched in Taiwan.'],
-  i: ['只放愛爾達和 Apple TV 有轉播的聯賽，比分、排名、轉播台放在同一個地方，還幫你排好今晚要看哪幾場；「轉播」列出每天在台灣播的比賽，今天打完的附上比分，點一下就打開愛爾達或 Apple TV（還沒開始的開節目表）。', 'Only leagues on ELTA or Apple TV here, with scores, tables and channels in one place, plus a plan for tonight; On TV lists each day’s games shown in Taiwan, today’s finished ones with their scores, and a tap opens ELTA or Apple TV (its timetable for a game still to come).'],
+  i: ['以台灣看得到的聯賽為主：愛爾達、Apple TV，還有 TPBL 每一場的 YouTube 直播；西甲和 NFL 台灣沒有轉播，一樣有比分、排名和賽程。比分、排名、轉播台放在同一個地方，還幫你排好今晚要看哪幾場；「轉播」列出每天在台灣播的比賽，今天打完的附上比分，點一下就打開播的地方（還沒開始的開節目表）。', 'Built around what you can watch in Taiwan: ELTA, Apple TV, and every TPBL game live on YouTube; LaLiga and the NFL, not shown here, still get scores, tables and games. Scores, tables and channels in one place, plus a plan for tonight; On TV lists each day’s games shown in Taiwan, today’s finished ones with their scores, and a tap opens where it’s on (its timetable for a game still to come).'],
   r: ['打開就知道現在有什麼好看、在哪一台。', 'Open it and you know what’s worth watching and where.'],
   kids: [
     n('sports-ai', 'ai', ['問比賽', 'Ask about your teams'], ['AI 從 App 讀到的表裡挑', 'AI picks from the tables the app read'], {
@@ -129,7 +129,7 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
       links: ['fast-morph', 'cheap-speeds']
     }),
     n('sports-data', 'tv', ['資料從哪裡來', 'Where the data comes from'], ['十幾個來源', 'A dozen sources'], {
-      tech: ['ESPN（比分、球員、排名）、MLB 官方、中華職棒官網和 TheSportsDB、F1 即時計時、Jolpica（F1 歷史）、FotMob、愛爾達節目表、NBA.com 愛爾達轉播表、Apple TV、YouTube 精華、RotoWire。全部經過雲端代理。', 'ESPN (scores, players, tables), MLB, CPBL’s site and TheSportsDB, F1 live timing, Jolpica (F1 history), FotMob, ELTA’s guide, NBA.com’s ELTA list, Apple TV, YouTube highlights, RotoWire. All through the cloud proxy.'],
+      tech: ['ESPN（比分、球員、排名）、MLB 官方、中華職棒官網和 TheSportsDB、TPBL 官網、F1 即時計時、Jolpica（F1 歷史）、FotMob、愛爾達節目表、NBA.com 愛爾達轉播表、Apple TV、YouTube 精華、RotoWire。全部經過雲端代理。', 'ESPN (scores, players, tables), MLB, CPBL’s site and TheSportsDB, TPBL’s site, F1 live timing, Jolpica (F1 history), FotMob, ELTA’s guide, NBA.com’s ELTA list, Apple TV, YouTube highlights, RotoWire. All through the cloud proxy.'],
       links: ['cloud-proxy', 'store-r2']
     }),
     n('sports-calls', 'pencil', ['Jay 的決定', 'Jay’s calls'], ['像真的觀眾一樣想', 'Thinking like a real viewer'], {
@@ -206,9 +206,9 @@ const transit = n('transit', 'bus', ['Orbit Transit', 'Orbit Transit'], ['全台
           tech: ['lib/aboard.mjs（trainAboard：時刻表加上 TDX 的誤點）。', 'lib/aboard.mjs (trainAboard: the timetable plus TDX’s delay).'],
           links: ['transit-nav']
         }),
-        n('transit-book', 'train', ['高鐵訂票一鍵到', 'HSR booking in one tap'], ['車次已經幫你填好', 'The train already filled in'], {
-          p: ['規劃好要搭的高鐵，還要再打開高鐵 App 重新選站、選時間。', 'With an HSR ride planned, you still had to open the HSR app and pick the stations and time again.'],
-          i: ['行程裡的高鐵旁邊有「高鐵訂票」，直接打開高鐵自己的 App（T Express）或網站，起訖站和時間都已經填好。', 'An HSR ride in a plan carries “Book on THSR”: it opens THSR’s own app (T Express) or site with the stations and time already filled in.'],
+        n('transit-book', 'train', ['高鐵、台鐵訂票一鍵到', 'Train booking in one tap'], ['車次已經幫你填好', 'The train already filled in'], {
+          p: ['規劃好要搭的高鐵或台鐵，還要再打開訂票 App 重新選站、選時間。', 'With a train ride planned, you still had to open the booking app and pick the stations and time again.'],
+          i: ['行程裡的高鐵旁邊有「高鐵訂票」，台鐵旁邊有「台鐵訂票」（11-26 起，查時刻的台鐵班次也有），直接打開鐵路自己的 App（T Express、台鐵e訂通）或網站，起訖站、日期和車次都已經填好。', 'An HSR ride in a plan carries “Book on THSR”, a TRA ride “Book on TRA” (from 11-26, timetables’ TRA trains too): it opens the railway’s own app (T Express, TRA e-Booking) or site with the stations, day and train already filled in.'],
           r: ['從規劃到訂票，少了一整段重打。', 'From plan to ticket without typing it all again.'],
           tech: ['Orbit-Core /transit/book（TDX 訂票導訂連結，0 點）；Transit book.mjs 的小表單用真的連結，讓 iOS 能直接開 App。', 'Orbit-Core /transit/book (TDX’s booking hand-off link, 0 points); Transit book.mjs’s small sheet uses real links so iOS can open the app.']
         }),

@@ -2831,6 +2831,74 @@ html.q-tabrail {
 .sc-dec-i {
   flex: none;
 }
+/* Apply-116, the big one: its words, then its screens (a row you swipe on a phone) */
+.sc-tool-big {
+  margin-bottom: 12px;
+}
+.sc-tool-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sc-tool-grow {
+  display: flex;
+  gap: 8px;
+}
+.sc-tool-grow .sc-ico {
+  flex: none;
+  margin-top: 4px;
+  color: var(--q-accent);
+  font-size: 13px;
+}
+.sc-tool-shots {
+  display: flex;
+  gap: 12px;
+  margin: 4px -18px 0;
+  padding: 2px 18px 6px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 18px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.sc-tool-shots::-webkit-scrollbar {
+  display: none;
+}
+.sc-tool-shots figure {
+  flex: 0 0 min(52vw, 200px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+.sc-tool-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: var(--sc-edge);
+}
+.sc-tool-shots figcaption {
+  margin-top: 8px;
+  color: var(--q-label-2);
+  font: 400 13px/1.4 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (min-width: 760px) {
+  .sc-tool-big {
+    gap: 14px;
+    padding: 24px;
+  }
+  .sc-tool-text {
+    max-width: 68ch;
+  }
+  .sc-tool-shots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin: 6px 0 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
 @container page (min-width: 760px) {
   .sc-crew {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -2843,7 +2911,7 @@ html.q-tabrail {
     gap: 24px;
   }
   .sc-tools {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
 }

@@ -111,7 +111,7 @@ const S = {
     nums: [['3.08 → 0.14 MB', ['MLB 傷兵名單修剪後', 'MLB injury list, trimmed']], ['312 → 24', ['轉播頁每分鐘讀取', 'TV page reads a minute']]]
   },
   'sports-data': {
-    tags: [['ball', 'ESPN'], ['ball', 'MLB'], ['ball', ['中華職棒', 'CPBL']], ['list', 'TheSportsDB'], ['flag', ['F1 即時計時', 'F1 live timing']], ['flag', 'Jolpica'], ['ball', 'FotMob'], ['tv', ['愛爾達', 'ELTA']], ['tv', 'NBA.com'], ['tv', 'Apple TV'], ['play', 'YouTube'], ['user', 'RotoWire']]
+    tags: [['ball', 'ESPN'], ['ball', 'MLB'], ['ball', ['中華職棒', 'CPBL']], ['list', 'TheSportsDB'], ['ball', 'TPBL'], ['flag', ['F1 即時計時', 'F1 live timing']], ['flag', 'Jolpica'], ['ball', 'FotMob'], ['tv', ['愛爾達', 'ELTA']], ['tv', 'NBA.com'], ['tv', 'Apple TV'], ['play', 'YouTube'], ['user', 'RotoWire']]
   },
   'sports-calls': {
     rules: [['只放台灣看得到的聯賽', 'Only leagues Taiwan can watch'], ['球隊用中文，球員用英文原名', 'Teams in Chinese, players by their own names'], ['比賽頁不放新聞和 AI', 'Game pages: no news, no AI'], ['延期的比賽點了不開', 'A postponed game doesn’t open'], ['過去的比賽只顯示那一刻', 'A past game shows only its moment']]

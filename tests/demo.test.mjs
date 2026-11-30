@@ -1,7 +1,7 @@
 // The demo player's tour: a ring only where a tap reaches.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const demo = readFileSync(new URL('../public/views/demo.mjs', import.meta.url), 'utf8');
 
@@ -55,4 +55,10 @@ test('決定: eight areas in his own words, and his three other tools linked', (
   assert.equal((calls.match(/said: \[/g) || []).length, 8);
   for (const repo of ['Apply-116', 'Folder-Link', 'Per-User-Display']) assert.ok(main.includes(`https://github.com/JayPengX/${repo}`), repo);
   assert.doesNotMatch(main, /Jay 不寫程式/);
+  // (Jay 11-30: Apply-116 more credit: its own card, its screens shipped with the page)
+  const apply = main.slice(main.indexOf('const APPLY'), main.indexOf('const apply ='));
+  const shots = [...apply.matchAll(/\['(\d)', \[/g)].map(m => m[1]);
+  assert.equal(shots.length, 4);
+  for (const f of shots) assert.ok(existsSync(new URL(`../public/shots/apply-116/${f}.webp`, import.meta.url)), `shots/apply-116/${f}.webp`);
+  assert.match(main, /apply\(APPLY\),\n\s*h\('div', \{ class: 'sc-tools' \}/);
 });
