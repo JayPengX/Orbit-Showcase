@@ -40,9 +40,17 @@ async function keepLive(id, dir = DEMOS[id]?.repo) {
     const files = await list.json();
     const got = await Promise.all(
       files.map(async f => {
-        const r = await fetch(LIVE + f, { signal: AbortSignal.timeout(30_000) });
-        if (!r.ok) throw new Error(`${f}: ${r.status}`);
-        return [f, Buffer.from(await r.arrayBuffer())];
+        // (three tries: one dropped answer out of hundreds had sent a good copy back to git's)
+        for (let i = 0; ; i++) {
+          try {
+            const r = await fetch(LIVE + f, { signal: AbortSignal.timeout(30_000) });
+            if (!r.ok) throw new Error(`${f}: ${r.status}`);
+            return [f, Buffer.from(await r.arrayBuffer())];
+          } catch (e) {
+            if (i >= 2) throw e;
+            await new Promise(ok => setTimeout(ok, 2000 * (i + 1)));
+          }
+        }
       })
     );
     const site = new URL('../../public/demo/', import.meta.url).pathname;
@@ -99,6 +107,8 @@ for (const id of ids) {
     console.log(`::warning::${id}: its recording failed; ${kept ? 'the live copy stays' : 'the committed copy stays'}`);
     // (git's copy is from no known day: tried again within the hour)
     if (!kept) delete heads[id];
+    // (since when, kept run to run: Orbit-Core's free-watch tells Jay of one failing a day)
+    (heads.failing ||= {})[id] ||= new Date().toISOString();
   }
 }
 if (fresh.length) {
@@ -111,7 +121,11 @@ if (fresh.length) {
     throw new Error('build.mjs failed: the committed demos stay');
   }
 }
-for (const id of fresh) heads[id] = head(DEMOS[id].repo);
+for (const id of fresh) {
+  heads[id] = head(DEMOS[id].repo);
+  if (heads.failing) delete heads.failing[id];
+}
+if (heads.failing && !Object.keys(heads.failing).length) delete heads.failing;
 if (fresh.length) heads.kit = head('Orbit-Core', 'kit');
 writeHeads(heads);
 console.log(`fresh: ${fresh.join(', ') || 'none'}`);

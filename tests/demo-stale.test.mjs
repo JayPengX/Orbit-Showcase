@@ -27,7 +27,11 @@ test('the deploy looks when started with look=true (the proxy Worker, hourly in 
   assert.match(wf, /run: node scripts\/demo\/stale\.mjs/);
   assert.match(wf, /go: \$\{\{ steps\.wait\.outputs\.go == 'true' && \(inputs\.look != 'true' \|\| steps\.look\.outputs\.go == 'true'\) \}\}/);
   const refresh = readFileSync(new URL('../scripts/demo/refresh.mjs', import.meta.url), 'utf8');
-  assert.match(refresh, /for \(const id of fresh\) heads\[id\] = head\(DEMOS\[id\]\.repo\);/);
+  assert.match(refresh, /for \(const id of fresh\) \{\n  heads\[id\] = head\(DEMOS\[id\]\.repo\);/);
+  // (a failing demo's since-when, for Orbit-Core's free-watch: Jay 11-30)
+  assert.match(refresh, /\(heads\.failing \|\|= \{\}\)\[id\] \|\|= /);
+  // (each demo's files listed whole: a sliced first letter had kept every live copy from being kept, 11-18 to 11-30)
+  assert.doesNotMatch(readFileSync(new URL('../scripts/demo/build.mjs', import.meta.url), 'utf8'), /slice\(site\.length/);
   assert.match(refresh, /if \(fresh\.length\) heads\.kit = head\('Orbit-Core', 'kit'\);/);
 });
 
