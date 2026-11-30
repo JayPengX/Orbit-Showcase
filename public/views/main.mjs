@@ -299,20 +299,47 @@ function crew(stats) {
   ]);
 }
 
+// Apply-116, his biggest tool outside Orbit (Jay 11-30: "give it a bit more credit as it's
+// growing into a much bigger thing"): its README's own words and numbers, and four screens of
+// the live site on made-up scores (shots/apply-116, taken 11-30).
+const APPLY = {
+  name: ['116 大學選系：申請＋分發', 'Apply-116: choosing a university department'],
+  tag: ['網頁，手機電腦都能用，離線也行', 'A web page for phone or computer, works offline'],
+  p: ['申請大學時，要自己拿級分去對照上千個校系去年的門檻；分發入學又是另一套算法，兩條路很難放在一起看。', 'Applying to university means checking your scores against last year’s cut-offs at thousands of departments, by hand; the exam-based route counts differently again, so the two are hard to see side by side.'],
+  i: ['填上級分（學測、模考或目標分數都行），每個系兩條路一起看：申請一階逐關對照 64 校 2,240 個校系的 115 年門檻，分發對照 1,777 個系組、用 115 年的最低錄取分數。它也算出哪一科多考最少的級分、最多系變好，排六個志願，檢查學習歷程還缺什麼，還能練 111–115 年 67 份考古題、2,560 題。115 年的篩選結果官方只有圖片，2,398 列每一格都判讀兩次互相核對。', 'Enter your scores (the real exam, a mock or a target): every department shows both routes. Applications are checked stage by stage against last year’s cut-offs at 2,240 departments in 64 universities; the exam route against last year’s lowest admitted scores at 1,777 programmes. It also finds the subject where the fewest extra points open the most departments, orders your six picks, checks what your portfolio still lacks, and has 67 past papers from 2022–2026, 2,560 questions, to practise. Last year’s cut-offs were published only as images, so each of the 2,398 rows was read twice and cross-checked.'],
+  grow: ['11 月 20 日從「申請入學對照門檻」開始，十天內長成申請＋分發兩條路、考古題、興趣測驗、學習歷程和志願的一整套。', 'It started on 20 November as a cut-off checker for applications; within ten days it had grown into both routes, past papers, an interest quiz, portfolio checks and the six picks.'],
+  r: ['一個網頁檔，不用網路；成績只存在你的瀏覽器，沒有帳號、沒有伺服器。', 'One web page that works offline; your scores stay in your browser, with no account and no server.'],
+  shots: [
+    ['1', ['在答案卡上塗級分，馬上標出是哪一標', 'Scores filled in like an answer sheet']],
+    ['2', ['首頁：有機會的系有幾個、下一步做什麼', 'Home: how many departments are within reach, and what to do next']],
+    ['3', ['每個系：申請和分發各一列落點', 'Every department: one line for each route']],
+    ['4', ['考古題：刪去選項、對答案，錯的進錯題本', 'Past papers: cross out, check, and wrong ones go to a review list']]
+  ],
+  go: [
+    ['https://jaypengx.github.io/Apply-116/', ['打開工具', 'Open it']],
+    ['https://github.com/JayPengX/Apply-116', ['GitHub', 'GitHub']]
+  ]
+};
+const apply = x =>
+  h('article', { class: 'sc-tool sc-tool-big' }, [
+    h('header', { class: 'sc-tool-head' }, [h('span', { class: 'sc-dec-i' }, [ico('school')]), h('span', {}, [h('h4', { text: t(x.name) }), h('small', { text: t(x.tag) })])]),
+    h('div', { class: 'sc-tool-text' }, [
+      h('p', { class: 'sc-tool-p', text: t(x.p) }),
+      h('p', { text: t(x.i) }),
+      h('p', { class: 'sc-tool-grow' }, [ico('spark'), h('span', { text: t(x.grow) })]),
+      h('p', { class: 'sc-tool-r' }, [ico('check'), h('span', { text: t(x.r) })])
+    ]),
+    // (the site speaks Chinese only: one set of screens for both pages)
+    h(
+      'div',
+      { class: 'sc-tool-shots', tabindex: '0', 'aria-label': t(['截圖', 'Screens']) },
+      x.shots.map(([f, c]) => h('figure', {}, [h('img', { src: shotUrl(`apply-116/${f}`, false), alt: t(c), loading: 'lazy', decoding: 'async', width: 780, height: 1536 }), h('figcaption', { text: t(c) })]))
+    ),
+    h('div', { class: 'sc-tool-go' }, x.go.map(([href, label]) => h('a', { class: 'sc-howgo', href, target: '_blank', rel: 'noopener' }, [t(label), ico('chevron')])))
+  ]);
+
 // Tools Jay made outside Orbit, the same way (each repo's own README).
 const TOOLS = [
-  {
-    name: ['116 申請入學選系工具', 'Apply-116: picking university departments'],
-    icon: 'school',
-    tag: ['網頁，手機電腦都能用', 'A web page, phone or computer'],
-    p: ['申請大學時，要自己拿級分去對照上千個校系去年的篩選門檻。', 'Applying to university means checking your scores against last year’s cut-offs at thousands of departments, by hand.'],
-    i: ['輸入學測級分，逐關對照 64 校 2,240 個校系的 115 年門檻，判斷落點、排六個志願、列出二階要準備什麼。115 年的篩選結果官方只有圖片，2,398 列每一格都判讀兩次互相核對。', 'Type in your exam scores: it checks each screening stage against last year’s cut-offs for 2,240 departments at 64 universities, rates your chances, orders your six picks and lists what each second stage needs. Last year’s results were published only as images, so each of the 2,398 rows was read twice and cross-checked.'],
-    r: ['一個 HTML 檔，不用網路；成績只存在你的瀏覽器。', 'One HTML file, works offline; your scores stay in your browser.'],
-    go: [
-      ['https://jaypengx.github.io/Apply-116/', ['打開工具', 'Open it']],
-      ['https://github.com/JayPengX/Apply-116', ['GitHub', 'GitHub']]
-    ]
-  },
   {
     name: ['Folder-Link：搬資料夾，留下連結', 'Folder-Link: move a folder, leave a link'],
     icon: 'wrench',
@@ -349,6 +376,7 @@ function decide(stats) {
     h('div', { class: 'sc-decs' }, CALLS.map(call)),
     h('h3', { class: 'sc-subhead', text: t(['Orbit 以外，他也做工具', 'Beyond Orbit, more tools he made']) }),
     h('p', { class: 'sc-tools-sub', text: t(['同樣的做法：從身邊真的問題出發，帶著 AI 做到能用。', 'The same way: a real problem close to home, built with an AI until it works.']) }),
+    apply(APPLY),
     h('div', { class: 'sc-tools' }, TOOLS.map(tool))
   ]);
 }

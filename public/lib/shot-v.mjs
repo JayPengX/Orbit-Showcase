@@ -1,5 +1,9 @@
 // Made by scripts/shot-versions.mjs: each screenshot's content stamp, for its URL.
 export const SHOT_V = {
+  "apply-116/1":"8da4143e",
+  "apply-116/2":"f9ab83e0",
+  "apply-116/3":"fb76d28e",
+  "apply-116/4":"42d4a0a3",
   "beats/1":"4065931e",
   "beats/1.zh":"bba17f13",
   "beats/2":"916de3d1",
