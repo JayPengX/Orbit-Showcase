@@ -89,7 +89,7 @@ export const TOURS = {
   sports: [
     { say: ['第一次打開，先選你看的運動。', 'First time in: pick the sports you watch.'] },
     { tap: '.sport-list > :nth-child(1) > .sp-row', say: ['先選最常看的運動', 'First the sport you watch most'] },
-    { tap: '.sport-list > :nth-child(2) > .sp-row', say: ['再選一個：數字就是先後', 'Then another: the number is the order'] },
+    { tap: '.sport-list > :nth-child(2) > .sp-row', say: ['再選一個：數字是先後順序', 'Then another: the number is the order'] },
     { tap: '.sport-list > :nth-child(3) > .sp-row', say: ['想看的都選上', 'Pick every one you watch'] },
     { tap: '.sp-done', wait: 6000, say: ['選好了：今天在台灣看得到的比賽，放在一起', 'Done: today’s games you can watch in Taiwan, together'] },
     { tap: 'button.event-row:not(.wide)', wait: 5000, say: ['點一場比賽', 'Tap a game'] },
@@ -105,7 +105,7 @@ export const TOURS = {
     { tap: '#tab-live', wait: 5000, say: ['哪一台、幾點、播哪場', 'Which channel shows what, when'] }
   ],
   words: [
-    { say: ['6,169 個大考單字：記憶模型算出你快忘記的時候，那時才考你。', '6,169 exam words: a memory model asks each one just before you’d forget it.'] },
+    { say: ['6,169 個大考單字：算出你快要忘記的時候，那時才拿出來考你。', '6,169 exam words: a memory model asks each one just before you’d forget it.'] },
     { tap: '.q-hc-btn', say: ['開始今天的字', 'Start today’s words'] },
     { tap: '.choice', say: ['選一個意思，錯了也沒關係', 'Pick a meaning; wrong is fine'] },
     { tap: '.q-btn.primary', say: ['下一題', 'Next'] },
@@ -115,7 +115,7 @@ export const TOURS = {
     { tap: '#tab-progress', say: ['你記住了多少', 'How many you know'] }
   ],
   money: [
-    { say: ['示範用的帳本，資料都是假的：看記一筆有多快。', 'Sample books with made-up data: see how quick an entry is.'] },
+    { say: ['這是示範帳本，內容都是虛構的。看看記一筆有多快。', 'Sample books with made-up data: see how quick an entry is.'] },
     { tap: '.mn-day[data-day="2026-10-26"]', say: ['點一天，看那天花了什麼', 'Tap a day to see what was spent'] },
     { tap: '.q-tab-action', say: ['記一筆', 'Add an entry'] },
     { tap: '.mn-cat[data-cat="food"]', say: ['選「餐飲」', 'Pick Food'] },

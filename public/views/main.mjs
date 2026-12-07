@@ -125,7 +125,7 @@ function top(stats) {
     h('div', { class: 'sc-intro-text' }, [
       h('p', { class: 'sc-kicker', text: t(['Orbit 作品展示', 'The Orbit project']) }),
       h('h1', { class: 'sc-headline' }, [line(['十個|每天在用的 App，', 'Ten apps used every day, ']), line(['一位高中生|帶著 AI| 做出來。', 'made by a high-school student directing an AI.'])]),
-      h('p', { class: 'sc-claim' }, [line(['每個決定|都先量過，|改完再證明|它變好了。', 'Every decision measured, changed, and proven better.'])]),
+      h('p', { class: 'sc-claim' }, [line(['每一次修改，|改之前先量，|改完再量一次，|確定真的變好。', 'Every decision measured, changed, and proven better.'])]),
       h('p', {
         class: 'sc-intro-lede',
         text: t([
@@ -152,12 +152,12 @@ function top(stats) {
 // ---- 1. The ten apps, as equals: each one's question and its special part ----
 // The part is one the app's tree card states (lib/tree-apps.mjs, tree-show.mjs).
 const BEST = {
-  sports: ['每一種中斷都有倒數：中場、暫停、局間。', 'A countdown for every break: half-time, timeouts, innings.'],
+  sports: ['中場、暫停、局間休息，都有倒數。', 'A countdown for every break: half-time, timeouts, innings.'],
   transit: ['走路趕不上公車，就叫你騎 YouBike 到前面幾站追上。', 'Too late on foot? It has you ride a YouBike ahead to catch the bus.'],
   weather: ['用過去 68 個颱風，算出放颱風假的機率。', 'Learnt from 68 past typhoons: the chance of a typhoon day off.'],
-  class: ['專心讀書時跟著一架天上真的飛機，降落就是時間到。', 'Study along with a real plane in the sky; it lands when time’s up.'],
-  words: ['記憶模型算出你快忘記的時候，那時才考你。', 'A memory model asks each word just as you’re about to forget it.'],
-  beats: ['每首歌都是當下新寫的，也是一關節奏遊戲。', 'Every song is freshly written, and a rhythm-game level too.'],
+  class: ['讀書時跟著一架正在飛的真實班機，它落地，時間就到了。', 'Study along with a real plane in the sky; it lands when time’s up.'],
+  words: ['算出你快要忘記的時候，那時才拿出來考你。', 'A memory model asks each word just as you’re about to forget it.'],
+  beats: ['每首歌都是當場產生的，也可以當節奏遊戲玩。', 'Every song is freshly written, and a rhythm-game level too.'],
   law: ['從立法院到全台 204 個鄉鎮代表會，都查得到。', 'From the legislature down to all 204 township councils.'],
   securities: ['9 種商品，照真實報價和真的券商規則買賣。', '9 kinds of investment, at real prices by a real broker’s rules.'],
   money: ['一張照片就是一筆帳：收據、發票、截圖都讀得懂。', 'One photo is one entry: receipts, invoices, screenshots.'],
@@ -212,7 +212,7 @@ const CALLS = [
     area: ['品質', 'Quality'],
     icon: 'check',
     card: 'team-jay',
-    title: ['穩定，靠刪減不靠加', 'Steady by cutting, not adding'],
+    title: ['要穩，先刪，不急著加', 'Steady by cutting, not adding'],
     said: ['截止前不再加功能，先把現有的做穩。', 'Before the deadline, no more features: make what’s there steady.'],
     became: ['4,018 個項目一項一項測過，找出 419 個問題全部修好；還不夠穩的功能整個拿掉。', '4,018 items tested one by one, 419 problems found and all fixed; features not yet steady were taken out whole.']
   },
@@ -221,8 +221,8 @@ const CALLS = [
     icon: 'target',
     card: 'law-ai',
     title: ['先證明，再決定', 'Proof first, then the call'],
-    said: ['不信直覺，也不信資料說的：自己去試。', 'Not a hunch, not what the data claims: he tries it himself.'],
-    became: ['五個 AI 遮住名字盲測十個法律問題，選出最好的；親自搭公車，發現即時預估準、紙本時刻表差很多，路線就照即時的排。', 'Five AIs, names hidden, blind-tested on ten legal questions; he rode the bus, found the live estimate right and the timetable far off, so trips follow the live one.']
+    said: ['不憑感覺，也不只看資料怎麼寫：自己去試一次。', 'Not a hunch, not what the data claims: he tries it himself.'],
+    became: ['把五個 AI 的名字遮起來，用十個法律問題盲測，挑出答得最好的；親自去搭公車，發現即時預估準、紙本時刻表常常差很多，路線就照即時的排。', 'Five AIs, names hidden, blind-tested on ten legal questions; he rode the bus, found the live estimate right and the timetable far off, so trips follow the live one.']
   },
   {
     area: ['錢', 'Cost'],
@@ -236,9 +236,9 @@ const CALLS = [
     area: ['誠實', 'Honesty'],
     icon: 'shield',
     card: 'ai',
-    title: ['寧可不給，也不給錯的', 'Nothing, rather than wrong'],
+    title: ['寧可不顯示，也不給錯的', 'Nothing, rather than wrong'],
     said: ['數字要對，不然就別出現。', 'A number is right, or it isn’t shown.'],
-    became: ['AI 算的每個數字程式再算一次，對不上就不給；記帳從不自己生出帳目；新聞的預測市場比對 5 筆錯 1 筆，就整個拿掉。', 'Code works out every number AI gives again and drops it if it doesn’t match; Money never invents an entry; News’ prediction markets matched about 1 in 5 wrong, so they went.']
+    became: ['AI 給的每個數字，程式都再算一次，對不上就不顯示；記帳從不自己生出帳目；新聞的預測市場比對 5 筆錯 1 筆，就整個拿掉。', 'Code works out every number AI gives again and drops it if it doesn’t match; Money never invents an entry; News’ prediction markets matched about 1 in 5 wrong, so they went.']
   },
   {
     area: ['體驗', 'Feel'],
@@ -290,7 +290,7 @@ function call(c) {
 function crew(stats) {
   const figs = [
     stats?.rules ? [num(stats.rules), ['條他定下的規則，每條都有日期', 'rules he set, each dated']] : null,
-    ['13', ['個 AI 工作串同時在跑（10-23）', 'AI work threads at once (10-23)']],
+    ['13', ['個 Claude 同時分頭在做（10-23 那天）', 'AI work threads at once (10-23)']],
     stats?.tests ? [num(stats.tests), ['個自動檢查守住他的標準', 'automatic checks hold his bar']] : null
   ].filter(Boolean);
   return h('div', { class: 'sc-crew' }, [
@@ -408,7 +408,7 @@ function lockDemo() {
     if (!text) return;
     btn.disabled = true;
     out.classList.add('busy');
-    out.textContent = t(['做鑰匙中：600,000 次運算…', 'Making the key: 600,000 rounds…']);
+    out.textContent = t(['正在產生鑰匙：運算 600,000 次…', 'Making the key: 600,000 rounds…']);
     try {
       const sealed = await lock(text);
       if (mine === n) out.textContent = sealed;
@@ -482,7 +482,7 @@ function race() {
     box.classList.add('go');
     timers = rows.map(r => setTimeout(() => r.row.classList.add('done'), reduced() ? 0 : r.secs * 1000));
   };
-  const btn = h('button', { class: 'q-btn sc-race-go', type: 'button', onclick: play }, [ico('play'), t(['感受一下等待', 'Feel the wait'])]);
+  const btn = h('button', { class: 'q-btn sc-race-go', type: 'button', onclick: play }, [ico('play'), t(['感受一下要等多久', 'Feel the wait'])]);
   box.append(
     h('div', { class: 'sc-race-head' }, [h('span', {}, [appImg(appOf('transit').brand, 24), h('strong', { text: t(['在台北規劃一趟路', 'Planning a trip in Taipei']) })]), btn]),
     ...rows.map(r => r.row),
@@ -540,7 +540,7 @@ function milestones(stats) {
 const LESSONS = [
   [['一次從舊副本推上去，清空了 21,927 筆最高法院裁判', 'A push from an old copy wiped 21,927 top-court rulings'], ['每次推之前一定先同步最新版本', 'Always sync right before pushing']],
   [['只照手機做，平板和電腦上只剩中間一條窄窄的畫面', 'Made for phones only, a tablet showed a narrow strip'], ['每種螢幕都排好，上線前檢查', 'Every screen laid out, checked before each push']],
-  [['讀取失敗被當成沒資料', 'A failed read was taken as no data'], ['失敗不是空的', 'A failure is never “nothing”']],
+  [['讀取失敗，被當成「沒有資料」', 'A failed read was taken as no data'], ['讀不到，不等於沒有', 'A failure is never “nothing”']],
   [['一個共同的詞就把不相干的新聞湊在一起', 'One shared word lumped unrelated stories together'], ['至少兩個詞才算同一件事', 'Two words at least make one story']]
 ];
 const lessons = () =>
@@ -566,9 +566,9 @@ function role(who, mark, does, fig) {
 function system() {
   const cloud = SHOW.cloud?.flow || [];
   return h('div', { class: 'sc-system', id: 'system' }, [
-    h('h3', { class: 'sc-subhead', text: t(['想看更深？', 'Want to go deeper?']) }),
+    h('h3', { class: 'sc-subhead', text: t(['想知道更多細節？', 'Want to go deeper?']) }),
     h('a', { class: 'sc-journey', href: '#how/map' }, [
-      h('span', { class: 'sc-journey-t' }, [h('strong', { text: t(['按一下，背後發生什麼事', 'What happens behind one tap']) }), h('small', { text: t(['整個系統，一步一步走過：打開 Orbit、每個 App 各一個例子', 'The whole system step by step: opening Orbit, and a story for every app']) })]),
+      h('span', { class: 'sc-journey-t' }, [h('strong', { text: t(['按下去之後，背後發生了什麼', 'What happens behind one tap']) }), h('small', { text: t(['整個系統，一步一步走過：打開 Orbit、每個 App 各一個例子', 'The whole system step by step: opening Orbit, and a story for every app']) })]),
       h(
         'span',
         { class: 'sc-journey-flow', 'aria-hidden': 'true' },

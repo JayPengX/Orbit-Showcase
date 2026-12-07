@@ -141,7 +141,7 @@ const kit = n('kit', 'backpack', ['共用零件', 'Shared parts'], ['像樂高�
 
 const pass = n('pass', 'key', ['一張通行證', 'One pass'], ['Orbit Pass：一組碼，所有 App', 'Orbit Pass: one code, every app'], {
   p: ['十個 App 要十組帳號密碼，資料也分散。', 'Ten apps would mean ten logins and scattered data.'],
-  i: ['一組 10 個字的通行碼（也能用 Face ID 的通行金鑰）；任何人都能用收得到驗證碼的信箱自己建立，一個人一個帳號；登入一次，Orbit 和每個 App 都登入了，資料先在手機上鎖好再存到雲端。', 'One 10-character pass (or a passkey with Face ID); anyone can make one with an email that receives a code, one account a person; sign in once and Orbit and every app follow, data locked on the phone before it’s kept in the cloud.'],
+  i: ['一組 10 個字的通行碼（也能用 Face ID 登入的通行密鑰）；任何人都能用收得到驗證碼的信箱自己建立，一個人一個帳號；登入一次，Orbit 和每個 App 都登入了，資料先在手機上鎖好再存到雲端。', 'One 10-character pass (or a passkey with Face ID); anyone can make one with an email that receives a code, one account a person; sign in once and Orbit and every app follow, data locked on the phone before it’s kept in the cloud.'],
   r: ['換手機也什麼都不會少，雲端卻看不懂你存了什麼。', 'A new phone loses nothing, yet the cloud can’t read what you keep.'],
   tech: ['Orbit-Core eco.js（/eco）；D1 資料庫 orbit-store。', 'Orbit-Core eco.js (/eco); the D1 database orbit-store.'],
   kids: [
@@ -167,7 +167,7 @@ const pass = n('pass', 'key', ['一張通行證', 'One pass'], ['Orbit Pass：�
     n('pass-levels', 'user', ['基本和完整', 'Basic and full'], ['會花錢的功能另外給', 'What costs money is given separately'], {
       p: ['任何人都能建立帳號以後，如果新帳號也能無限用 AI，帳單就會失控，也會鼓勵一個人開很多個帳號。', 'Once anyone can make an account, new accounts with unlimited AI would run up the bill and invite people to make several.'],
       i: ['自己建立的是「基本」：每個 App 都能用，但不會花錢的 AI 才有（大家共用、已經做好的答案照樣看得到）；「完整」由 Jay 在管理頁給，附 Orbit AI。每個帳號一天、一個月能用幾次 AI，Jay 可以按等級或一個一個設定；用完了，按鈕會平靜地說明。', 'A pass you make yourself is Basic: every app, but no AI that costs money (answers already kept for everyone still show); Full comes from Jay in admin, with Orbit AI. Jay sets how many AI answers an account may have a day or a month, by level or one by one; used up, the button says so calmly.'],
-      r: ['朋友可以自己加入，費用照樣在 Jay 手上。', 'Friends can join on their own, and the cost stays in Jay’s hands.'],
+      r: ['朋友可以自己加入，花多少錢仍然由 Jay 決定。', 'Friends can join on their own, and the cost stays in Jay’s hands.'],
       tech: ['Orbit-Core ai-allow.js 每次都從帳號本身判斷（手機、票、合併都不能提高等級）；只有驗證過信箱的帳號能拿到額度。', 'Orbit-Core ai-allow.js decides from the account itself at every ask (no phone, ticket or merge can raise it); only an account with a proved email gets an allowance.'],
       links: ['ai-door']
     }),

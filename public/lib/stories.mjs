@@ -44,9 +44,9 @@ export const STORIES = [
       ['app', ['同時看看有沒有新版；有的話只下載改過的檔案。', 'Meanwhile it checks for a new version, fetching only files that changed.']],
       ['gate', ['雲端確認你的 Pass 一次，十個 App 都算登入了。', 'The cloud checks your Pass once, and all ten apps are signed in.']],
       ['phone', ['你點 Sports，它在上方變成一個分頁。', 'You tap Sports and it opens as a tab at the top.']],
-      ['proxy', ['進行中的比分，2 秒內有人問過就大家共用。', 'A live score someone asked for under 2 seconds ago is shared.']],
+      ['proxy', ['進行中的比分，如果 2 秒內有人問過，就直接共用那一份。', 'A live score someone asked for under 2 seconds ago is shared.']],
       ['r2', ['今天的賽程早就做成資料包，放在雲端倉庫。', 'Today’s schedule is already a ready-made pack in storage.']],
-      ['src', ['只有真的沒人有的，才去問 ESPN。', 'Only what nobody has yet is asked of ESPN.']],
+      ['src', ['真的都沒有，才去問 ESPN。', 'Only what nobody has yet is asked of ESPN.']],
       ['phone', ['你切到天氣再切回來：Sports 還在原本的畫面和位置，不重新載入、不閃白。', 'You switch to Weather and back: Sports is just where you left it, no reload, no white flash.']]
     ]
   },
@@ -58,7 +58,7 @@ export const STORIES = [
       ['phone', ['你打開 Weather，看你所在的鄉鎮。', 'You open Weather for your township.']],
       ['proxy', ['代理去讀氣象署和 Google 的預報；同一個地方剛有人讀過，就直接共用。', 'The proxy reads CWA’s and Google’s forecasts; a place someone just read is shared.']],
       ['src', ['中央氣象署、Google Weather 和其他國際模型。', 'CWA, Google Weather and other global models.']],
-      ['phone', ['Weather 在手機上的家族筆記寫下「五點後竹東下雨」，不會傳到雲端。', 'Weather notes “rain in Zhudong after 5” in the family notebook on the phone; it never goes to the cloud.']],
+      ['phone', ['Weather 在手機上留下一張小紙條：「五點後竹東下雨」，這張紙條不會傳到雲端。', 'Weather notes “rain in Zhudong after 5” in the family notebook on the phone; it never goes to the cloud.']],
       ['phone', ['你在 Transit 查回家的路，它讀到這一筆，把騎 YouBike 換成搭公車。', 'You plan the way home in Transit; it reads that note and swaps the YouBike ride for a bus.']]
     ]
   },
@@ -96,7 +96,7 @@ export const STORIES = [
       ['phone', ['你拍了一張收據；如果是電子發票，手機自己讀 QR code，不用 AI。', 'You photograph a receipt; an e-invoice’s QR code is read on the phone itself, no AI.']],
       ['gate', ['其他的照片，先確認 Pass 和今天還能用幾次。', 'For anything else, your Pass and today’s allowance are checked first.']],
       ['ai', ['AI 讀出金額、日期、店名和品項，分類只能從你自己的清單裡選。', 'AI reads the amount, day, store and items; the category can only come from your own list.']],
-      ['proxy', ['回來之前先檢查：日期是真的、金額是整數。', 'Before it comes back it’s checked: a real day, a whole amount.']],
+      ['proxy', ['送回來之前先檢查：日期合理、金額是整數。', 'Before it comes back it’s checked: a real day, a whole amount.']],
       ['phone', ['你看到一筆填好的帳，看一眼再存；一樣的帳記過了，它會問要不要合併。', 'You see a filled-in entry to check before saving; if it’s already logged, it asks to merge.']],
       ['d1', ['帳本先在手機上鎖好，才跟著你的 Pass 存進資料庫：換手機也在，雲端卻看不懂。', 'The books are locked on the phone, then saved with your Pass: there on any phone, unreadable to the cloud.']]
     ]
@@ -125,7 +125,7 @@ export const STORIES = [
       ['gate', ['雲端確認你的 Pass，收到的是一串鎖住的字。', 'The cloud checks your Pass and receives only locked text.']],
       ['d1', ['資料庫和每晚的備份存的都是鎖住的那份；Jay 的管理頁也只看到一個鎖。', 'The database and its nightly backups keep only the locked copy; Jay’s admin page sees just a lock.']],
       ['phone', ['換一支新手機，輸入一次通行碼，鑰匙打開，帳本全部回來。', 'On a new phone you type your pass once, the key opens, and the books are all back.']],
-      ['gate', ['忘了通行碼？用信箱找回，雲端用自己的祕密鎖著的備用鑰匙只在這時打開一次，資料一樣全部回來。', 'Forgot the pass? Recover by email: a spare key the cloud keeps sealed by its own secret opens just this once, and everything comes back.']]
+      ['gate', ['忘了通行碼？用救援信箱找回：雲端另外鎖著一把備用鑰匙，只有這時候打開一次，資料一樣全部回來。', 'Forgot the pass? Recover by email: a spare key the cloud keeps sealed by its own secret opens just this once, and everything comes back.']]
     ]
   },
   {
@@ -190,7 +190,7 @@ export const STORIES = [
       ['repo', ['Claude 找出真正的原因、修改程式，並在 iPhone 的 Safari 引擎上截圖確認。', 'Claude finds the real cause, changes the code and checks a screenshot in iPhone’s Safari engine.']],
       ['repo', ['上千個自動檢查全部通過，才可以往下走。', 'Thousands of automatic checks must all pass first.']],
       ['kit', ['如果改的是共用零件，零件先上線，十個 App 一起變好。', 'If it was a shared part, the part goes live first and ten apps improve together.']],
-      ['app', ['自動壓縮、每個檔案蓋上指紋、發布。', 'Files are minified, fingerprinted and published by themselves.']],
+      ['app', ['自動壓縮，每個檔案加上版本指紋，然後發布。', 'Files are minified, fingerprinted and published by themselves.']],
       ['phone', ['Jay 下次打開，只下載改過的那幾 KB。', 'Next time Jay opens it, only the few changed kilobytes download.']]
     ]
   }
