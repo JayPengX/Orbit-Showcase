@@ -20,7 +20,7 @@ export const APPS = [
       ['sports/1', ['你的比賽，一打開就看到', 'Your games, the moment you open it']],
       ['sports/2', ['台灣轉播的 15 項賽事，全在這', 'All 15 competitions on TV in Taiwan'], 'computer'],
       ['sports/3', ['每場比賽在哪一台播，一次看', 'Every game, and the channel it’s on']],
-      ['sports/4', ['打完的比賽，比分和誰最亮眼', 'A finished game: the score and who stood out']],
+      ['sports/4', ['比完的比賽：比分，還有誰表現最好', 'A finished game: the score and who stood out']],
       ['sports/5', ['比賽一結束，積分榜馬上更新', 'The table updates the moment a game ends'], 'tablet'],
       ['sports/6', ['每位球員的數據，一頁看完', 'Every player’s numbers on one page']]
     ],
@@ -50,7 +50,7 @@ export const APPS = [
       ['weather/5', ['每小時的溫度和雨，一眼看懂', 'Every hour’s temperature and rain, at a glance'], 'tablet'],
       ['weather/6', ['空氣品質，每小時都看得到', 'Air quality, hour by hour']]
     ],
-    then: { day1: 'weather/day1', was: ['你所在地方的預報，提醒排成一串小標籤', 'The forecast where you are, its tips a row of tags'], now: 'weather/now', is: ['同一個地方、同一刻：重點一張卡看完，下面每小時', 'Same place, same moment: the gist on one card, then each hour'] }
+    then: { day1: 'weather/day1', was: ['你所在地方的預報，提醒整理成一排小標籤', 'The forecast where you are, its tips a row of tags'], now: 'weather/now', is: ['同一個地方、同一刻：重點一張卡看完，下面每小時', 'Same place, same moment: the gist on one card, then each hour'] }
   },
   {
     id: 'class', brand: 'orbit', repo: 'Orbit-Class', zh: true,
@@ -69,7 +69,7 @@ export const APPS = [
     id: 'money', brand: 'money', repo: 'Orbit-Money', zh: true,
     q: ['這個月的錢|花到哪裡去了？', 'Where did this month’s money go?'],
     shots: [
-      ['money/1', ['一整個月，花多少一眼看', 'Your month, at a glance']],
+      ['money/1', ['這個月花了多少，一眼看完', 'Your month, at a glance']],
       ['money/2', ['錢花到哪裡，一圈看懂', 'Where the money went'], 'computer'],
       ['money/3', ['幾秒記一筆，分類自動猜好', 'Log in seconds, category guessed']],
       ['money/4', ['銀行、信用卡、悠遊卡，全都管', 'Banks, cards and EasyCard, all in one']],
@@ -82,7 +82,7 @@ export const APPS = [
     id: 'news', brand: 'news', repo: 'Orbit-News', zh: true,
     q: ['同一件事，各家媒體怎麼報？', 'How does each side tell the same story?'],
     shots: [
-      ['news/1', ['每則新聞，各家怎麼報一次看', 'Every story, as every outlet tells it']],
+      ['news/1', ['每則新聞，各家怎麼報，一次看完', 'Every story, as every outlet tells it']],
       ['news/2', ['同一件事，偏綠、中間、偏藍怎麼下標', 'One story, each side’s headline'], 'computer'],
       ['news/3', ['各家的影音新聞，一頁看', 'Every outlet’s video news, in one place']],
       ['news/4', ['搜尋任何公司、人物，所有媒體一起找', 'Search any company or person, across every outlet']],
@@ -120,7 +120,7 @@ export const APPS = [
     id: 'law', brand: 'law', repo: 'Orbit-Law', zh: true,
     q: ['我遇到的事，法律怎麼說？', 'What does the law say about what happened to me?'],
     shots: [
-      ['law/1', ['法律、判決、法案，一個 App 全包', 'Laws, rulings and bills, all in one app']],
+      ['law/1', ['法律、判決、法案，都在一個 App 裡', 'Laws, rulings and bills, all in one app']],
       ['law/2', ['每部法律，連到修法、判決和釋憲', 'Every law linked to its bills and rulings'], 'computer'],
       ['law/3', ['4.7 萬則判決，憲法法庭到各級法院', '47,000 rulings, from the top court down']],
       ['law/4', ['白話問，答案附上條文', 'Ask in plain words, every point cited']],
@@ -131,7 +131,7 @@ export const APPS = [
   },
   {
     id: 'securities', brand: 'stock', repo: 'Orbit-Securities', zh: true,
-    q: ['在不花真錢的情況下，學會台灣的股市規則', 'Learn Taiwan’s market rules without spending real money'],
+    q: ['不花真錢，學會台灣股市的規則', 'Learn Taiwan’s market rules without spending real money'],
     shots: [
       ['securities/1', ['不花真錢，照真的行情投資', 'Real markets, no real money']],
       ['securities/2', ['真實報價與 K 線', 'Real prices, real charts'], 'computer'],
