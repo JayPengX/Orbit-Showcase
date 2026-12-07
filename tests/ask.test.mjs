@@ -49,6 +49,8 @@ test('ask: how to start is read every time, and the apps’ own help is found, i
     assert.equal(c[0].id, 'start');
     assert.match(c[0].text, /orbit\.jaypengx\.com\/app\//);
     assert.match(c[0].text, en ? /Make a new Orbit Pass/ : /建立新的 Orbit Pass/);
+    // (12-07: an answer said every app has 試玩; it's this page's, beside each app.)
+    assert.match(c[0].text, en ? /on this showcase page \(not inside the apps\)/ : /在這個展示頁（不是 App 裡）/);
   }
   assert.ok(START.text[0].length < 1500 && START.text[1].length < 1500, 'whole, under what the AI takes a card');
   const know = knowOf(new URL('../..', import.meta.url).pathname, null, { help: HELP });
