@@ -290,8 +290,7 @@ function call(c) {
 function crew(stats) {
   const figs = [
     stats?.rules ? [num(stats.rules), ['條他定下的規則，每條都有日期', 'rules he set, each dated']] : null,
-    ['13', ['個 Claude 同時分頭在做（10-23 那天）', 'AI work threads at once (10-23)']],
-    stats?.tests ? [num(stats.tests), ['個自動檢查守住他的標準', 'automatic checks hold his bar']] : null
+    ['13', ['個 Claude 同時分頭在做（10-23 那天）', 'AI work threads at once (10-23)']]
   ].filter(Boolean);
   return h('div', { class: 'sc-crew' }, [
     h('ol', { class: 'sc-crew-flow' }, (SHOW.team?.flow || []).map(([icon, say]) => h('li', {}, [ico(icon), h('span', { text: t(say) })]))),
@@ -550,6 +549,30 @@ const lessons = () =>
     LESSONS.map(([was, rule]) => h('li', {}, [h('span', { class: 'sc-lesson-was', text: t(was) }), h('span', { class: 'sc-lesson-rule' }, [ico('check'), h('strong', { text: t(rule) })])]))
   );
 
+// A few of Jay's dated rules as they are written (Jay 12-07: the showcase "only fancy but lack
+// depth": a count of rules says nothing; the rules themselves show the thinking). Each one is
+// that app's MAP.md rule of that day, in plain words.
+const RULES = [
+  ['transit', '2026-11-03', ['公車會早到也會晚到，火車通常準時：所以叫你在公車表定時間前 5 分鐘到站（看得到公車在哪就 2 分鐘），火車照時刻就好；真的趕不上的那班，不會叫你「快一點」。', 'Buses run early or late, trains on time: be at a bus stop 5 minutes before its timetable time (2 once the bus is seen live), and catch a train as timed; never “hurry” for one you can’t make.']],
+  ['words', '2026-10-31', ['每個選項的字一樣大，不會為了塞進去而縮小：縮小的那一個，常常就是答案。', 'Every answer option the same text size, never shrunk to fit: the shrunk one would give the answer away.']],
+  ['words', '2026-10-31', ['你會不會這個字，只看你答得怎麼樣，由記憶模型決定；沒有「我會了」的按鈕。', 'Only the memory model decides you know a word, from your answers; there is no “I know it” button.']],
+  ['money', '2026-10-27', ['退款不是收入：它從原本那筆支出扣掉。你幫朋友墊的那一份也一樣，等對方把錢給你才算。', 'A refund is never income: it comes off what it refunds; a friend’s share too, counted once the cash is handed over.']],
+  ['weather', '2026-10-22', ['颱風假的機率，每個縣市只給一個數字；政府一宣布就照政府的，低於 5% 就不顯示。', 'The chance of a typhoon day off: one number per county; the official word wins once given, and under 5% it isn’t shown.']],
+  ['sports', '2026-11-17', ['還沒開打的愛爾達轉播，按下去打開節目表，不是頻道：那個頻道在比賽前還在播別的節目。', 'An ELTA game still to come opens ELTA’s timetable, not the channel, which shows something else until then.']]
+];
+const ruleSample = stats =>
+  h('div', { class: 'sc-rulesample' }, [
+    h('p', { class: 'sc-rulesample-lead', text: t(stats?.rules ? [`${num(stats.rules)} 條裡挑六條。每一條都是 Jay 定的、有日期，之後每次改動都要守。`, `Six of the ${num(stats.rules)}. Jay set each one, on a day; every change since keeps it.`] : ['挑六條。每一條都是 Jay 定的、有日期，之後每次改動都要守。', 'Six of them. Jay set each one, on a day; every change since keeps it.']) }),
+    h(
+      'ul',
+      { class: 'sc-lessons' },
+      RULES.map(([id, day, say]) => {
+        const a = appOf(id);
+        return h('li', {}, [h('span', { class: 'sc-rulesample-at' }, [appImg(a.brand, 20), h('span', { text: `${appName(a)} · ${fmtDay(day)}` })]), h('span', { class: 'sc-rulesample-t', text: t(say) })]);
+      })
+    )
+  ]);
+
 function role(who, mark, does, fig) {
   return h('div', { class: `sc-role sc-role-${who.toLowerCase()}` }, [
     h('div', { class: 'sc-role-head' }, [mark, h('span', {}, [h('strong', { text: who }), h('small', { text: t(who === 'Jay' ? ['決定、把關', 'Decides, checks'] : ['動手做', 'Builds']) })])]),
@@ -586,7 +609,8 @@ function made(stats) {
     stats?.repos ? milestones(stats) : null,
     h('h3', { class: 'sc-subhead', text: t(['犯過的錯，變成規則', 'Mistakes that became rules']) }),
     lessons(),
-    stats?.rules ? h('p', { class: 'sc-lessons-sum' }, [h('strong', { text: num(stats.rules) }), h('span', { text: t(['條 Jay 定下、寫下來的規則，每一條都有日期', 'rules Jay has set and written down, each one dated']) })]) : null,
+    h('h3', { class: 'sc-subhead', text: t(['規則長什麼樣子', 'What a rule looks like']) }),
+    ruleSample(stats),
     h('h3', { class: 'sc-subhead', text: t(['誰做什麼', 'Who does what']) }),
     h('div', { class: 'sc-roles' }, [
       role(
