@@ -15,7 +15,7 @@
 import { aiBar, aiAnswer, aiAnswerWait } from '#kit/ai.mjs';
 import { sheet } from '#kit/ui.mjs';
 import { h, t, ico, en } from '../shell.mjs';
-import { cardsFor, cardOf } from '../lib/ask.mjs';
+import { cardOf, askCards } from '../lib/ask.mjs';
 import { NODES } from '../lib/tree.mjs';
 import { openCard } from './how.mjs';
 
@@ -23,7 +23,7 @@ const API = 'https://api.jaypengx.com';
 
 // What a reader is likely to wonder, by what's on screen.
 const CONTEXTS = {
-  home: { ids: ['orbit', 'team'], qs: [['Orbit 是什麼？', 'What is Orbit?'], ['Jay 自己寫程式嗎？', 'Does Jay write the code?'], ['怎麼做到不花錢？', 'How does it stay free?']] },
+  home: { ids: ['orbit', 'team'], qs: [['Orbit 是什麼？', 'What is Orbit?'], ['要怎麼開始用？', 'How do I start using it?'], ['Jay 自己寫程式嗎？', 'Does Jay write the code?'], ['怎麼做到不花錢？', 'How does it stay free?']] },
   apps: { ids: ['apps', 'kit', 'pass'], qs: [['十個 App 怎麼共用一張通行證？', 'How do ten apps share one pass?'], ['資料從哪裡來？', 'Where does the data come from?'], ['為什麼打開很快？', 'Why does it open so fast?']] },
   decide: { ids: ['law-ai', 'transit-calls', 'pass-vault'], qs: [['AI 是怎麼盲測選出來的？', 'How was the AI picked in a blind test?'], ['我的資料怎麼上鎖？', 'How is my data locked?'], ['Jay 怎麼決定路線怎麼排？', 'How did Jay decide how trips are planned?']] },
   proof: { ids: ['transit-fast', 'sports-push', 'fast'], qs: [['規劃路線怎麼變快的？', 'How did trip planning get faster?'], ['比賽結果怎麼這麼快就通知？', 'How do results arrive so fast?'], ['怎麼做到不花錢？', 'How does it stay free?']] },
@@ -67,7 +67,8 @@ async function passNow() {
   pass = await r.json();
   return pass.qt;
 }
-const KEPT = 'orbitShowcase.asked2';
+// (asked3: the answers before it knew how to start, 12-07, are never shown again)
+const KEPT = 'orbitShowcase.asked3';
 const keyOf = (q, cards) => `${en ? 'en' : 'zh'}|${q.trim().toLowerCase()}|${cards.map(c => c.id).join(',')}`;
 function kept(k) {
   try {
@@ -107,16 +108,8 @@ async function askAi(q, cards) {
 // dated rules, the numbers from git), read once, the first time anyone asks.
 let knowing = null;
 const knowNow = () => (knowing ||= fetch('./data/know.json', within(10_000)).then(r => (r.ok ? r.json() : null)).then(k => k?.cards || []).catch(() => ((knowing = null), [])));
-// The cards for a question (Jay 11-15: "make it smarter … it should know the
-// project deeply"): those sharing its words, the tree's and the repos', those
-// of what's on screen, and Orbit's numbers always: twelve at most.
-export function cardsAbout(q, ids = [], more = []) {
-  const found = cardsFor(q, { en, more, most: 10 });
-  const seen = new Set(found.map(c => c.id));
-  const near = ids.filter(id => !seen.has(id)).map(id => cardOf(id, en)).filter(Boolean);
-  const facts = more.find(c => c.id === 'facts');
-  return [...found, ...near.slice(0, 2), ...(facts && !seen.has('facts') ? [facts] : [])].slice(0, 12).map(({ id, title, text }) => ({ id, title, text }));
-}
+// The cards for a question (lib/ask.mjs askCards): how to start, always, then those sharing its words.
+export const cardsAbout = (q, ids = [], more = []) => askCards(q, { en, ids, more });
 
 const rowOf = id => {
   const n = NODES.get(id)?.node;
@@ -140,7 +133,7 @@ function exchange(q, ids) {
     const tree = cards.filter(c => NODES.has(c.id));
     const picked = ans?.ids?.length ? ans.ids.filter(id => NODES.has(id)) : ans ? [] : tree.slice(0, 3).map(c => c.id);
     const rows = picked.map(rowOf).filter(Boolean);
-    const line = ans?.line || (rows.length ? t(['這幾張卡片可能有答案：', 'These cards may answer it:']) : t(['Orbit 的說明裡沒有提到這個。換個說法試試？', 'Orbit’s story doesn’t cover that. Try other words?']));
+    const line = ans?.line || (rows.length ? t([ans ? '這幾張卡片可能有答案：' : '現在問不到 AI，這幾張卡片可能有答案：', ans ? 'These cards may answer it:' : 'The AI can’t be reached; these cards may answer it:']) : ans ? t(['這個我在 Orbit 的資料裡找不到。換個問法試試？', 'I can’t find that in what I know about Orbit. Try asking another way?']) : t(['現在問不到 AI，可能是今天大家的次數用完了，明天再來問。', 'The AI can’t be reached right now: today’s answers for everyone may be used up. Please try again tomorrow.']));
     // (What else it knows that answers it: a point a row, before the cards to open.)
     const points = (ans?.points || []).filter(Boolean).map(p => ({ lead: ico('spark'), label: p }));
     out.replaceChildren(aiAnswer({ line, sections: [...(points.length ? [{ rows: points }] : []), ...(rows.length ? [{ title: t(['打開來看', 'Read more']), rows }] : [])] }));
@@ -166,7 +159,7 @@ export function openAsk(q = '') {
         .map(s => h('button', { type: 'button', class: 'q-chip q-press', text: s, onclick: () => send(s) }))
     );
   const hello = h('div', { class: 'sc-ask-hello' }, [
-    h('p', { text: t(['問任何關於 Orbit 怎麼做出來的事。答案只從 Orbit 自己的說明裡找，附上可以點開的卡片。', 'Ask anything about how Orbit was made. Answers come only from Orbit’s own story, with cards to open.']) })
+    h('p', { text: t(['問什麼都可以：怎麼開始用、每個 App 能做什麼、Orbit 是怎麼做出來的。答案只從 Orbit 自己的說明、App 裡的說明和紀錄裡找。', 'Ask anything: how to start, what each app does, how Orbit was made. Answers come only from Orbit’s own notes, the apps’ help and their records.']) })
   ]);
   const bar = aiBar({ placeholder: t(['問 Orbit…', 'Ask Orbit…']), label: t(['問 Orbit', 'Ask Orbit']), max: 200, onSend: s => send(s) });
   async function send(s) {
@@ -197,6 +190,9 @@ export function openAsk(q = '') {
     }
   });
   dock?.update();
+  // (What it reads and its pass, fetched while the reader types: the answer waits only on the AI.)
+  knowNow();
+  passNow().catch(() => {});
   if (q) send(q);
   else if (matchMedia('(hover: hover)').matches) setTimeout(() => bar.input.focus(), 300);
 }

@@ -70,3 +70,32 @@ export function cardsFor(q, { en = false, most = 6, more = [] } = {}) {
   }
   return out.sort((a, b) => b.score - a.score).slice(0, most);
 }
+
+// What Orbit is and how to begin, said once by hand (Jay 12-07: "how can I use
+// the apps" got "not written in the books"; "you personally writing the details
+// for it"): every answer reads it first. Its facts are the apps' own: the add
+// page and the Pass's help (Orbit-Core kit/help.mjs), RULEBOOK 11-14 (anyone
+// makes a pass; 基本 has no AI, Jay's 完整 has), the guide (kit/coach.mjs).
+export const START = {
+  id: 'start',
+  title: ['怎麼開始用 Orbit', 'How to start using Orbit'],
+  text: [
+    'Orbit 是十個給台灣日常用的手機 App：Sports（看比賽）、Transit（公車、火車、YouBike）、Weather（天氣）、Class（課表）、Money（記帳）、News（新聞）、Words（背英文單字）、Beats（做音樂）、Law（法律）、Securities（用遊戲幣練習投資）。它們放在同一個主畫面 App「Orbit」裡，用一張 Orbit Pass 登入全部，不用到 App Store 下載，也不用付錢。開始用：一、用手機的瀏覽器打開 orbit.jaypengx.com/app/（iPhone、iPad 用 Safari）。二、照頁面上的步驟加入主畫面，之後都從主畫面的圖示打開；電腦不用安裝，直接用瀏覽器開。三、第一次打開會請你登入：沒有 Orbit Pass 就按「建立新的 Orbit Pass」，用 email 收驗證碼就建好了；資料存在 Pass 裡，換手機也還在。四、每個 App 第一次打開會帶你走一遍導覽，可以略過，之後在右上角頭像的「說明」再看。自己建立的 Pass 是「基本」：每個 App 都能用，但不含要花錢的 AI 功能；Jay 發的「完整」Pass 才有 Orbit AI。只想先看看：這個頁面每個 App 都有「試玩」，直接開真的 App，不用登入，什麼都不會留下。有問題或想法：在 App 裡右上角頭像的「聯絡 Orbit」，或寫信到 hello@jaypengx.com。',
+    'Orbit is ten phone apps for everyday life in Taiwan: Sports (games), Transit (buses, trains, YouBike), Weather, Class (timetable), Money (your own books), News, Words (English vocabulary), Beats (make music), Law, and Securities (investing practice with play money). They live in one home-screen app, Orbit, signed into with one Orbit Pass: nothing to download from an app store, and nothing to pay. To start: 1. Open orbit.jaypengx.com/app/ in your phone’s browser (Safari on an iPhone or iPad). 2. Follow the steps on the page to add it to your home screen, then always open it from that icon; on a computer, just use the browser. 3. The first time, it asks you to sign in: with no Orbit Pass yet, tap “Make a new Orbit Pass” and prove your email with a code. Your data is kept on the pass, so it follows you to a new phone. 4. Each app shows a short guide the first time it opens; skip it if you like and find it again under Help on the avatar at the top right. A pass you make yourself is Basic: every app works, but not the AI features that cost money; Orbit AI comes with a Full pass that Jay issues. Just looking: every app on this page has a Try it button that runs the real app, with no sign-in and nothing kept. Questions or ideas: Contact Orbit on the avatar at the top right in any app, or write to hello@jaypengx.com.'
+  ]
+};
+const startCard = en => ({ id: START.id, title: START.title[en ? 1 : 0], text: START.text[en ? 1 : 0] });
+
+// The cards for a question (Jay 11-15: "make it smarter … it should know the
+// project deeply"; 12-07: "like it knows every details"): how to start, always;
+// those sharing its words (the apps' help in the reader's language, their pages,
+// the tree's, the repos' features and rules); those of what's on screen, and
+// Orbit's numbers: two dozen at most (Haiku reads them in a couple of seconds).
+export function askCards(q, { en = false, ids = [], more = [] } = {}) {
+  const mine = more.filter(c => !c.lang || c.lang === (en ? 'en' : 'zh'));
+  const found = cardsFor(q, { en, more: mine, most: 20 });
+  const seen = new Set(found.map(c => c.id));
+  const near = ids.filter(id => !seen.has(id)).map(id => cardOf(id, en)).filter(Boolean);
+  const facts = mine.find(c => c.id === 'facts');
+  return [startCard(en), ...found, ...near.slice(0, 2), ...(facts && !seen.has('facts') ? [facts] : [])].slice(0, 24).map(({ id, title, text }) => ({ id, title, text }));
+}
