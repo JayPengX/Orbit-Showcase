@@ -23,6 +23,13 @@
 // memory, the recorded place, no writes (a POST is answered from the
 // recording). Any read refused or failed is answered from the recording,
 // and past the pass's limits the whole demo is the recording again.
+// Not recorded (Jay 12-07: "make showcase work exactly like the real app"),
+// either way: a file the copy doesn't hold (a law's text, a pack) is read
+// from the live app on orbit.<domain>, and a call to the proxy that wasn't
+// recorded goes out with a showcase pass, as live's do: the reads it opens,
+// /law-live, and the AI (each demo's AI box, 問法律) out of the showcase's
+// own day for everyone (Orbit-Core showcase.js SHOW_DAY). Writes still never
+// leave the demo.
 (() => {
   const D = window.__DEMO;
   if (!D) return;
@@ -34,7 +41,7 @@
   // the way up it's seen.
   document.documentElement.dataset.qTurnOn = '1';
   // (where the showcase pass comes from, and the proxy's own address)
-  const LIVE = { pass: 'https://api.jaypengx.com/showcase/pass', api: 'api.jaypengx.com' };
+  const LIVE = { pass: 'https://api.jaypengx.com/showcase/pass', api: 'api.jaypengx.com', site: 'https://orbit.jaypengx.com/' };
   let live = false;
   try {
     live = new URLSearchParams(location.search).has('live');
@@ -237,7 +244,7 @@
       .then(r => (r.ok ? r.json() : null))
       .catch(() => null)
       .then(p => {
-        if (p?.qt) tell(true);
+        if (p?.qt) live && tell(true);
         else giveUp();
         return p?.qt ? p : null;
       });
@@ -245,31 +252,38 @@
   };
   // A live read turned down: the recording, whole (its old data on today's
   // clock would show empty screens), which the showcase plays in this one's place.
+  // (Playing the recording already, one call not recorded turned down: only that call.)
   const giveUp = () => {
     if (refused) return;
     refused = true;
-    tell(false);
+    if (live) tell(false);
   };
-  // The proxy's reads a showcase pass may make (Orbit-Core showcase.js).
+  // The proxy's reads a showcase pass may make (Orbit-Core showcase.js), and what it may ask.
   const isProxy = u => u.hostname.endsWith('.workers.dev') || u.hostname === LIVE.api;
-  const openRead = u => /^\/(sports-proxy|sports-today|transit\/|weather(\/|$)|data\/|config$)/.test(u.pathname);
+  const openRead = u => /^\/(sports-proxy|sports-today|transit\/|weather(\/|$)|data\/|config$|law-live$)/.test(u.pathname);
+  const openAsk = u => /^\/(ai|law-chat)$/.test(u.pathname);
+  // (one call, refused once: a new pass and once more)
+  const withPass = async (url, init, method) => {
+    for (let i = 0; i < 2; i++) {
+      const p = await passNow();
+      if (!p) return null;
+      const out = new URL(url.href);
+      out.searchParams.set('qt', p.qt);
+      const res = await realFetch(out.href, method === 'GET' ? { headers: init.headers, signal: init.signal } : { method, headers: init.headers, body: init.body, signal: init.signal });
+      if (res.status !== 401 && res.status !== 403) return res;
+      pass = null;
+    }
+    return null;
+  };
   const goLive = async (input, init, url, method) => {
     if (!live || refused || method !== 'GET') return null;
     try {
       if (isProxy(url)) {
         if (!openRead(url)) return null;
-        // (refused once, a new pass and once more; refused again, the recording)
-        for (let i = 0; i < 2; i++) {
-          const p = await passNow();
-          if (!p) return null;
-          const out = new URL(url.href);
-          out.searchParams.set('qt', p.qt);
-          const res = await realFetch(out.href, { headers: init.headers, signal: init.signal });
-          if (res.ok) return res;
-          if (res.status !== 401 && res.status !== 403) break;
-          pass = null;
-        }
-        giveUp();
+        const res = await withPass(url, init, method);
+        if (res?.ok) return res;
+        // (refused twice: the recording; a read that failed: this one's recording)
+        if (!res) giveUp();
         return null;
       }
       if (url.protocol !== 'https:') return null;
@@ -280,6 +294,64 @@
     }
   };
   if (live) passNow();
+
+  // ---- Not recorded: the real app's answer ----
+  // A file this copy doesn't hold: the live app's (its data through the
+  // kit's own pack reader, as the app reads its site; the demo copy keeps
+  // only the files its recording read).
+  const demoRoot = new URL('../', here).pathname;
+  const readers = new Map();
+  // (the files each copy holds, as its build listed them: _demo/<slug>.files.json; none listed, asked as before)
+  const lists = new Map();
+  const notHeld = async url => {
+    const rel = url.pathname.startsWith(demoRoot) ? url.pathname.slice(demoRoot.length) : '';
+    const repo = rel.match(/^(Orbit-[A-Za-z]+)\/data\//)?.[1];
+    if (!repo || repo === 'Orbit-Core') return false;
+    if (!lists.has(repo))
+      lists.set(
+        repo,
+        realFetch(new URL(`${repo.slice(6).toLowerCase()}.files.json`, here).href)
+          .then(r => (r.ok ? r.json() : null))
+          .then(a => (Array.isArray(a) ? new Set(a) : null))
+          .catch(() => null)
+      );
+    const held = await lists.get(repo);
+    return Boolean(held) && !held.has(rel);
+  };
+  const liveFile = async url => {
+    const m = url.pathname.startsWith(demoRoot) && url.pathname.slice(demoRoot.length).match(/^(Orbit-[A-Za-z]+)\/(.+)$/);
+    if (!m) return null;
+    const base = `${LIVE.site}${m[1] === 'Orbit-Core' ? m[1] : m[1].slice(6).toLowerCase()}/`;
+    try {
+      const d = m[2].match(/^data\/(.+\.json)$/);
+      if (d) {
+        if (!readers.has(base))
+          readers.set(
+            base,
+            import(new URL('../Orbit-Core/kit/data-pack.mjs', here).href).then(k =>
+              k.packReader((p, o) => realFetch(`${base}data/${p}`, o?.fresh ? { cache: 'no-store' } : undefined).then(r => (r.status === 404 ? null : r.ok ? r.json() : Promise.reject(new Error(String(r.status))))))
+            )
+          );
+        const j = await (await readers.get(base))(d[1]);
+        return j == null ? null : new Response(JSON.stringify(j), { headers: { 'content-type': 'application/json' } });
+      }
+      const res = await realFetch(base + m[2] + url.search);
+      return res.ok ? res : null;
+    } catch {
+      return null;
+    }
+  };
+  // A call to the proxy the recording doesn't hold: out with a showcase pass
+  // (the reads it opens, and the AI), past its limits the answer it gives
+  // (a 429 the app shows as it would its own day's cap).
+  const liveCall = async (url, init, method) => {
+    if (!isProxy(url) || !(method === 'GET' ? openRead(url) : method === 'POST' && openAsk(url))) return null;
+    try {
+      return await withPass(url, init, method);
+    } catch {
+      return null;
+    }
+  };
 
   window.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' || input instanceof URL ? String(input) : input.url, location.href);
@@ -294,7 +366,14 @@
         const v = kit ? 'local' : document.querySelector('meta[name="build-version"]')?.content || 'dev';
         return new Response(JSON.stringify({ version: v }), { headers: { 'content-type': 'application/json' } });
       }
-      return realFetch(input, init);
+      // (a file the build's list says this copy doesn't hold: straight to the live app's)
+      if (method === 'GET' && (await notHeld(url))) {
+        const got = await liveFile(url);
+        if (got) return got;
+      }
+      const own = await realFetch(input, init);
+      if (own.status !== 404 || method !== 'GET') return own;
+      return (await liveFile(url)) || own;
     }
     const fresh = await goLive(input, init, url, method);
     if (fresh) return fresh;
@@ -321,6 +400,8 @@
     const hit = byKey.get(`${k}\n${body}`) || byUrl.get(k);
     if (hit && D.liveMap && /\/transit\/config$/.test(url.pathname)) return withMap(hit);
     if (hit) return answer(hit);
+    const out = await liveCall(url, init, method);
+    if (out) return out;
     console.warn('[demo] not recorded:', method, url.href);
     return new Response('{}', { status: 503, headers: { 'content-type': 'application/json' } });
   };
