@@ -160,3 +160,20 @@ test('every screenshot URL carries its current content stamp', () => {
   const r = spawnSync(process.execPath, [new URL('../scripts/shot-versions.mjs', import.meta.url).pathname, '--check'], { encoding: 'utf8' });
   assert.equal(r.status, 0, r.stderr);
 });
+
+// Jay 12-07 ("only fancy but lack depth"): the rules themselves, not only their count; each one
+// that app's own dated rule (its MAP.md), and the page's counts said once, not over and over.
+test('a few of Jay’s rules as written, each that app’s rule of that day; a count not repeated', () => {
+  const main = readFileSync(new URL('../public/views/main.mjs', import.meta.url), 'utf8');
+  const block = main.slice(main.indexOf('const RULES = ['), main.indexOf('];', main.indexOf('const RULES = [')));
+  const rules = [...block.matchAll(/^ {2}\['(\w+)', '(2026-\d\d-\d\d)'/gm)];
+  assert.ok(rules.length >= 5, `${rules.length} rules`);
+  for (const [, id, day] of rules) {
+    const a = APPS.find(x => x.id === id);
+    assert.ok(a, id);
+    const map = new URL(`../../Orbit-${id[0].toUpperCase()}${id.slice(1)}/MAP.md`, import.meta.url);
+    if (existsSync(map)) assert.ok(readFileSync(map, 'utf8').includes(`\n- ${day.slice(5)} `), `${id} has a rule of ${day}`);
+  }
+  assert.ok((main.match(/\[stats\.tests,/g) || []).length <= 2, 'the checks counted once in the top, once for Jay');
+  assert.ok(!main.includes('sc-lessons-sum'));
+});
