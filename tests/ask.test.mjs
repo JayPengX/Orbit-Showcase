@@ -37,3 +37,28 @@ test('ask: what the repos say (features, Jay\'s rules, the numbers) is found bes
   const more = [...know.cards, { id: 'r:x', kind: 'rule', app: 'Weather', title: 'Weather rule, 2026-11-01', text: '11-01 颱風假的機率 shown per county' }];
   assert.ok(cardsFor('颱風假的機率', { more, most: 12 }).some(c => c.id === 'r:x'));
 });
+
+// (Jay 12-07: "how can I use the apps" got "not written in the books": it reads how to start every
+// time, and each app's own help, in the reader's language, from Orbit-Core kit/help.mjs.)
+test('ask: how to start is read every time, and the apps’ own help is found, in the reader’s language', async () => {
+  const { askCards, START } = await import('../public/lib/ask.mjs');
+  const { knowOf, readmeLead } = await import('../scripts/know.mjs');
+  const { HELP } = await import('#kit/help.mjs');
+  for (const en of [false, true]) {
+    const c = askCards('how can I use the apps', { en });
+    assert.equal(c[0].id, 'start');
+    assert.match(c[0].text, /orbit\.jaypengx\.com\/app\//);
+    assert.match(c[0].text, en ? /Make a new Orbit Pass/ : /建立新的 Orbit Pass/);
+  }
+  assert.ok(START.text[0].length < 1500 && START.text[1].length < 1500, 'whole, under what the AI takes a card');
+  const know = knowOf(new URL('../..', import.meta.url).pathname, null, { help: HELP });
+  const install = know.cards.find(c => c.id === 'h:pass:install:zh');
+  assert.match(install.text, /加入主畫面/);
+  assert.equal(install.lang, 'zh');
+  assert.ok(know.cards.some(c => c.id === 'h:pass:install:en'));
+  const cards = askCards('要怎麼加入主畫面', { more: know.cards });
+  assert.ok(cards.some(c => c.id === 'h:pass:install:zh'), 'the help is found');
+  assert.ok(!cards.some(c => c.id.endsWith(':en')), 'in the reader’s language only');
+  assert.ok(cards.length <= 24);
+  assert.equal(readmeLead('<p>logo</p>\n\nOne forecast for where you are.\n\n> Best'), 'One forecast for where you are.');
+});

@@ -71,11 +71,17 @@ button have scrolled above it (11-17: it covered them on a 320 phone and one on 
 English words; a title counts double). Then one AI call, `showcase-ask` (Orbit-Core
 `ai-features.js`: Haiku, Luna next), on the showcase's own pass (`/showcase/pass`, as the demos
 take theirs; 20 a day an address) says the answer from those cards only and names the ones to
-open, drawn by the kit's `aiAnswer` (rows open the card). No pass, the day's answers spent,
-offline or a stuck connection (each call has a time limit): the cards code picked, as they are. An
-answer once given is kept on the device (localStorage `orbitShowcase.asked2`, 40 at most) and never asked again; the cards of what's on
-screen join the ones code picked. Nothing new is written about Orbit for it: it reads
-the tree as it stands.
+open, drawn by the kit's `aiAnswer` (rows open the card). What it reads (Jay 12-07: "how can I use
+the apps" got "not written in the books"; "make it super … smart, like it knows every details"):
+`askCards` puts `START` first every time (what Orbit is and how to begin, written by hand from the
+apps' own help and RULEBOOK 11-14), then up to two dozen cards sharing the question's words: the
+tree's, and `data/know.json` (`scripts/know.mjs`: every app's in-app help in the reader's language,
+from Orbit-Core `kit/help.mjs`; each README's opening and features; FEATURES; Jay's dated rules; the
+numbers from git). The model answers a how-to with its steps and never "the cards don't say" while
+one relates. The pass and `know.json` are fetched as the sheet opens, so the answer waits only on
+the AI (a few seconds). The showcase's AI day for everyone and each address's (Orbit-Core
+`showcase.js` `SHOW_DAY`) holds it; past it the line says so. An answer once given is kept on the
+device (localStorage `orbitShowcase.asked3`, 40 at most) and never asked again.
 
 ## Keeping it true
 
