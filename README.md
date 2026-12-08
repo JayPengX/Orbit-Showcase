@@ -28,15 +28,15 @@ One page, read top to bottom in a few minutes:
 
 | Part | What you see |
 | --- | --- |
-| The top | Ten apps a student made directing an AI, every decision measured and proven better; its numbers counted from git; every app's screen in turn |
-| 十個 App Apps | Each app's question and its special part, with 試玩 (Try) to run the real app at once |
-| 決定 Decisions | Jay at the helm: the AI team he runs, eight areas he decides (product, quality, evidence, cost, honesty, feel, fairness, privacy) in his own words and what they became (lock a line yourself, right in the page), and the tools he made beyond Orbit |
-| 成果 Results | Before and after, each number measured around its change; the trip-planning wait, felt |
-| 成長 How it grew | From the first update to today (from git), the mistakes that became rules, Jay's part and Claude's |
+| The top | What Orbit is in one line, Orbit's own mark with the ten apps around it, and two ways in: start free, or try first |
+| 十個 App Apps | Each app's poster and question, with 試玩 (Try) to run the real app at once |
+| 特色 Why Orbit | One account for ten apps; your data locked on your phone (lock a line yourself, right in the page); free with no ads; made for Taiwan |
+| 開始 Start | Three steps to start, and a QR code on a computer |
+| 怎麼做的 How it's made | In Jay's own words: three calls he made, what got better (measured before and after), what went wrong, his rules, day one to today; then the tools he made beyond Orbit |
 
 Each app has its own page (`#apps/<app>`: its screens, the real app to try, its clever parts, day one beside today), and the whole system its own (`#how`: the structure tree and the journeys), one tap deeper.
 
-- **For readers who know no tech:** plain everyday words, Chinese first and English second.
+- **For someone who has never heard of Orbit:** plain everyday words, Chinese first and English second.
 - **Open to everyone:** no sign-in and no install step; a real desktop layout as well as the phone one, in Safari and Chrome.
 - **Real apps, today's:** every deploy (and every morning) records each demo again from the app's newest code and builds it the way the app itself is built; it runs on made-up or recorded data at a fixed clock, without touching anyone's account.
 

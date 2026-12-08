@@ -2,8 +2,7 @@
    the more bar) and Orbit's own (<html data-look="native">: graphite cards,
    light numerals). One page read top to bottom, an app's page and the whole
    system's (views/). Every screen, either way up: the page lays out by its
-   own width (@container page), and from 900 px wide (and over 520 tall) a
-   side bar stands in for the bar along the top. Movement is the kit's
+   own width (@container page) under one bar along the top. Movement is the kit's
    springs and stops for prefers-reduced-motion.
    The parts the views reuse come first (the screens' row, the slider, the
    tree, the journeys, the numbers, the demo player); the frame and the
@@ -348,28 +347,6 @@
   background: color-mix(in srgb, var(--c) 16%, transparent);
   color: var(--c);
   font-size: 15px;
-}
-/* On a phone the heat map fills its card; the squares only scroll once there
-   are too many weeks for them to stay readable. */
-@container page (max-width: 559px) {
-  .sc-heatbox .sc-heat {
-    flex: 1;
-    grid-template-rows: repeat(7, auto);
-    grid-auto-columns: minmax(14px, 1fr);
-  }
-  .sc-heatbox .sc-heat .sc-cell {
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
-  }
-  .sc-heatbox .sc-weekdays {
-    grid-template-rows: repeat(7, 1fr);
-  }
-  .sc-weekdays span {
-    display: flex;
-    align-items: center;
-    line-height: 1;
-  }
 }
 /* The tree at a glance: ten branches, each naming what's inside. */
 .sc-ov {
@@ -988,60 +965,6 @@
 .sc-step-btns .sc-btn-main {
   flex: 1;
 }
-.sc-heatbox {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 4px;
-}
-.sc-weekdays,
-.sc-heat {
-  display: grid;
-  grid-template-rows: repeat(7, var(--cell));
-  gap: 3px;
-}
-.sc-heatbox,
-.sc-legend {
-  --cell: 18px;
-}
-.sc-weekdays span {
-  color: var(--q-label-3);
-  font: 500 10px/18px var(--q-font);
-}
-.sc-heat {
-  grid-auto-flow: column;
-  grid-auto-columns: var(--cell);
-}
-.sc-cell {
-  width: var(--cell);
-  height: var(--cell);
-  border-radius: 4px;
-  background: var(--q-fill-2);
-}
-.sc-cell.blank {
-  background: none;
-}
-.sc-cell.l1 {
-  background: color-mix(in srgb, var(--sc-ac) 30%, transparent);
-}
-.sc-cell.l2 {
-  background: color-mix(in srgb, var(--sc-ac) 52%, transparent);
-}
-.sc-cell.l3 {
-  background: color-mix(in srgb, var(--sc-ac) 76%, transparent);
-}
-.sc-cell.l4 {
-  background: var(--sc-ac);
-}
-.sc-legend {
-  --cell: 12px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 8px;
-  color: var(--q-label-2);
-  font: 500 11px/1 var(--q-font);
-}
 .sc-rules {
   display: grid;
   gap: 8px;
@@ -1164,9 +1087,6 @@
   .sc-stepcard {
     top: 24px;
     bottom: auto;
-  }
-  .sc-heatbox {
-    --cell: 22px;
   }
   .sc-rules {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1924,10 +1844,10 @@ html.sc-playing body {
 }
 
 /* ======== The frame, the page and the views (this redesign: 2026-11-04) ======== */
-/* The kit's tab rail never stands here: the bar along the top (a computer:
-   the side bar) is the showcase's own. The body spans the screen; the page
+/* The kit's tab rail never stands here: the bar along the top is the
+   showcase's own. The body spans the screen; the page
    centres itself in it. */
-html.q-tabrail {
+html.q-tabrail.q-tabrail.q-tabrail {
   --q-tabrail-w: 0px;
 }
 :root > body {
@@ -1975,15 +1895,8 @@ html.q-tabrail {
   color: inherit;
   text-decoration: none;
 }
-.sc-brand > span {
-  display: grid;
-}
 .sc-brand strong {
   font: 700 17px/1.1 var(--q-font);
-}
-.sc-brand small {
-  color: var(--q-label-2);
-  font: 500 12px/1.2 var(--q-font);
 }
 .sc-bar-acts {
   grid-area: acts;
@@ -2147,127 +2060,17 @@ html.q-tabrail {
     column-gap: 24px;
   }
   .sc-bar-nav {
+    align-self: center;
     margin-left: 0;
   }
   :root {
     --sc-stick: var(--sc-bar-row);
   }
 }
-
-/* ---- A computer (and a tablet on its side): the side bar ---- */
-.sc-side,
-.sc-back {
-  display: none;
-}
-@media (min-width: 900px) and (min-height: 521px) {
-  :root:root {
-    --q-tabrail-w: 248px;
-    --sc-stick: 0px;
-  }
+/* A computer: the bar's ends on the page's edges, not the screen's. */
+@media (min-width: 1152px) {
   .sc-bar {
-    display: none;
-  }
-  .sc-side {
-    position: fixed;
-    z-index: 40;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    width: 248px;
-    padding: 20px 14px 20px;
-    box-sizing: border-box;
-    overflow-y: auto;
-    border-right: 0.5px solid var(--q-sep);
-    background: var(--q-page);
-  }
-  .sc-side .sc-brand {
-    flex: none;
-    height: auto;
-    padding: 0 10px;
-  }
-  .sc-side-nav {
-    display: grid;
-    gap: 2px;
-  }
-  .sc-side-chap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px;
-    border-radius: 12px;
-    color: var(--q-label);
-    font: 600 15px/1.2 var(--q-font);
-    text-decoration: none;
-    transition: background 160ms;
-  }
-  .sc-side-chap .sc-ico {
-    color: var(--q-label-2);
-    font-size: 18px;
-  }
-  .sc-side-chap.on {
-    background: var(--q-fill-3);
-  }
-  .sc-side-chap.on .sc-ico {
-    color: var(--sc-ac);
-  }
-  .sc-side-how {
-    margin-top: 10px;
-    box-shadow: 0 -10px 0 -9.5px var(--q-sep);
-  }
-  .sc-side-apps {
-    display: grid;
-    margin: 0 0 6px 19px;
-    padding-left: 10px;
-    border-left: 1px solid var(--q-sep);
-  }
-  .sc-side-apps a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 5px 8px;
-    border-radius: 10px;
-    color: var(--q-label-2);
-    font: 500 14px/1.2 var(--q-font);
-    text-decoration: none;
-  }
-  .sc-side-apps a.on {
-    background: var(--q-fill-3);
-    color: var(--q-label);
-  }
-  @media (hover: hover) {
-    .sc-side-chap:hover,
-    .sc-side-apps a:hover {
-      background: var(--q-fill-4);
-    }
-  }
-  .sc-side-foot {
-    display: grid;
-    gap: 10px;
-    justify-items: start;
-    margin-top: auto;
-    padding: 0 10px;
-  }
-  .sc-side-btns {
-    display: flex;
-    gap: 8px;
-  }
-  .sc-side-foot p {
-    margin: 0;
-    color: var(--q-label-2);
-    font: 400 12px/1.5 var(--q-font);
-  }
-  .sc-side-foot p span {
-    display: block;
-    white-space: nowrap;
-  }
-  .page {
-    padding: 8px 48px 80px;
-  }
-  .sc-back {
-    display: inline-flex;
+    padding-inline: calc((100% - 1120px) / 2 + 16px);
   }
 }
 
@@ -2315,6 +2118,7 @@ html.q-tabrail {
   transform: scale(0.97);
 }
 .sc-back {
+  display: none; /* (the bar's own way back stands for it) */
   align-items: center;
   gap: 2px;
   margin: 24px 0 4px -4px;
@@ -2353,682 +2157,351 @@ html.q-tabrail {
   }
 }
 
-/* ---- The top: what it is, in one look ---- */
-.sc-intro {
-  display: grid;
-  gap: 28px;
-  padding: 20px 0 0;
-  scroll-margin-top: 100px;
-}
-.sc-kicker {
-  margin: 0 0 10px;
-  color: var(--q-label-2);
-  font: 600 15px/1.3 var(--q-font);
-}
-.sc-headline {
-  margin: 0;
-  font: 700 clamp(26px, 8cqi, 52px) / 1.16 var(--q-font);
-  letter-spacing: -0.02em;
-}
+/* ======== The page (views/main.mjs, 2026-12-08) ========
+   For someone who has never heard of Orbit: what it is, the ten apps, why
+   use it, how to start, then how it was made. Orbit's own look: its ring, the
+   graphite cards (--nv-card), light big numbers; the accent only on the one
+   action (免費開始用 / 打開 Orbit), every other way on is the quiet more bar. */
 .sc-ph {
   display: inline-block;
 }
-.sc-headline > span {
-  display: block;
-  text-wrap: balance;
-}
-.sc-claim {
-  margin: 12px 0 0;
-  font: 600 clamp(18px, 4.8cqi, 26px) / 1.3 var(--q-font);
-  letter-spacing: -0.01em;
-}
-.sc-claim > span {
-  display: block;
-  text-wrap: balance;
-}
-.sc-intro-lede {
-  max-width: 34em;
-  margin: 14px 0 0;
-  color: var(--q-text-2);
-  font: 400 17px/1.55 var(--q-font);
-  text-wrap: pretty;
-}
-/* The numbers: light numerals in a row, a hairline between. */
-.sc-figs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 22px 0 0;
-}
-.sc-fig {
-  min-width: 0;
-  padding: 2px 8px 2px 12px;
-  box-shadow: inset 0.5px 0 0 var(--q-sep);
-}
-.sc-fig:first-child {
-  padding-left: 0;
-  box-shadow: none;
-}
-.sc-fig strong {
-  display: block;
-  font: 300 clamp(22px, 7.4cqi, 40px) / 1.05 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.sc-fig span {
-  display: block;
-  margin-top: 4px;
-  color: var(--q-label-2);
-  font: 500 13px/1.3 var(--q-font);
-}
-/* A narrow phone: two by two, so no label breaks. */
-@container page (max-width: 339px) {
-  .sc-figs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 14px;
-  }
-  .sc-fig:nth-child(3) {
-    padding-left: 0;
-    box-shadow: none;
-  }
-  .sc-fig strong {
-    font-size: 30px;
-  }
-}
-.sc-intro-go {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 16px;
-  margin-top: 26px;
-}
-.sc-hint {
-  color: var(--q-label-2);
-  font: 400 15px/1.3 var(--q-font);
-}
-/* Three real screens, fanned, the middle one in front. */
-.sc-fan {
-  position: relative;
-  height: calc(var(--fan-w, 132px) * 2.165 + 24px);
-  --fan-w: clamp(112px, 36cqi, 150px);
-}
-.sc-fan-p {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: var(--fan-w);
-  aspect-ratio: 375 / 812;
-  overflow: hidden;
-  border-radius: calc(var(--fan-w) * 0.15);
-  background: #000;
-  box-shadow:
-    0 0 0 1px var(--nv-edge, var(--q-sep)),
-    0 20px 44px -20px rgba(0, 0, 0, 0.55);
-  transition: transform 300ms var(--sc-spring);
-}
-.sc-fan-p img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 260ms;
-}
-.sc-fan.swap .sc-fan-p img {
-  opacity: 0;
-}
-.sc-fan-0 {
-  transform: translate(-112%, 20px) rotate(-7deg) scale(0.9);
-}
-.sc-fan-1 {
-  z-index: 2;
-  transform: translateX(-50%);
-}
-.sc-fan-2 {
-  transform: translate(12%, 20px) rotate(7deg) scale(0.9);
-}
-@media (hover: hover) {
-  .sc-fan-0:hover {
-    transform: translate(-116%, 12px) rotate(-8deg) scale(0.92);
-  }
-  .sc-fan-2:hover {
-    transform: translate(16%, 12px) rotate(8deg) scale(0.92);
-  }
-}
-@container page (min-width: 760px) {
-  .sc-intro {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: center;
-    gap: 24px;
-    padding-top: 36px;
-  }
-  .sc-headline {
-    font-size: clamp(34px, 4.6cqi, 52px);
-  }
-  .sc-fig strong {
-    font-size: clamp(28px, 3.6cqi, 40px);
-  }
-  /* (The fan is 2.37 screens wide; its column 0.8 of 2 parts: 16cqi fits it.) */
-  .sc-fan {
-    --fan-w: clamp(120px, 16cqi, 196px);
-  }
-}
-/* A short screen (a phone on its side): the words first, the screens smaller. */
-@media (max-height: 520px) {
-  .sc-intro {
-    padding-top: 12px;
-  }
-  .sc-headline {
-    font-size: 32px;
-  }
-  .sc-figs {
-    margin-top: 14px;
-  }
-  .sc-intro-go {
-    margin-top: 16px;
-  }
-  .sc-fan {
-    --fan-w: 128px;
-  }
-}
-
-/* ---- 1. The ten apps ---- */
-.sc-applist {
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
-  list-style: none;
-}
-.sc-app {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-right: 14px;
-}
-.sc-app + .sc-app::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 76px;
-  height: 0.5px;
-  background: var(--q-sep);
-}
-.sc-app-main {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 12px 0 12px 14px;
-  color: inherit;
-  text-decoration: none;
-}
-.sc-app-text {
-  display: grid;
-  gap: 2px;
-  min-width: 0;
-}
-.sc-app-text small {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  color: var(--q-label-2);
-  font: 500 13px/1.2 var(--q-font);
-}
-.sc-app-chev {
-  color: var(--q-label-3);
-  font-size: 11px;
-}
-.sc-app-text strong {
-  font: 600 16px/1.35 var(--q-font);
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-}
-/* A narrow phone: 試玩 is its play mark alone (its name stays in aria-label), so the question has the room */
-@container page (max-width: 419px) {
-  .sc-app .sc-trypill {
-    width: 34px;
-    justify-content: center;
-    padding: 0;
-  }
-  .sc-app .sc-trypill-t {
-    display: none;
-  }
-}
-.sc-app-main:active {
-  opacity: 0.6;
-}
 @container page (min-width: 640px) {
-  .sc-applist {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    overflow: visible;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-  }
-  .sc-app {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 0;
-    border-radius: var(--q-r-card);
-    background: var(--nv-card, var(--sc-card));
-    box-shadow: var(--sc-edge);
-  }
-  .sc-app + .sc-app::before {
-    display: none;
-  }
-  .sc-app-main {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    padding: 18px 18px 12px;
-  }
-  .sc-app-text strong {
-    font-size: 17px;
-  }
-  .sc-app .sc-trypill {
-    align-self: flex-start;
-    margin: 0 18px 18px;
-  }
-  /* (Ten in rows of three: the last, alone on its row, takes the whole row laid out as a phone's row, as the tree's tenth branch does; it stood alone in a third of the width, 11-12.) */
-  .sc-app:last-child:nth-child(3n + 1) {
-    grid-column: 1 / -1;
-    flex-direction: row;
-    align-items: center;
-  }
-  .sc-app:last-child:nth-child(3n + 1) .sc-app-main {
-    flex: 1;
-    flex-direction: row;
-    align-items: center;
-    padding: 18px;
-  }
-  .sc-app:last-child:nth-child(3n + 1) .sc-trypill {
-    align-self: center;
-    margin: 0 18px 0 0;
+  .sc-sec {
+    padding-top: 88px;
   }
 }
-
-/* The apps' cleverest part, a quiet third line under each question. */
-.sc-app-best {
-  margin-top: 2px;
-  color: var(--q-label-2);
-  font: 400 14px/1.4 var(--q-font);
-  text-wrap: pretty;
-}
-
-/* A block's way into its tree card: 「怎麼做到的 ›」. */
-.sc-howgo {
-  display: inline-flex;
-  align-self: flex-start;
-  align-items: center;
-  gap: 3px;
-  margin: 2px 0 -4px;
-  padding: 6px 0;
-  border: 0;
-  background: none;
-  color: var(--p-c, var(--sc-ac));
-  font: 600 14px/1 var(--q-font);
-  cursor: pointer;
-}
-.sc-howgo .sc-ico {
-  font-size: 10px;
-  transition: transform 200ms var(--sc-spring);
-}
-@media (hover: hover) {
-  .sc-howgo:hover .sc-ico {
-    transform: translateX(3px);
-  }
-}
-
-/* ---- 2. Jay at the helm ---- */
-/* The team he runs, then eight areas he decides: each his words, then what
-   they became (in full weight); then the tools he made beyond Orbit. */
-.sc-crew {
-  display: grid;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 16px 18px;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
-}
-.sc-crew-flow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 4px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sc-crew-flow li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 14px/1.3 var(--q-font);
-}
-.sc-crew-flow li:not(:last-child)::after {
-  content: '›';
-  margin: 0 4px 0 2px;
-  color: var(--q-label-2);
-  font-weight: 400;
-}
-.sc-crew-flow .sc-ico {
-  color: var(--sc-ac);
-  font-size: 15px;
-}
-.sc-crew-figs {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-}
-.sc-crew-figs p {
-  display: grid;
-  gap: 2px;
-  margin: 0;
-}
-.sc-crew-figs strong {
-  font: 700 24px/1.1 var(--q-font);
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-}
-.sc-crew-figs span {
-  color: var(--q-label-2);
-  font: 500 13px/1.35 var(--q-font);
-}
-.sc-dec-area {
-  color: var(--sc-ac);
-  font: 700 13px/1 var(--q-font);
-  letter-spacing: 0.02em;
-}
-.sc-dec-said {
-  margin: 0;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid var(--sc-ac-soft);
-}
-.sc-dec-said p {
-  margin: 0;
-  color: var(--q-label-2);
-  font: 500 15px/1.5 var(--q-font);
-  text-wrap: pretty;
-}
-.sc-dec-became {
-  display: flex;
-  gap: 8px;
-  margin: 0;
-  font: 500 15px/1.5 var(--q-font);
-  text-wrap: pretty;
-}
-.sc-dec-became .sc-ico {
-  flex: none;
-  margin-top: 4px;
-  color: var(--q-green);
-  font-size: 13px;
-}
-.sc-tools-sub {
+.sc-subline {
   margin: -4px 0 12px;
   color: var(--q-label-2);
-  font: 400 15px/1.5 var(--q-font);
+  font: 400 15px/1.55 var(--q-font);
+  text-wrap: pretty;
 }
-.sc-tools {
-  display: grid;
-  gap: 12px;
+.sc-sec .sc-subhead {
+  margin: 40px 0 12px;
+  font: 700 20px/1.3 var(--q-font);
+  letter-spacing: -0.01em;
 }
-.sc-tool {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  padding: 18px;
-  border-radius: var(--q-r-card);
+.sc-howgo {
+  margin-top: auto;
+}
+/* A card of the page: Orbit's graphite, its hairline edge, no shadow box. */
+:is(.sc-why, .sc-start, .sc-call, .sc-fixbox, .sc-myrules li, .sc-tool, .sc-deeper) {
+  border-radius: var(--q-r-card, 22px);
   background: var(--nv-card, var(--sc-card));
   box-shadow: var(--sc-edge);
 }
-.sc-tool p {
+
+/* ---- The top ---- */
+.sc-hero {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 0 8px;
+  text-align: center;
+  scroll-margin-top: var(--sc-stick);
+}
+.sc-hero-ring {
+  display: grid;
+  place-items: center;
+}
+.sc-hero-ring .q-orbit-ring {
   margin: 0;
-  font: 400 15px/1.5 var(--q-font);
+}
+.sc-hero-text {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+.sc-hero-h {
+  margin: 0;
+  font: 700 32px/1.2 var(--nv-display, var(--q-font));
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.sc-hero-sub {
+  max-width: 30em;
+  margin: 0;
+  color: var(--q-label-2);
+  font: 400 17px/1.6 var(--q-font);
   text-wrap: pretty;
 }
-.sc-tool-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.sc-tool-head h4 {
-  margin: 0;
-  font: 600 16px/1.3 var(--q-font);
-}
-.sc-tool-head small {
-  color: var(--q-label-2);
-  font: 500 12px/1.3 var(--q-font);
-}
-.sc-tool .sc-tool-p {
-  font-weight: 600;
-}
-.sc-tool-r {
-  display: flex;
-  gap: 8px;
-  color: var(--q-label-2);
-}
-.sc-tool-r .sc-ico {
-  flex: none;
-  margin-top: 4px;
-  color: var(--q-green);
-  font-size: 13px;
-}
-.sc-tool-go {
+.sc-hero-go {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 16px;
-  margin-top: auto;
-}
-.sc-dec-i {
-  flex: none;
-}
-/* Apply-116, the big one: its words, then its screens (a row you swipe on a phone) */
-.sc-tool-big {
-  margin-bottom: 12px;
-}
-.sc-tool-text {
-  display: flex;
-  flex-direction: column;
+  justify-content: center;
   gap: 10px;
+  margin-top: 6px;
 }
-.sc-tool-grow {
-  display: flex;
-  gap: 8px;
+.sc-hero-go .sc-cta {
+  padding: 0 26px;
 }
-.sc-tool-grow .sc-ico {
-  flex: none;
-  margin-top: 4px;
-  color: var(--q-accent);
+.sc-cta2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 22px 0 18px;
+  border-radius: 999px;
+  background: var(--q-fill-3);
+  color: var(--q-label);
+  font: 600 17px/1 var(--q-font);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 160ms var(--sc-spring);
+}
+.sc-cta2 .sc-ico {
+  font-size: 14px;
+}
+.sc-cta2:active {
+  transform: scale(0.97);
+}
+.sc-hero-by {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 4px;
+  color: var(--q-label-2);
+  font: 500 15px/1.3 var(--q-font);
+  text-decoration: none;
+}
+.sc-hero-by .sc-ico {
   font-size: 13px;
 }
-.sc-tool-shots {
-  display: flex;
-  gap: 12px;
-  margin: 4px -18px 0;
-  padding: 2px 18px 6px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 18px;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
+@media (hover: hover) {
+  .sc-hero-by:hover {
+    color: var(--q-label);
+  }
 }
-.sc-tool-shots::-webkit-scrollbar {
+/* A phone under 360: both ways in, one row each. */
+@container page (max-width: 340px) {
+  .sc-hero-h {
+    font-size: 28px;
+  }
+  .sc-hero-go {
+    display: grid;
+    width: 100%;
+  }
+}
+/* A tablet and a computer: the words beside the ring. */
+@container page (min-width: 760px) {
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: 48px;
+    padding: 56px 0 8px;
+    text-align: left;
+  }
+  .sc-hero-ring {
+    order: 2;
+  }
+  .sc-hero-text {
+    justify-items: start;
+    gap: 18px;
+  }
+  .sc-hero-h {
+    font-size: 52px;
+    line-height: 1.12;
+  }
+  .sc-hero-sub {
+    font-size: 19px;
+  }
+  .sc-hero-go {
+    justify-content: start;
+  }
+  .sc-hero-by {
+    margin-left: -4px;
+  }
+}
+/* A phone on its side: the ring small beside the words. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .sc-hero {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    justify-items: stretch;
+    gap: 24px;
+    text-align: left;
+  }
+  .sc-hero-ring {
+    order: 2;
+  }
+  .sc-hero-text {
+    justify-items: start;
+  }
+  .sc-hero-h {
+    font-size: 30px;
+  }
+  .sc-hero-go {
+    justify-content: start;
+  }
+}
+
+/* ---- The ten apps, as their posters ---- */
+/* A phone: a row to swipe, the next one peeking; from 900 wide, all ten. */
+.sc-posters {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(64%, 240px);
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 4px 16px 12px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.sc-posters::-webkit-scrollbar {
   display: none;
 }
-.sc-tool-shots figure {
-  flex: 0 0 min(52vw, 200px);
-  margin: 0;
+.sc-poster {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
   scroll-snap-align: start;
 }
-.sc-tool-shots img {
+.sc-poster-img {
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--q-fill-4);
+  box-shadow: var(--sc-edge);
+  transition: transform 220ms var(--sc-spring);
+}
+.sc-poster-img img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
-  box-shadow: var(--sc-edge);
+  aspect-ratio: 900 / 1770;
 }
-.sc-tool-shots figcaption {
-  margin-top: 8px;
+.sc-poster-img:active {
+  transform: scale(0.98);
+}
+.sc-poster-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 2px;
+}
+.sc-poster-name {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.sc-poster-name strong {
+  font: 700 17px/1.25 var(--q-font);
+}
+.sc-poster-name > span {
   color: var(--q-label-2);
-  font: 400 13px/1.4 var(--q-font);
-  text-wrap: pretty;
+  font: 400 14px/1.4 var(--q-font);
 }
-@container page (min-width: 760px) {
-  .sc-tool-big {
-    gap: 14px;
-    padding: 24px;
-  }
-  .sc-tool-text {
-    max-width: 68ch;
-  }
-  .sc-tool-shots {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
-    margin: 6px 0 0;
-    padding: 0;
+.sc-poster .sc-trypill {
+  height: 32px;
+  padding: 0 12px 0 10px;
+  font-size: 14px;
+}
+@container page (min-width: 900px) {
+  .sc-posters {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 32px;
+    margin: 0;
+    padding: 4px 0 0;
     overflow: visible;
   }
-}
-@container page (min-width: 760px) {
-  .sc-crew {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 24px;
-    padding: 18px 24px;
+  .sc-poster-foot {
+    display: grid;
+    gap: 8px;
   }
-  .sc-crew-figs {
-    grid-template-columns: repeat(3, auto);
-    gap: 24px;
-  }
-  .sc-tools {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
+  .sc-poster .sc-trypill {
+    justify-self: start;
   }
 }
-.sc-decs {
+@media (hover: hover) {
+  .sc-poster-img:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* ---- Why use it ---- */
+.sc-whys {
   display: grid;
   gap: 12px;
 }
-.sc-dec {
-  --p-c: var(--sc-ac);
+.sc-why {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
-  padding: 18px;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
+  padding: 20px;
 }
-.sc-dec-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 10px;
-}
-.sc-dec-i {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--sc-ac-soft);
-  color: var(--sc-ac);
-  font-size: 17px;
-}
-.sc-dec-q {
+.sc-why h3 {
   margin: 0;
-  font: 600 20px/1.35 var(--q-font);
+  font: 700 20px/1.3 var(--q-font);
   letter-spacing: -0.01em;
-  text-wrap: balance;
 }
-.sc-dec-rules {
-  display: grid;
-  gap: 8px;
+.sc-why > p {
   margin: 0;
-  padding: 14px;
-  border-radius: var(--q-r-cell);
-  background: var(--q-fill-4);
-  list-style: none;
+  color: var(--q-label-2);
+  font: 400 15px/1.6 var(--q-font);
+  text-wrap: pretty;
 }
-.sc-dec-rules li {
+.sc-why-apps {
+  display: grid;
+  gap: 12px 6px;
+  margin: 4px 0;
+}
+.sc-why-app {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--q-label-2);
+  font: 500 12px/1.2 var(--q-font);
+  text-decoration: none;
+}
+.sc-why-app img {
+  width: min(52px, 100%);
+  height: auto;
+  border-radius: 22.5%;
+}
+.sc-why-app span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sc-why-pair {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font: 500 15px/1.35 var(--q-font);
+  gap: 6px;
+  margin: auto 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--q-fill-4);
+  font: 500 14px/1.45 var(--q-font);
 }
-.sc-dec-rules .sc-ico {
+.sc-why-pair img {
   flex: none;
-  color: var(--q-green);
-  font-size: 13px;
+  border-radius: 22.5%;
 }
-.sc-dec .sc-howgo {
-  margin-top: auto;
+.sc-why-pair .sc-why-arrow {
+  color: var(--q-label-3);
+  font-size: 11px;
 }
-@container page (min-width: 760px) {
-  .sc-decs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .sc-dec {
-    padding: 22px 24px 18px;
-  }
-  .sc-dec.has-art {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template:
-      'head art' auto
-      'q art' auto
-      'said art' auto
-      'became art' auto
-      'how art' 1fr / minmax(0, 1fr) minmax(0, 1fr);
-    gap: 14px 32px;
-  }
-  .has-art > .sc-dec-head {
-    grid-area: head;
-  }
-  .has-art > .sc-dec-q {
-    grid-area: q;
-  }
-  .has-art > .sc-dec-said {
-    grid-area: said;
-  }
-  .has-art > .sc-dec-became {
-    grid-area: became;
-  }
-  .has-art > .sc-howgo {
-    grid-area: how;
-    align-self: end;
-  }
-  .has-art > :is(.sc-dec-rules, .sc-lock) {
-    grid-area: art;
-    align-self: center;
-  }
+.sc-why-pair span {
+  margin-left: 6px;
 }
-/* The data lock, done in the page: a line typed, what the cloud would keep. */
+/* The lock, done for real on the page. */
 .sc-lock {
   display: grid;
   gap: 8px;
-  padding: 14px;
-  border-radius: var(--q-r-cell);
-  background: var(--q-fill-4);
-}
-.sc-lock-label,
-.sc-lock-note {
-  margin: 0;
-}
-.sc-lock-label {
-  font: 600 14px/1.35 var(--q-font);
 }
 .sc-lock-row {
   display: flex;
@@ -3038,235 +2511,554 @@ html.q-tabrail {
   flex: 1;
   min-width: 0;
 }
+.sc-lock-go,
+.sc-race-go {
+  color: var(--q-label);
+}
 .sc-lock-go {
   flex: none;
-  padding: 0 16px;
+  gap: 6px;
+}
+.sc-lock-go .sc-ico {
+  font-size: 15px;
 }
 .sc-lock-out {
   display: block;
+  min-height: 3.2em;
+  max-height: 6.4em;
+  overflow: hidden;
   padding: 10px 12px;
-  border-radius: var(--q-r-cell);
-  background: var(--q-fill-3);
-  color: var(--q-label-2);
-  font: 400 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-radius: 12px;
+  background: var(--q-fill-4);
+  color: var(--q-label);
+  font: 400 13px/1.6 ui-monospace, 'SF Mono', Menlo, monospace;
   overflow-wrap: anywhere;
 }
-.sc-lock-out:empty {
-  display: none;
-}
+.sc-lock-out.idle,
 .sc-lock-out.busy {
+  color: var(--q-label-2);
   font-family: var(--q-font);
+  font-size: 14px;
 }
 .sc-lock-note {
+  margin: 0;
   color: var(--q-label-2);
-  font: 400 12px/1.4 var(--q-font);
+  font: 400 13px/1.5 var(--q-font);
+}
+/* Free: three zeros, big and light. */
+.sc-zeros {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-zeros li {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+}
+.sc-zeros strong {
+  font: 300 34px/1.1 var(--nv-display, var(--q-font));
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sc-zeros span {
+  color: var(--q-label-2);
+  font: 500 13px/1.35 var(--q-font);
+}
+.sc-tw {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-tw li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font: 500 15px/1.45 var(--q-font);
+}
+.sc-tw img {
+  flex: none;
+  border-radius: 22.5%;
+}
+@container page (min-width: 760px) {
+  .sc-whys {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .sc-why {
+    padding: 24px;
+  }
 }
 
-/* ---- 3. It got better, before → after ----
-   A card each: the problem, the old number struck through, the new one
-   large in the accent; the ones Jay raised himself carry his day. */
-.sc-solved {
+/* ---- How to start ---- */
+.sc-start {
+  display: grid;
+  gap: 20px;
+  padding: 20px;
+}
+.sc-steps {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-steps li {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+}
+.sc-start-n {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--q-fill-3);
+  font: 600 16px/1 var(--q-font);
+  font-variant-numeric: tabular-nums;
+}
+.sc-steps strong {
+  display: block;
+  padding-top: 5px;
+  font: 600 17px/1.3 var(--q-font);
+}
+.sc-steps p {
+  margin: 4px 0 0;
+  color: var(--q-label-2);
+  font: 400 15px/1.55 var(--q-font);
+  overflow-wrap: anywhere;
+}
+.sc-start-go {
   display: grid;
   gap: 10px;
 }
-.sc-fix {
+.sc-start-note {
+  margin: 0;
+  color: var(--q-label-3);
+  font: 400 13px/1.5 var(--q-font);
+  text-align: center;
+}
+.sc-qr,
+.sc-wide-only {
+  display: none;
+}
+@container page (min-width: 760px) {
+  .sc-start {
+    grid-template-columns: minmax(0, 1fr) 220px;
+    align-items: center;
+    gap: 40px;
+    padding: 32px;
+  }
+  .sc-narrow-only {
+    display: none;
+  }
+  .sc-wide-only {
+    display: block;
+  }
+  .sc-qr {
+    display: block;
+    justify-self: center;
+    width: 168px;
+    height: 168px;
+    padding: 4px;
+    border-radius: 18px;
+    background: #fff;
+  }
+  .sc-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* ---- How it was made ---- */
+.sc-made-intro {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  min-width: 0;
-  padding: 14px 16px;
-  border: 0;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition:
-    transform 220ms var(--sc-spring),
-    box-shadow 220ms;
+  gap: 24px;
 }
-.sc-fix:active {
-  transform: scale(0.98);
-}
-.sc-fix-what {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 500 15px/1.35 var(--q-font);
+.sc-made-words p {
+  margin: 0 0 14px;
+  font: 400 17px/1.75 var(--q-font);
   text-wrap: pretty;
 }
-.sc-fix-what .sc-appicon {
-  flex: none;
+.sc-made-words p:last-child {
+  margin-bottom: 0;
 }
-.sc-fix-nums {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
+.sc-figs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 0.5px solid var(--q-sep);
+  list-style: none;
 }
-.sc-fix-was {
-  color: var(--q-label-3);
-  font: 400 18px/1.2 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
-  text-decoration-thickness: 1.5px;
-  white-space: nowrap;
-}
-.sc-fix-arrow {
-  display: inline-flex;
-  color: var(--q-label-3);
-  font-size: 11px;
-}
-.sc-fix-now {
-  color: var(--sc-ac);
-  font: 400 30px/1.1 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.015em;
-  white-space: nowrap;
-}
-.sc-fix-tail {
-  color: var(--q-label-2);
-  font: 400 14px/1.3 var(--q-font);
-}
-.sc-fix-jay {
-  display: inline-flex;
-  justify-self: start;
-  align-items: center;
+.sc-figs li {
+  display: grid;
+  align-content: start;
   gap: 4px;
-  padding: 4px 9px 4px 7px;
-  border-radius: 999px;
-  background: var(--q-fill-3);
+  min-width: 0;
+}
+.sc-figs strong {
+  display: grid;
+  font: 300 32px/1.1 var(--nv-display, var(--q-font));
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.sc-figs strong span {
+  margin-top: 2px;
+  font: 600 14px/1.3 var(--q-font);
+  letter-spacing: 0;
+}
+.sc-figs small {
   color: var(--q-label-2);
-  font: 500 12px/1.2 var(--q-font);
+  font: 400 13px/1.4 var(--q-font);
 }
-.sc-fix-jay .sc-ico {
-  font-size: 12px;
-}
-@container page (min-width: 640px) {
-  .sc-solved {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .sc-fix {
-    padding: 18px 20px;
-  }
-  .sc-fix-now {
-    font-size: 34px;
+@container page (max-width: 340px) {
+  .sc-figs strong {
+    font-size: 27px;
   }
 }
-/* The trip-planning wait, felt: two bars filling over their measured times. */
+/* A phone under 360: the cards a little roomier inside, all ten apps on two rows. */
+@container page (max-width: 340px) {
+  .sc-why {
+    padding: 18px 16px;
+  }
+  .sc-why-apps {
+    column-gap: 2px;
+  }
+  .sc-why-app span {
+    overflow: visible;
+    font-size: 11px;
+  }
+  .sc-zeros strong {
+    font-size: 30px;
+  }
+}
+@container page (min-width: 760px) {
+  .sc-made-intro {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .sc-made-words p {
+    font-size: 18px;
+  }
+  .sc-figs {
+    grid-template-columns: none;
+    gap: 22px;
+    padding: 4px 0 0 28px;
+    border-top: 0;
+    border-left: 0.5px solid var(--q-sep);
+  }
+  .sc-figs strong {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 44px;
+  }
+}
+/* Three calls */
+.sc-calls {
+  display: grid;
+  gap: 12px;
+}
+.sc-call {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+.sc-call-day {
+  color: var(--q-label-3);
+  font: 500 13px/1.2 var(--q-font);
+}
+.sc-call h4 {
+  margin: 0;
+  font: 700 18px/1.35 var(--q-font);
+  text-wrap: balance;
+}
+.sc-call p {
+  margin: 0 0 4px;
+  color: var(--q-label-2);
+  font: 400 15px/1.6 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (min-width: 760px) {
+  .sc-calls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 16px;
+  }
+  /* (Each card's date, question, words and way in on one line across, the undated one too.) */
+  .sc-call {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-content: start;
+  }
+  .sc-call-day {
+    grid-row: 1;
+  }
+  .sc-call h4 {
+    grid-row: 2;
+  }
+  .sc-call p {
+    grid-row: 3;
+  }
+  .sc-call .sc-howgo {
+    grid-row: 4;
+    align-self: end;
+  }
+}
+/* What got better: the wait felt, then each measured before and after. */
+.sc-fixbox {
+  padding: 6px 16px 14px;
+}
+.sc-fixbox > .q-more {
+  margin-top: 6px;
+}
 .sc-race {
   display: grid;
   gap: 10px;
-  margin: 0 0 10px;
-  padding: 16px;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
+  padding: 14px 0 16px;
 }
 .sc-race-head {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
-}
-.sc-race-head > span {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-}
-.sc-race-head strong {
-  font: 500 15px/1.35 var(--q-font);
+  gap: 10px;
 }
 .sc-race-go {
-  min-height: 36px;
-  padding: 0 14px;
-  font-size: 15px;
+  flex: none;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px 0 11px;
+  font-size: 14px;
+}
+.sc-race-go .sc-ico {
+  font-size: 12px;
 }
 .sc-race-row {
   display: grid;
-  grid-template-columns: 3.4em minmax(0, 1fr) 4.6em;
+  grid-template-columns: 2.6em minmax(0, 1fr) 4.6em;
   align-items: center;
   gap: 10px;
-}
-.sc-race-label {
   color: var(--q-label-2);
-  font: 500 13px/1 var(--q-font);
+  font: 500 14px/1.2 var(--q-font);
 }
 .sc-race-bar {
   height: 10px;
   overflow: hidden;
-  border-radius: 5px;
-  background: var(--q-fill-3);
+  border-radius: 999px;
+  background: var(--q-fill-4);
 }
 .sc-race-fill {
   display: block;
+  width: 0;
   height: 100%;
   border-radius: inherit;
-  background: var(--q-label-2);
-  transform: scaleX(0);
-  transform-origin: left;
+  background: var(--q-label-3);
 }
 .sc-race-row.now .sc-race-fill {
-  background: var(--sc-ac);
+  background: var(--q-green);
 }
 .sc-race.go .sc-race-fill {
-  transform: scaleX(1);
-  transition: transform var(--s) linear;
+  width: 100%;
+  transition: width var(--s) linear;
 }
 .sc-race-end {
-  color: var(--q-label-2);
-  font: 400 16px/1 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
   text-align: right;
-  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.45;
   transition: opacity 200ms;
 }
-.sc-race.go .sc-race-row:not(.done) .sc-race-end {
-  opacity: 0.25;
+.sc-race:not(.go) .sc-race-end,
+.sc-race-row.done .sc-race-end {
+  opacity: 1;
 }
-.sc-race-row.now .sc-race-end {
-  color: var(--sc-ac);
-  font-weight: 600;
+.sc-race-row.now.done .sc-race-end {
+  color: var(--q-label);
+  font-weight: 700;
 }
-.sc-race-note {
-  margin: 0;
-  color: var(--q-label-2);
-  font: 400 12px/1.4 var(--q-font);
+.sc-fixes {
+  display: grid;
 }
-.sc-race .sc-howgo {
-  margin: -4px 0 -6px;
-}
-.sc-solved[hidden] {
+.sc-fixes[hidden] {
   display: none;
 }
-.sc-solved + .sc-solved {
-  margin-top: 10px;
+.sc-fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  width: 100%;
+  padding: 14px 0;
+  border: 0;
+  border-top: 0.5px solid var(--q-sep);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-@media (prefers-reduced-motion: reduce) {
-  .sc-race.go .sc-race-fill {
-    transition: none;
-  }
+.sc-fix-what {
+  display: flex;
+  flex: 1 1 14em;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: 500 15px/1.4 var(--q-font);
+}
+.sc-fix-what img {
+  flex: none;
+  border-radius: 22.5%;
+}
+.sc-fix-nums {
+  display: flex;
+  flex: none;
+  align-items: baseline;
+  gap: 6px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.sc-fix-was {
+  color: var(--q-label-3);
+  font: 400 14px/1.2 var(--q-font);
+}
+.sc-fix-arrow {
+  color: var(--q-label-3);
+  font-size: 10px;
+}
+.sc-fix-now {
+  font: 700 18px/1.2 var(--q-font);
+  font-variant-numeric: tabular-nums;
+}
+.sc-fix-jay {
+  flex-basis: 100%;
+  padding-left: 34px;
+  color: var(--q-label-3);
+  font: 400 12.5px/1.3 var(--q-font);
 }
 @media (hover: hover) {
-  .sc-fix:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--sc-edge), 0 10px 26px -14px rgba(0, 0, 0, 0.35);
+  .sc-fix:hover .sc-fix-what > span {
+    text-decoration: underline;
+    text-decoration-color: var(--q-label-3);
+    text-underline-offset: 3px;
   }
 }
-
-.sc-system {
-  scroll-margin-top: var(--sc-stick);
+@container page (min-width: 640px) {
+  .sc-fixbox {
+    padding: 8px 24px 18px;
+  }
 }
-
-/* ---- 4. How it grew ----
-   The milestones down a line (two columns on a wide page), each date from
-   git or a decision's day; a decision's dot in the accent. Then the mistakes
-   that became rules, the count of rules, and who does what. */
+/* What went wrong */
+.sc-oops {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-oops li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 0.5px solid var(--q-sep);
+}
+.sc-oops li:last-child {
+  border-bottom: 0.5px solid var(--q-sep);
+}
+.sc-oops time {
+  color: var(--q-label-3);
+  font: 500 13px/1.3 var(--q-font);
+}
+.sc-oops strong {
+  font: 700 17px/1.4 var(--q-font);
+}
+.sc-oops p {
+  margin: 4px 0 0;
+  color: var(--q-label-2);
+  font: 400 15px/1.65 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (min-width: 640px) {
+  .sc-oops li {
+    grid-template-columns: 7em minmax(0, 1fr);
+    gap: 16px;
+    padding: 20px 0;
+  }
+  .sc-oops time {
+    padding-top: 3px;
+  }
+  .sc-oops p {
+    max-width: 44em;
+  }
+}
+/* Rules: a row to swipe on a phone, a grid wider. */
+.sc-myrules {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(84%, 320px);
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 2px 16px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+  list-style: none;
+}
+.sc-myrules::-webkit-scrollbar {
+  display: none;
+}
+.sc-myrules li {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 18px;
+  scroll-snap-align: start;
+}
+.sc-rule-at {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--q-label-2);
+  font: 500 13px/1.2 var(--q-font);
+}
+.sc-rule-at img {
+  border-radius: 22.5%;
+}
+.sc-myrules p {
+  margin: 0;
+  font: 400 15px/1.65 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (min-width: 640px) {
+  .sc-myrules {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+@container page (min-width: 960px) {
+  .sc-myrules {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+/* Day one to today */
 .sc-tl {
+  position: relative;
+  display: grid;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -3274,11 +3066,10 @@ html.q-tabrail {
 .sc-tl li {
   position: relative;
   display: grid;
-  grid-template-columns: 5.8em 28px minmax(0, 1fr);
+  grid-template-columns: 5.2em 28px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
-  padding: 5px 0;
-  font-size: 13px;
+  gap: 12px;
+  min-height: 40px;
   break-inside: avoid;
 }
 .sc-tl li::before {
@@ -3286,9 +3077,9 @@ html.q-tabrail {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(5.8em + 10px + 13px);
-  width: 2px;
-  background: var(--q-fill-3);
+  left: calc(5.2em + 12px + 13.5px);
+  width: 1px;
+  background: var(--q-sep);
 }
 .sc-tl li:first-child::before {
   top: 50%;
@@ -3297,11 +3088,10 @@ html.q-tabrail {
   bottom: 50%;
 }
 .sc-tl time {
-  color: var(--q-label-2);
+  color: var(--q-label-3);
   font: 500 13px/1.2 var(--q-font);
   font-variant-numeric: tabular-nums;
   text-align: right;
-  white-space: nowrap;
 }
 .sc-tl-mark {
   position: relative;
@@ -3310,271 +3100,229 @@ html.q-tabrail {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
+  background: var(--q-page);
   color: var(--q-label-2);
-  font-size: 14px;
+  font-size: 15px;
 }
-.sc-tl-mark .sc-appicon {
-  width: 22px;
-  height: 22px;
+.sc-tl-mark img {
+  border-radius: 22.5%;
 }
 .sc-tl-say {
-  font: 400 15px/1.4 var(--q-font);
-  text-wrap: pretty;
+  font: 400 15px/1.35 var(--q-font);
 }
 .sc-tl-call .sc-tl-mark {
-  background: var(--sc-ac);
-  box-shadow: none;
-  color: #fff;
+  background: var(--q-fill-3);
+  color: var(--q-label);
 }
 .sc-tl-call .sc-tl-say {
-  font-weight: 600;
+  font-weight: 700;
 }
 @container page (min-width: 760px) {
   .sc-tl {
+    display: block;
     columns: 2;
     column-gap: 40px;
   }
-}
-.sc-lessons {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.sc-lessons li {
-  display: grid;
-  gap: 6px;
-  padding: 14px 16px;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
-}
-.sc-lesson-was {
-  color: var(--q-label-2);
-  font: 400 14px/1.45 var(--q-font);
-  text-wrap: balance;
-}
-.sc-lesson-rule {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 15px/1.35 var(--q-font);
-}
-.sc-lesson-rule .sc-ico {
-  flex: none;
-  color: var(--q-green);
-  font-size: 13px;
-}
-/* A few of Jay's rules as written: the app and its day, then the rule. */
-.sc-rulesample-lead {
-  margin: 0 0 12px;
-  color: var(--q-label-2);
-  font: 400 15px/1.45 var(--q-font);
-}
-.sc-rulesample-at {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--q-label-2);
-  font: 500 13px/1.3 var(--q-font);
-}
-.sc-rulesample-t {
-  font: 400 15px/1.5 var(--q-font);
-}
-@container page (min-width: 640px) {
-  .sc-lessons {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  .sc-tl li:first-child::before,
+  .sc-tl li:last-child::before {
+    top: 0;
+    bottom: 0;
   }
 }
 
-/* Jay and Claude side by side, each led by the one number that proves their
-   part. */
-.sc-roles {
-  display: grid;
-  gap: 10px;
-}
-.sc-role {
+/* ---- What else he made ---- */
+.sc-tool {
   display: flex;
   flex-direction: column;
+  gap: 10px;
   min-width: 0;
-  padding: 18px;
-  border-radius: var(--q-r-card);
-  background: var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
+  padding: 20px;
 }
-.sc-role-head {
+.sc-tool-head {
   display: flex;
   align-items: center;
   gap: 12px;
 }
-.sc-role-head > span:last-child {
+.sc-tool-head > span:last-child {
   display: grid;
+  gap: 2px;
+  min-width: 0;
 }
-.sc-role-head strong {
-  font: 600 20px/1.2 var(--q-font);
-}
-.sc-role-head small {
-  color: var(--q-label-2);
-  font: 400 14px/1.3 var(--q-font);
-}
-.sc-role-mark {
-  display: inline-grid;
+.sc-tool-i {
+  display: grid;
   flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  font-size: 22px;
-}
-.sc-role-mark.jay {
+  border-radius: 12px;
   background: var(--q-fill-3);
   color: var(--q-label);
+  font-size: 22px;
 }
-.sc-role-mark.claude {
-  --cl: #d97757;
-  background: color-mix(in srgb, var(--cl) 18%, transparent);
-  color: var(--cl);
-}
-.sc-role-fig {
-  display: grid;
-  gap: 2px;
-  margin: 18px 0 14px;
-}
-.sc-role-fig strong {
-  font: 300 48px/1 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-.sc-role-fig span {
-  color: var(--q-label-2);
-  font: 400 14px/1.35 var(--q-font);
-}
-.sc-role-does {
-  display: grid;
-  gap: 8px;
+.sc-tool h4 {
   margin: 0;
-  padding: 12px 0 0;
-  box-shadow: inset 0 0.5px 0 var(--q-sep);
+  font: 700 18px/1.3 var(--q-font);
+}
+.sc-tool small {
+  color: var(--q-label-2);
+  font: 400 13px/1.3 var(--q-font);
+}
+.sc-tool p {
+  margin: 0;
+  color: var(--q-label-2);
+  font: 400 15px/1.6 var(--q-font);
+  text-wrap: pretty;
+}
+.sc-tool-go {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+.sc-tool-go .q-more {
+  flex: 1;
+}
+.sc-tool-big {
+  gap: 18px;
+}
+.sc-tool-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.sc-tool-shots {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 132px;
+  gap: 10px;
+  margin: 0 -20px;
+  padding: 0 20px 2px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 20px;
+  scrollbar-width: none;
   list-style: none;
 }
-.sc-role-does li {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font: 400 15px/1.4 var(--q-font);
+.sc-tool-shots::-webkit-scrollbar {
+  display: none;
 }
-.sc-role-does .sc-ico {
-  flex: none;
-  margin-top: 3px;
-  color: var(--q-label-3);
-  font-size: 14px;
+.sc-tool-shots li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  scroll-snap-align: start;
 }
-@container page (min-width: 560px) {
-  .sc-roles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .sc-role {
-    padding: 22px 24px;
-  }
-  .sc-role-fig strong {
-    font-size: 56px;
-  }
+.sc-tool-shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 780 / 1536;
+  border-radius: 12px;
+  box-shadow: var(--sc-edge);
 }
-
-/* The numbers: each card opens on what it says, in one figure. */
-.sc-numfig {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 8px;
-  margin: 0 0 14px;
-}
-.sc-numfig strong {
-  font: 300 40px/1 var(--nv-display, var(--q-font));
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-}
-.sc-numfig span {
+.sc-tool-shots span {
   color: var(--q-label-2);
-  font: 400 14px/1.3 var(--q-font);
+  font: 400 12px/1.35 var(--q-font);
 }
-.sc-made-nums {
+.sc-tools {
+  display: grid;
+  gap: 12px;
   margin-top: 12px;
-  scroll-margin-top: var(--sc-stick);
 }
-.sc-made-nums .sc-h3 {
-  font: 600 16px/1.3 var(--q-font);
+@container page (min-width: 760px) {
+  .sc-tool-big {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    align-items: start;
+    gap: 32px;
+    padding: 28px;
+  }
+  .sc-tool-text {
+    align-self: stretch;
+  }
+  .sc-tool-shots {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .sc-tools {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
 }
 
-/* ---- Where the page ends ----
-   The journey of one tap across the system, and 問 Orbit. */
-.sc-journey {
+/* ---- Where the page ends ---- */
+.sc-end .sc-ask {
+  margin-top: 0;
+}
+.sc-deeper {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
   margin-top: 12px;
-  padding: 18px;
-  border-radius: var(--q-r-card);
-  background: radial-gradient(120% 140% at 100% 0%, var(--sc-ac-soft), transparent 60%), var(--nv-card, var(--sc-card));
-  box-shadow: var(--sc-edge);
+  padding: 16px 18px;
   color: inherit;
   text-decoration: none;
 }
-.sc-journey-t {
+.sc-deeper > span:first-child {
   display: grid;
   flex: 1;
   gap: 3px;
   min-width: 0;
 }
-.sc-journey-t strong {
-  font: 600 17px/1.3 var(--q-font);
+.sc-deeper strong {
+  font: 600 16px/1.3 var(--q-font);
 }
-.sc-journey-t small {
+.sc-deeper small {
   color: var(--q-label-2);
   font: 400 14px/1.4 var(--q-font);
 }
-.sc-journey-flow {
-  display: none;
-  align-items: center;
-  gap: 6px;
-}
-.sc-journey-i {
-  display: inline-grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: var(--q-page);
-  box-shadow: var(--sc-edge);
-  color: var(--sc-ac);
-  font-size: 18px;
-}
-.sc-journey-arrow {
-  width: 22px;
-  height: 2px;
-  border-radius: 1px;
-  background: repeating-linear-gradient(90deg, var(--sc-ac) 0 4px, transparent 4px 8px);
-  opacity: 0.6;
-}
-.sc-journey-chev {
-  flex: none;
+.sc-deeper > .sc-ico {
   color: var(--q-label-3);
-  font-size: 12px;
+  font-size: 14px;
 }
-@container page (min-width: 640px) {
-  .sc-journey {
-    padding: 20px 24px;
-  }
-  .sc-journey-flow {
-    display: flex;
-  }
+.sc-foot {
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 0.5px solid var(--q-sep);
+}
+.sc-foot p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font: 600 15px/1.4 var(--q-font);
+}
+.sc-foot p img {
+  border-radius: 22.5%;
+}
+.sc-foot .sc-foot-small {
+  display: block;
+  margin-top: 10px;
+  color: var(--q-label-3);
+  font: 400 13px/1.55 var(--q-font);
 }
 
+/* ---- The bar's own way in ---- */
+.sc-barcta {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--sc-ac);
+  color: #fff;
+  font: 600 14px/1 var(--q-font);
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 160ms var(--sc-spring);
+}
+.sc-barcta:active {
+  transform: scale(0.96);
+}
 /* 問 Orbit: the box where the page ends, the pill along the bottom, the
    conversation's sheet and a card's own ask (views/ask.mjs). */
 .sc-ask-mark {
@@ -3715,10 +3463,9 @@ html[data-view='how'] .sc-dock.how-off {
   color: var(--q-label);
   font-size: 17px;
 }
-/* A computer: the pill centred under the page, beside the side bar. */
+/* A computer: the pill a little wider, a little higher. */
 @media (min-width: 900px) and (min-height: 521px) {
   .sc-dock {
-    left: calc(50% + 124px);
     bottom: 22px;
     width: 460px;
   }
