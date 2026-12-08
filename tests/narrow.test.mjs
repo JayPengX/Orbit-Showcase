@@ -1,5 +1,5 @@
 // At 320: a phone demo's label beside 即時 and ↻ is never cut with …, the
-// homepage's Orbit card keeps its line and its ten icons inside (2026-11-12:
+// homepage fits with every app's name whole on Orbit's card (2026-11-12:
 // 「試玩 · 範例資料，什麼都…」), and 成果's numbers stay in their cards.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,10 +28,15 @@ test('at 320 the phone demo label fits beside 即時 and ↻', async t => {
     await page.setContent(`<style>${css}</style><div class="sc-player full">${shorts.map(head).join('')}</div>`);
     const cut = await page.evaluate(() => [...document.querySelectorAll('.sc-player-name small')].filter(s => s.scrollWidth > s.clientWidth + 1).map(s => s.textContent));
     assert.deepEqual(cut, []);
+    // The homepage (Jay 12-08's): nothing wider than the phone, every app's name whole on Orbit's card.
     await page.setContent(home.replace(/<script[\s\S]*?<\/script>/g, ''));
-    const fit = await page.evaluate(() => { const sub = document.querySelector('.f-sub'), row = document.querySelector('.f-apps'), card = document.querySelector('.feature'); return { lines: Math.round(sub.getBoundingClientRect().height / parseFloat(getComputedStyle(sub).lineHeight)), over: row.scrollWidth > card.clientWidth - 40 + 1 }; });
-    assert.equal(fit.lines, 1, "Orbit's line on one line");
-    assert.equal(fit.over, false, "every app's icon fits on Orbit's card");
+    const fit = await page.evaluate(() => {
+      const card = document.querySelector('.orbit').getBoundingClientRect();
+      return { wide: document.documentElement.scrollWidth, apps: document.querySelectorAll('.app').length, cut: [...document.querySelectorAll('.app b')].filter(b => b.scrollWidth > b.clientWidth + 1 || b.getBoundingClientRect().right > card.right).map(b => b.textContent) };
+    });
+    assert.equal(fit.wide, 320, 'the homepage scrolls sideways at 320');
+    assert.equal(fit.apps, 10);
+    assert.deepEqual(fit.cut, [], "an app's name cut on Orbit's card");
     // 整個系統's branch rail: the family mark and every branch on one row (eleven of them now).
     await page.setViewportSize({ width: 320, height: 700 });
     await page.setContent(`<style>${css}</style><main class="page" style="padding:0 16px"><nav class="sc-rail">${'<button class="sc-rail-b">●</button>'.repeat(11)}</nav></main>`);
