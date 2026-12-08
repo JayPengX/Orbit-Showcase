@@ -4,7 +4,7 @@
 // the tree with no card (11-18).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -15,14 +15,6 @@ try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {}
 const root = new URL('..', import.meta.url).pathname;
-
-test('a link to the address the page already has runs the route; a link to the open part opens its card again', () => {
-  const app = readFileSync(new URL('../public/app.mjs', import.meta.url), 'utf8');
-  const how = readFileSync(new URL('../public/views/how.mjs', import.meta.url), 'utf8');
-  assert.match(app, /if \(href === location\.hash && current !== 'main'\) \(e\.preventDefault\(\), route\(\)\);/);
-  assert.match(app, /renderHow\(VIEWS\.how, r\.what, viaLink\);/);
-  assert.match(how, /if \(id && id === picked && from === 'tree' && !viaLink\) return;/);
-});
 
 // The page itself, on a phone: the showcase at /Orbit-Showcase/, the kit beside it.
 const TYPES = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png' };

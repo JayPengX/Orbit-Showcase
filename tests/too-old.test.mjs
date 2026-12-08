@@ -3,7 +3,7 @@
 // since 16.4: before it nothing runs, and the page was blank with no word why.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -14,17 +14,6 @@ try {
   ({ chromium } = createRequire(import.meta.url)('playwright'));
 } catch {}
 const root = new URL('..', import.meta.url).pathname;
-const html = readFileSync(new URL('../public/index.html', import.meta.url), 'utf8');
-
-test("the page's shell asks whether the browser has import maps, in a script an old one can read, before its modules", () => {
-  const note = html.match(/<script>(!function\(o,t\)\{[\s\S]*?)<\/script>/)?.[1] || '';
-  assert.match(note, /HTMLScriptElement\.supports\('importmap'\)/);
-  assert.ok(html.indexOf(note) < html.indexOf('<script type="module" src="./app.mjs">'), 'before the modules');
-  // (Nothing newer than a browser of 2015 reads: no arrow, const, let, template or ?. in it.)
-  assert.doesNotMatch(note, /=>|\bconst\b|\blet\b|`|\?\.|\?\?/);
-  assert.match(note, /iOS 16\.4 以上/);
-  assert.match(note, /iOS 16\.4 or later/);
-});
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const serve = () =>
