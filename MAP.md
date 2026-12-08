@@ -55,7 +55,9 @@ too and have no such line: there that Safari still sees a blank page.
 Jay's own homepage lives here too: `public/home/index.html`, one self-contained file (no kit,
 no betting, open to all) that the `orbit-home` Worker serves at https://jaypengx.com/ (published to Cloudflare by `deploy/cf-site.mjs`). It leads with Orbit (a card of its own, opening
 orbit.jaypengx.com/app/), then the
-showcase and GitHub.
+showcase and GitHub. 大學選系 (the Apply-116 repo, not an Orbit app) is put at https://jaypengx.com/apply/
+by the deploy, from its main (`.github/workflows/deploy.yml`; the hourly look deploys again when its
+main moves on: `scripts/demo/stale.mjs`).
 
 The views are `public/views/*.mjs`; `public/shell.mjs` holds what they share (language, icons, app titles, screenshot addresses, a card's problem → idea → result). The look is the kit's
 (`Orbit-Core/kit`), with the showcase's own `public/showcase.css`.
