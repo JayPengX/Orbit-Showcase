@@ -11,9 +11,12 @@ import { join } from 'node:path';
 import { DEMOS } from './apps.mjs';
 
 const LIVE = 'https://jaypengx.com/showcase/demo/_demo/heads.json';
+// 大學選系 at jaypengx.com/apply/ (Apply-116's built pages, put in by deploy.yml): the main it was taken from.
+const APPLY_LIVE = 'https://jaypengx.com/apply/head.txt';
+export const APPLY_REPO = 'apply-116';
 const OWNER = 'JayPengX';
 
-export async function stale({ live = null, mainOf = null, kitNow = null } = {}) {
+export async function stale({ live = null, mainOf = null, kitNow = null, applyLive } = {}) {
   const was = live ?? (await fetch(LIVE, { signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.json() : null)).catch(() => null));
   if (!was) return { go: true, why: ['the live demos’ list couldn’t be read'] };
   const main = mainOf ?? (repo => execFileSync('git', ['ls-remote', `https://github.com/${OWNER}/${repo}.git`, 'refs/heads/main'], { encoding: 'utf8', timeout: 30_000 }).split('\t')[0].trim());
@@ -26,6 +29,14 @@ export async function stale({ live = null, mainOf = null, kitNow = null } = {}) 
     if (!now) why.push(`${id}: its main couldn’t be read`);
     else if (now !== was[id]) why.push(`${id}: ${String(was[id] || 'none').slice(0, 7)} → ${now.slice(0, 7)}`);
   }
+  // (Not a demo: a newer main of Apply-116 is deployed as it is, nothing recorded.)
+  const applyWas = applyLive !== undefined ? applyLive : await fetch(APPLY_LIVE, { signal: AbortSignal.timeout(20_000) }).then(r => (r.ok ? r.text() : '')).catch(() => '');
+  let applyNow = '';
+  try {
+    applyNow = main(APPLY_REPO);
+  } catch {}
+  if (!applyNow) why.push('大學選系: its main couldn’t be read');
+  else if (applyNow !== String(applyWas || '').trim()) why.push(`大學選系: ${String(applyWas || 'none').trim().slice(0, 7)} → ${applyNow.slice(0, 7)}`);
   const kit = kitNow ?? (await kitHead());
   if (!kit) why.push('the kit: its last change couldn’t be read');
   else if (kit !== was.kit) why.push(`the kit: ${String(was.kit || 'none').slice(0, 7)} → ${kit.slice(0, 7)}`);

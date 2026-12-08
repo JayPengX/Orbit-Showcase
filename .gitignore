@@ -2,3 +2,5 @@
 .shared
 .family
 node_modules/
+.apply
+public/home/apply/
