@@ -53,9 +53,13 @@ from a plain script in `index.html` (`tests/too-old.test.mjs`). The apps' pages 
 too and have no such line: there that Safari still sees a blank page.
 
 Jay's own homepage lives here too: `public/home/index.html`, one self-contained file (no kit,
-no betting, open to all) that the `orbit-home` Worker serves at https://jaypengx.com/ (published to Cloudflare by `deploy/cf-site.mjs`). It leads with Orbit (a card of its own, opening
-orbit.jaypengx.com/app/), then the
-showcase and GitHub. 大學選系 (the Apply-116 repo, not an Orbit app) is put at https://jaypengx.com/apply/
+no betting, open to all) that the `orbit-home` Worker serves at https://jaypengx.com/ (published to Cloudflare by `deploy/cf-site.mjs`).
+Jay 12-08: "jaypengx.com is my site and everything I got, Orbit is the branding of my system". So: who
+(the orbit, the name, 打開 Orbit and 大學選系, the numbers), then Orbit, the system (its ten apps, each
+opening its own, and the Orbit Pass), then the tools beside Orbit (大學選系), then how it was made (the
+numbers read live from `/showcase/data/stats.json`, the showcase, GitHub, hello@). The icons are
+Orbit-Core's (`/Orbit-Core/brand/`, same site); everything else is in the file
+(`tests/narrow.test.mjs`: it fits at 320). 大學選系 (the Apply-116 repo, not an Orbit app) is put at https://jaypengx.com/apply/
 by the deploy, from its main (`.github/workflows/deploy.yml`; the hourly look deploys again when its
 main moves on: `scripts/demo/stale.mjs`).
 
