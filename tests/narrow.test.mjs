@@ -44,14 +44,16 @@ test('at 320 the phone demo label fits beside 即時 and ↻', async t => {
       const r = await page.evaluate(() => ({ bar: document.querySelector('.sc-bar').getBoundingClientRect().bottom, rail: document.querySelector('.sc-rail-b').getBoundingClientRect().top }));
       assert.ok(r.rail >= r.bar, `${w}: the rail's buttons at ${r.rail}, the bar ends at ${r.bar}`);
     }
-    // Ten apps in rows of three on a wide page: the tenth takes its row whole.
+    // Ten posters on a computer: two even rows of five (never a row of a few left over).
     await page.setViewportSize({ width: 1100, height: 800 });
-    await page.setContent(`<style>${css}</style><main class="page"><ul class="sc-applist">${'<li class="sc-app"><a class="sc-app-main"><span class="sc-app-text"><strong>q</strong></span></a><button class="sc-trypill">試玩</button></li>'.repeat(10)}</ul></main>`);
-    const widths = await page.evaluate(() => [...document.querySelectorAll('.sc-app')].map(e => Math.round(e.getBoundingClientRect().width)));
-    assert.ok(widths[9] > widths[0] * 2.5, `the last ${widths[9]} beside the others ${widths[0]}`);
+    await page.setContent(`<style>${css}</style><main class="page"><ul class="sc-posters">${'<li class="sc-poster"><a class="sc-poster-img"><img width="900" height="1770"></a><div class="sc-poster-foot"><a class="sc-poster-name"><strong>q</strong></a></div></li>'.repeat(10)}</ul></main>`);
+    const boxes = await page.evaluate(() => [...document.querySelectorAll('.sc-poster')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.width)]; }));
+    assert.equal(new Set(boxes.map(b => b[0])).size, 2, 'two rows');
+    assert.equal(new Set(boxes.map(b => b[1])).size, 1, `even widths ${boxes.map(b => b[1])}`);
     // 成果's rows at 320: the new number and its words stay inside the card (「~99% one tap away」 ran out, 11-17).
     await page.setViewportSize({ width: 320, height: 700 });
-    await page.setContent(`<style>${css}</style><main class="page" style="padding:0 16px"><div class="sc-solved"><button class="sc-fix"><span class="sc-fix-nums"><s class="sc-fix-was">Plain text</s><span class="sc-fix-arrow">›</span><strong class="sc-fix-now">~99%</strong><small class="sc-fix-tail">open the very article</small></span></button><button class="sc-fix"><span class="sc-fix-nums"><s class="sc-fix-was">15 分鐘以上</s><span class="sc-fix-arrow">›</span><strong class="sc-fix-now">約 2 分鐘</strong></span></button></div></main>`);
+    await page.setContent(`<style>${css}</style><main class="page" style="padding:0 16px"><div class="sc-fixbox"><button class="sc-fix"><span class="sc-fix-nums"><s class="sc-fix-was">Plain text</s><span class="sc-fix-arrow">›</span><strong class="sc-fix-now">~99%</strong><small class="sc-fix-tail">open the very article</small></span></button><button class="sc-fix"><span class="sc-fix-nums"><s class="sc-fix-was">15 分鐘以上</s><span class="sc-fix-arrow">›</span><strong class="sc-fix-now">約 2 分鐘</strong></span></button></div></main>`);
+    assert.equal(await page.evaluate(() => document.querySelectorAll('.sc-fixbox .sc-fix').length), 2);
     const out = await page.evaluate(() => [...document.querySelectorAll('.sc-fix')].filter(b => [...b.querySelectorAll('*')].some(e => e.getBoundingClientRect().right > b.getBoundingClientRect().right + 1)).length);
     assert.equal(out, 0, 'a problem row runs out of its card at 320');
   } finally {

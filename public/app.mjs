@@ -1,19 +1,20 @@
-// Orbit Showcase: Orbit explained for anyone with a few minutes, open to all
-// (no Orbit Pass, no home-screen step: teachers open it on a laptop or a
-// phone). One page read top to bottom (views/main.mjs): what Orbit is, the
-// ten apps, Jay at the helm, what got better, how it grew. Each app has its own page (screens, the real app to try, its clever
-// parts, day one beside today), and the whole system its own (the tree and
-// the journeys), each one tap deeper.
-// The frame: a bar along the top naming the page's chapters (on a phone its
-// first row scrolls away and the chapters stay), and on a computer a side
-// bar instead; on an app's page or the system's, the bar says where back is.
-//   #home #apps #decide #proof #made   the page, at that chapter (#numbers, #story: the numbers in #made; #system its end)
+// Orbit Showcase: Orbit explained for anyone who has never heard of it, open
+// to all (no Orbit Pass, no home-screen step: people open it on a laptop or a
+// phone). One page read top to bottom (views/main.mjs): what Orbit is, the ten
+// apps, why use it, how to get it, how it was made, what else Jay made. Each
+// app has its own page (screens, the real app to try, its clever parts, day
+// one beside today), and the whole system its own (the tree and the
+// journeys), each one tap deeper.
+// The frame: one bar along the top naming the page's chapters (on a phone its
+// first row scrolls away and the chapters stay; from 600 px wide one row); on
+// an app's page or the system's, the bar says where back is.
+//   #home #apps #why #start #made #more   the page, at that chapter (#system its end)
 //   #apps/<app>              an app's page
 //   #how[/<node> | /map[-<story>]]  the whole system
 import { watchUpdates, keepOffline } from '#kit/orbit.mjs';
 import { h, t, ico, appImg, appTitle, en, reduced } from './shell.mjs';
 import { APPS } from './lib/apps.mjs';
-import { renderMain, CHAPTERS, tryApp } from './views/main.mjs';
+import { renderMain, CHAPTERS, tryApp, ORBIT } from './views/main.mjs';
 import { renderApp } from './views/apps.mjs';
 import { renderHow, leaveHow, closeCard } from './views/how.mjs';
 import { hasDemo } from './views/demo.mjs';
@@ -43,9 +44,11 @@ const share = async () => {
   shareSheet({ url: `${SITE}${DOMAIN ? '/showcase/' : '/Orbit-Showcase/'}`, title: 'Orbit Showcase', icon: familyMark(), lang: en ? 'en' : 'zh' });
 };
 const shareBtn = () => h('button', { class: 'sc-share', type: 'button', onclick: share, 'aria-label': t(['分享', 'Share']) }, [ico('share')]);
-const brand = () => h('a', { class: 'sc-brand', href: '#home', 'data-jump': 'home' }, [appImg(null, 30), h('span', {}, [h('strong', { text: 'Orbit' }), h('small', { text: 'Showcase' })])]);
+const brand = () => h('a', { class: 'sc-brand', href: '#home', 'data-jump': 'home' }, [appImg(null, 30), h('strong', { text: 'Orbit' })]);
+// Orbit itself, a tap away wherever the reader is (a new person makes a pass there).
+const startBtn = () => h('a', { class: 'sc-barcta', href: `${ORBIT}?join`, target: '_blank', rel: 'noopener' }, [t(['免費開始用', 'Start free'])]);
 
-// The chapters, as links (the bar's and the side bar's).
+// The chapters, as links.
 const chapterLinks = cls =>
   CHAPTERS.map(c =>
     h('a', { class: cls, href: `#${c.id}`, 'data-jump': c.id, 'data-chapter': c.id }, [
@@ -59,36 +62,14 @@ const chapterLinks = cls =>
 // page and the system's, the way back and what's here).
 const nav = h('nav', { class: 'sc-bar-nav', 'aria-label': t(['章節', 'Chapters']) }, chapterLinks('sc-chap'));
 const sub = h('div', { class: 'sc-bar-sub', hidden: true });
-$('bar').replaceChildren(brand(), h('div', { class: 'sc-bar-acts' }, [shareBtn()]), nav, sub);
-
-// A computer's side bar: the chapters, the ten apps under App, the whole system.
-const sideApps = h(
-  'div',
-  { class: 'sc-side-apps' },
-  APPS.map(a => h('a', { href: `#apps/${a.id}`, 'data-app': a.id }, [appImg(a.brand, 22), h('span', { text: appTitle(a).replace(/^Orbit /, '') })]))
-);
-const [chApps, ...chRest] = chapterLinks('sc-side-chap');
-const side = h('aside', { class: 'sc-side', 'aria-label': t(['導覽', 'Navigation']) }, [
-  brand(),
-  h('nav', { class: 'sc-side-nav' }, [
-    chApps,
-    sideApps,
-    ...chRest
-  ]),
-  h('div', { class: 'sc-side-foot' }, [
-    h('div', { class: 'sc-side-btns' }, [shareBtn()]),
-    // (two set lines, so neither breaks on its own)
-    h('p', {}, [h('span', { text: t(['Orbit，Jay 做的', 'Orbit, by Jay,']) }), h('span', { text: t(['和 Claude 一起', 'made with Claude']) })])
-  ])
-]);
-document.body.prepend(side);
+$('bar').replaceChildren(brand(), h('div', { class: 'sc-bar-acts' }, [shareBtn(), startBtn()]), nav, sub);
 
 // The bar's second row on an app's page or the system's.
 function subBar(view, app) {
   const back =
     view === 'app'
       ? h('a', { class: 'sc-sub-back', href: '#apps', 'data-jump': 'apps' }, [ico('chevron'), h('span', { text: t(['十個 App', 'Ten apps']) })])
-      : h('a', { class: 'sc-sub-back', href: '#system', 'data-jump': 'system' }, [ico('chevron'), h('span', { text: t(['首頁', 'Start']) })]);
+      : h('a', { class: 'sc-sub-back', href: '#system', 'data-jump': 'system' }, [ico('chevron'), h('span', { text: t(['首頁', 'Home']) })]);
   const here =
     view === 'app'
       ? h('span', { class: 'sc-sub-here' }, [appImg(app.brand, 24), h('strong', { text: appTitle(app).replace(/^Orbit /, '') })])
@@ -137,8 +118,7 @@ function parse() {
   const what = decodeURIComponent(rest.join('/'));
   if (a === 'apps' && what) return { view: 'app', what };
   if (a === 'how') return { view: 'how', what };
-  if (a === 'numbers' || a === 'story') return { view: 'main', at: 'numbers' };
-  if (a === 'system') return { view: 'main', at: 'system' };
+  if (a === 'system' || a === 'more') return { view: 'main', at: a };
   return { view: 'main', at: CHAPTERS.some(c => c.id === a) ? a : '' };
 }
 
@@ -162,7 +142,6 @@ function route(first = false) {
   document.documentElement.dataset.view = r.view;
   nav.hidden = r.view !== 'main';
   sub.hidden = r.view === 'main';
-  sideApps.querySelectorAll('[data-app]').forEach(a => a.classList.toggle('on', r.view === 'app' && a.dataset.app === r.what));
 
   if (r.view === 'main') {
     document.title = 'Orbit Showcase';
@@ -171,7 +150,7 @@ function route(first = false) {
     else requestAnimationFrame(() => window.scrollTo({ top: mainY, behavior: 'instant' }));
     return;
   }
-  light(r.view === 'app' ? 'apps' : 'made');
+  light(r.view === 'app' ? 'apps' : null);
   setAskContext(r.view === 'app' ? askContextFor('app', r.what) : askContextFor('system'));
   if (r.view === 'app') {
     if (drawnApp !== r.what || was !== 'app') drawnApp = renderApp(VIEWS.app, stats, r.what).id;
