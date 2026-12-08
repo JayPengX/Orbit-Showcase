@@ -99,6 +99,8 @@ async function askAi(q, cards) {
   const j = await r.json().catch(() => null);
   const out = r.ok && j?.out ? j.out : null;
   if (out) keep(k, out);
+  // (Turned away for the day's limit: which one, so the answer can say so. Orbit-Core showcase.js showAi.)
+  if (!out && ['used', 'cap'].includes(j?.error)) throw Object.assign(new Error('limit'), { limit: j.error });
   return out;
 }
 // The cards for a question: the ones sharing its words, those of what's on
@@ -115,6 +117,12 @@ const rowOf = id => {
   return n ? { lead: ico(n.icon || 'spark'), label: t(n.title), sub: t(n.line), onTap: () => (closeAsk(), openCard(id)) } : null;
 };
 
+// Why the AI said no (Orbit-Core showcase.js, Jay 12-08: the free AI a day follows the AI money left).
+const LIMIT = {
+  used: ['你今天問 AI 的次數用完了，明天再來問。', 'You’ve used today’s AI questions. Ask again tomorrow.'],
+  cap: ['今天大家共用的 AI 額度用完了，明天再來問。', 'Today’s shared AI allowance is used up. Ask again tomorrow.']
+};
+
 // One question and its answer, as the conversation shows it.
 function exchange(q, ids) {
   const out = h('div', { class: 'sc-ask-a', 'aria-live': 'polite' });
@@ -123,16 +131,21 @@ function exchange(q, ids) {
   const done = (async () => {
     const cards = cardsAbout(q, ids, await knowNow());
     let ans = null;
+    let limit = '';
     if (cards.length) {
       try {
         ans = await askAi(q, cards);
-      } catch {}
+      } catch (e) {
+        limit = e?.limit || '';
+      }
     }
     // (Only the tree's cards open: the repos' are what the answer was read from.)
     const tree = cards.filter(c => NODES.has(c.id));
     const picked = ans?.ids?.length ? ans.ids.filter(id => NODES.has(id)) : ans ? [] : tree.slice(0, 3).map(c => c.id);
     const rows = picked.map(rowOf).filter(Boolean);
-    const line = ans?.line || (rows.length ? t([ans ? '這幾張卡片可能有答案：' : '現在問不到 AI，這幾張卡片可能有答案：', ans ? 'These cards may answer it:' : 'The AI can’t be reached; these cards may answer it:']) : ans ? t(['這個我在 Orbit 的資料裡找不到。換個問法試試？', 'I can’t find that in what I know about Orbit. Try asking another way?']) : t(['現在問不到 AI，可能是今天大家的次數用完了，明天再來問。', 'The AI can’t be reached right now: today’s answers for everyone may be used up. Please try again tomorrow.']));
+    // (A limit hit: said plainly, whatever cards may answer it below.)
+    const line = ans?.line || (limit ? t(LIMIT[limit]) : rows.length ? t([ans ? '這幾張卡片可能有答案：' : '現在問不到 AI，這幾張卡片可能有答案：', ans ? 'These cards may answer it:' : 'The AI can’t be reached; these cards may answer it:']) : ans ? t(['這個我在 Orbit 的資料裡找不到。換個問法試試？', 'I can’t find that in what I know about Orbit. Try asking another way?']) : t(LIMIT[limit] || ['現在問不到 AI，等一下再問一次。', 'The AI can’t be reached right now. Please try again in a moment.']));
+
     // (What else it knows that answers it: a point a row, before the cards to open.)
     const points = (ans?.points || []).filter(Boolean).map(p => ({ lead: ico('spark'), label: p }));
     out.replaceChildren(aiAnswer({ line, sections: [...(points.length ? [{ rows: points }] : []), ...(rows.length ? [{ title: t(['打開來看', 'Read more']), rows }] : [])] }));
