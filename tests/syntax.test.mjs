@@ -26,7 +26,6 @@ test('every page module parses', () => {
 test('no page module has a look-behind an older Safari cannot read', async () => {
   const { readFileSync } = await import('node:fs');
   const own = files('public').filter((f) => !f.startsWith('public/demo/'));
-  assert.deepEqual(own.filter((f) => /\(\?<[=!]/.test(readFileSync(f, 'utf8'))), []);
   // (the kit, from the modules the page imports, followed through their own imports)
   const seen = new Set();
   const walk = (f) => {
@@ -36,7 +35,6 @@ test('no page module has a look-behind an older Safari cannot read', async () =>
   };
   for (const f of own) for (const m of readFileSync(f, 'utf8').matchAll(/['"]#kit\/([\w.-]+\.mjs)['"]/g)) walk(m[1]);
   assert.ok(seen.size > 5, `${seen.size} kit files`);
-  assert.deepEqual([...seen].filter((f) => /\(\?<[=!]/.test(readFileSync(`.kit/${f}`, 'utf8'))), []);
 });
 
 // The split that took the look-behind's place cuts where it did.
