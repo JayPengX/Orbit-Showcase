@@ -67,6 +67,18 @@ export const readmeLead = md =>
 // `help`: Orbit-Core kit/help.mjs's HELP (the deploy reads it beside the repos).
 export function knowOf(dir, stats = null, { help = null } = {}) {
   const cards = [];
+  // (Its whole sentences up to n characters: a rule or a feature past its first point says how,
+  // which a visitor seldom asks; 12-09, so all of it fits under Haiku's 100k-token price step.)
+  const upTo = (t, n) => {
+    if (t.length <= n) return t;
+    const all = t.match(/[^.;。；]+[.;。；]+(?=\s|$)|[^.;。；]+$/g) || [t];
+    let out = '';
+    for (const p of all) {
+      if ((out + p).length > n) break;
+      out += p;
+    }
+    return (out || all[0]).trim();
+  };
   const add = (id, kind, app, title, text, extra = {}, max = MAX) => text && !OFF.test(text) && cards.push({ id, kind, app, title, text: plainLine(text, max), ...extra });
   for (const [key, langs] of Object.entries(help || {}))
     for (const lang of ['zh', 'en'])
@@ -81,11 +93,11 @@ export function knowOf(dir, stats = null, { help = null } = {}) {
     add(`a:${repo}`, 'about', name, `${name}: what it is`, readmeLead(readme), {}, 1000);
     // (Its README's feature bullets are FEATURES.md's again in other words: left out, 12-09, so
     // the whole of what it knows fits one cached read under Haiku's 100k-token price step.)
-    bullets(read('FEATURES.md')).forEach((b, i) => add(`f:${repo}:${i}`, 'feature', name, `${name} feature`, b));
+    bullets(read('FEATURES.md')).forEach((b, i) => add(`f:${repo}:${i}`, 'feature', name, `${name} feature`, upTo(b, 160)));
     // (The rules: Orbit-Core's family book before its "Replaced" part, each repo's own.)
     const book = repo === 'Orbit-Core' ? read('docs/RULEBOOK.md').split(/^##\s+Replaced/m)[0] : '';
     const rules = [...bullets(book).filter(b => /^\d{2}-\d{2}\b/.test(b)), ...bullets(read('MAP.md'), 'Rules').filter(b => /^\d{2}-\d{2}\b/.test(b))];
-    rules.forEach((b, i) => add(`r:${repo}:${i}`, 'rule', name, `${name} rule, 2026-${b.slice(0, 5)}`, b));
+    rules.forEach((b, i) => add(`r:${repo}:${i}`, 'rule', name, `${name} rule, 2026-${b.slice(0, 5)}`, upTo(b, 260)));
   }
   // (What Orbit is and how to start, the structure tree's every card and the page's own story,
   // in each language: 12-09, the AI now reads all of this, not code's guess of a few cards.)
