@@ -555,9 +555,9 @@ const securities = n('securities', 'chart', ['Orbit Securities', 'Orbit Securiti
   kids: [
     n('sec-ai', 'ai', ['用說的下單、重大訊息白話', 'Orders in words, filings in plain words'], ['程式算，AI 只說一句', 'Code works it out, AI says one line'], {
       p: ['新手看不懂公司的重大訊息；下單要自己算 5 萬元能買幾股。', 'A beginner can’t read company filings, and has to work out how many shares NT$50,000 buys.'],
-      i: ['在搜尋框打「用 5 萬買台積電零股」，程式算出能買幾股、打開填好的下單單，你確認才送出；每支台股的重大訊息讀成一列一列，AI 用一句白話說重點；賣掉一檔股票後，用帳戶自己的數字說這筆交易學到什麼；持股的新聞從 Orbit News 來。', 'Type “use 50,000 to buy TSMC odd lots” in search: code works out the shares and opens a filled ticket you confirm; each Taiwan stock’s filings read into rows with AI’s one plain line; after selling a holding, what the trade taught, told from the account’s own numbers; news about what you hold comes from Orbit News.'],
+      i: ['在搜尋框打「用 5 萬買台積電零股」，程式算出能買幾股、打開填好的下單單，你確認才送出；每支台股的重大訊息讀成一列一列，AI 用一句白話說重點；持股的新聞從 Orbit News 來。', 'Type “use 50,000 to buy TSMC odd lots” in search: code works out the shares and opens a filled ticket you confirm; each Taiwan stock’s filings read into rows with AI’s one plain line; news about what you hold comes from Orbit News.'],
       r: ['像有個耐心的學長在旁邊，但錢和數字都是真的規則算的。', 'Like a patient senior beside you, with every number from the real rules.'],
-      tech: ['lib/sayorder.mjs（不用 AI）；Orbit-Core builders/filings.js 寫 stock/filings/；/ai 的 sec-filing、sec-lesson，一則重大訊息只問一次、大家共用。', 'lib/sayorder.mjs (no AI); Orbit-Core builders/filings.js writes stock/filings/; /ai’s sec-filing and sec-lesson, each filing asked once for everyone.'],
+      tech: ['lib/sayorder.mjs（不用 AI）；Orbit-Core builders/filings.js 寫 stock/filings/；/ai 的 sec-filing，一則重大訊息只問一次、大家共用。', 'lib/sayorder.mjs (no AI); Orbit-Core builders/filings.js writes stock/filings/; /ai’s sec-filing, each filing asked once for everyone.'],
       links: ['ai']
     }),
     n('sec-ledger', 'list', ['帳戶是一本流水帳', 'The account is a log'], ['數字都從頭重算', 'Every figure replayed'], {
