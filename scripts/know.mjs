@@ -14,6 +14,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { REPOS } from './stats.mjs';
+import { NODES } from '../public/lib/tree.mjs';
+import { cardOf, START } from '../public/lib/ask.mjs';
+import { MADE_WORDS, CALLS, SOLVED, MISTAKES, RULES, APPLY, TOOLS } from '../public/lib/story.mjs';
 
 const NAME = { 'Orbit-Core': 'Orbit (shared)', 'Orbit-Showcase': 'Showcase' };
 const nameOf = repo => NAME[repo] || repo.replace('Orbit-', '');
@@ -76,12 +79,32 @@ export function knowOf(dir, stats = null, { help = null } = {}) {
     // (Its public page: what it is, in its own opening words, and the features it lists.)
     const readme = read('README.md');
     add(`a:${repo}`, 'about', name, `${name}: what it is`, readmeLead(readme), {}, 1000);
-    bullets(readme, 'Features').forEach((b, i) => add(`a:${repo}:${i}`, 'about', name, `${name} (its page)`, b));
+    // (Its README's feature bullets are FEATURES.md's again in other words: left out, 12-09, so
+    // the whole of what it knows fits one cached read under Haiku's 100k-token price step.)
     bullets(read('FEATURES.md')).forEach((b, i) => add(`f:${repo}:${i}`, 'feature', name, `${name} feature`, b));
     // (The rules: Orbit-Core's family book before its "Replaced" part, each repo's own.)
     const book = repo === 'Orbit-Core' ? read('docs/RULEBOOK.md').split(/^##\s+Replaced/m)[0] : '';
     const rules = [...bullets(book).filter(b => /^\d{2}-\d{2}\b/.test(b)), ...bullets(read('MAP.md'), 'Rules').filter(b => /^\d{2}-\d{2}\b/.test(b))];
     rules.forEach((b, i) => add(`r:${repo}:${i}`, 'rule', name, `${name} rule, 2026-${b.slice(0, 5)}`, b));
+  }
+  // (What Orbit is and how to start, the structure tree's every card and the page's own story,
+  // in each language: 12-09, the AI now reads all of this, not code's guess of a few cards.)
+  for (const [lang, en] of [['zh', false], ['en', true]]) {
+    const two = pair => (Array.isArray(pair) ? pair[en ? 1 : 0] : pair || '');
+    add(`start:${lang}`, 'start', 'Orbit', two(START.title), two(START.text), { lang }, 4000);
+    for (const [id, { depth }] of NODES) {
+      const c = depth ? cardOf(id, en) : null;
+      if (c) add(id, 'tree', 'Orbit', c.title, c.text, { lang }, 2000);
+    }
+    const said = (id, title, text) => add(id, 'page', 'Jay', title, text, { lang }, 1200);
+    const words = MADE_WORDS(stats?.first);
+    said(`p:made:${lang}`, en ? 'Who made Orbit (Jay, in his own words)' : '誰做的（Jay 自己說）', `${two(words[0])} ${two(words[1])}`);
+    CALLS.forEach((c, i) => said(`p:call${i}:${lang}`, `${en ? 'A call Jay made' : 'Jay 做的決定'}${c.day ? `, ${c.day}` : ''}: ${two(c.q)}`, two(c.did)));
+    SOLVED.forEach((x, i) => said(`p:fix${i}:${lang}`, `${en ? 'Measured before and after' : '改之前和改之後'}: ${two(x.what)}`, `${two(x.was)} → ${two(x.now)}${x.jay ? (en ? ` (Jay raised it ${x.jay})` : `（Jay ${x.jay} 提出）`) : ''}`));
+    MISTAKES.forEach((x, i) => said(`p:oops${i}:${lang}`, `${en ? 'Something Jay got wrong' : 'Jay 做錯過的事'}, ${x.day}: ${two(x.what)}`, two(x.story)));
+    RULES.forEach(([app, day, say], i) => said(`p:rule${i}:${lang}`, `${en ? 'One of Jay’s rules shown on the page' : '頁面上的 Jay 的規則'} (${app}, ${day})`, two(say)));
+    said(`p:apply:${lang}`, `${two(APPLY.name)}: ${two(APPLY.tag)}`, `${two(APPLY.p)} ${APPLY.go.map(([href]) => href).join(' ')}`);
+    TOOLS.forEach(x => said(`p:tool:${x.name}:${lang}`, `${x.name}: ${two(x.tag)}`, `${two(x.p)} ${x.go.map(([href]) => href).join(' ')}`));
   }
   if (stats) {
     const days = Object.keys(stats.days || {}).length;
