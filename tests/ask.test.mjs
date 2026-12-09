@@ -1,6 +1,7 @@
 // 問 Orbit (public/lib/ask.mjs): the cards for a question, picked by code from the structure tree.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { cardsFor, cardOf, wordsOf } from '../public/lib/ask.mjs';
 
 test('ask: a question finds the cards that share its words, best first', () => {
@@ -63,4 +64,38 @@ test('ask: how to start is read every time, and the apps’ own help is found, i
   assert.ok(!cards.some(c => c.id.endsWith(':en')), 'in the reader’s language only');
   assert.ok(cards.length <= 24);
   assert.equal(readmeLead('<p>logo</p>\n\nOne forecast for where you are.\n\n> Best'), 'One forecast for where you are.');
+});
+
+// (12-09, Jay: "showcase's ai is super stupid": the answers came from a few cards picked by shared words,
+// "這是誰做的？" got Weather's pins. Now the AI reads all of know.json, and know.json holds what the page
+// itself says: the start, the whole tree, Jay's own story, his mistakes.)
+test('know.json holds all the AI reads: the start card, every tree card and the page\'s own story, in both languages', async () => {
+  const { knowOf } = await import('../scripts/know.mjs');
+  const { NODES } = await import('../public/lib/tree.mjs');
+  const { MISTAKES, CALLS } = await import('../public/lib/story.mjs');
+  const { cards } = knowOf(new URL('../..', import.meta.url).pathname, { first: '2026-08-26', days: {}, repos: [] });
+  const ids = new Set(cards.map(c => `${c.id}|${c.lang || ''}`));
+  for (const lang of ['zh', 'en']) {
+    assert.ok(ids.has(`start:${lang}|${lang}`));
+    assert.ok(ids.has(`p:made:${lang}|${lang}`), 'who made it, in his words');
+    MISTAKES.forEach((_, i) => assert.ok(ids.has(`p:oops${i}:${lang}|${lang}`)));
+    CALLS.forEach((_, i) => assert.ok(ids.has(`p:call${i}:${lang}|${lang}`)));
+    for (const [id, { depth }] of NODES) if (depth) assert.ok(ids.has(`${id}|${lang}`), `tree ${id} ${lang}`);
+  }
+  assert.match(cards.find(c => c.id === 'p:oops0:zh').text, /21,927/);
+  assert.match(cards.find(c => c.id === 'start:zh').text, /每天還有一點免費的 Orbit AI/, 'the 12-08 free AI a day, not "no AI"');
+});
+
+test('every bare call that opens a line in the ask sheet names something the file defines or imports', () => {
+  // (12-09: the phone's know.json fetch went to the Worker, and a leftover knowNow() would have
+  // thrown as the sheet opened, before the question was sent.)
+  const src = readFileSync(new URL('../public/views/ask.mjs', import.meta.url), 'utf8');
+  const known = new Set(['setTimeout', 'clearTimeout', 'matchMedia', 'fetch', 'requestAnimationFrame', 'addEventListener', 'queueMicrotask', 'h', 't', 'if', 'for', 'while', 'switch', 'return', 'await', 'catch']);
+  for (const m of src.matchAll(/\b(?:function|const|let|var|class)\s+([A-Za-z_$][\w$]*)|import\s*\{([^}]*)\}|import\s+([A-Za-z_$][\w$]*)/g)) {
+    if (m[1]) known.add(m[1]);
+    if (m[3]) known.add(m[3]);
+    for (const n of (m[2] || '').split(',')) known.add(n.trim().split(/\s+as\s+/).pop());
+  }
+  for (const m of src.matchAll(/^\s*(?:await\s+)?([A-Za-z_$][\w$]*)\(.*$/gm))
+    if (!/\)\s*\{\s*$/.test(m[0])) assert.ok(known.has(m[1]) || m[1] in globalThis, `${m[1]}() is called but never defined`); // (a method's own head is no call)
 });

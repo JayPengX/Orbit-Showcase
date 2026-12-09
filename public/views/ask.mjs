@@ -4,14 +4,15 @@
 // (setAskContext: the chapter, an app's page, a card of the tree); a tap opens
 // the conversation in a sheet, those questions ready to tap. The 整個系統
 // chapter ends on the same box, inline.
-// Code first: the structure tree's cards that share the question's words
-// (lib/ask.mjs), the cards of what's on screen first. Then one AI call
-// (`showcase-ask`, the showcase's own pass, as the demos take theirs) says the
-// answer from those cards in a line and names the ones to open; drawn by the
-// kit as every Orbit AI answer is. Lean (the AI spend rule, 11-14): nothing is
+// One AI call (`showcase-ask`, the showcase's own pass, as the demos take
+// theirs) with the question and what's on screen: the Worker reads everything
+// the showcase knows (data/know.json, all of it; 12-09: code's guess of a few
+// cards by shared words was why the answers were "super stupid") and says the
+// answer in a line, its points and the tree's cards to open; drawn by the kit
+// as every Orbit AI answer is. Lean (the AI spend rule, 11-14): nothing is
 // asked until the reader sends; an answer once given is kept on the device and
-// never asked again; no pass, the day's answers spent, offline: the cards code
-// picked, as they are.
+// never asked again; no pass, the day's answers spent, offline: the tree's
+// cards that share the question's words (lib/ask.mjs), as they are.
 import { aiBar, aiAnswer, aiAnswerWait } from '#kit/ai.mjs';
 import { sheet } from '#kit/ui.mjs';
 import { h, t, ico, en } from '../shell.mjs';
@@ -66,9 +67,9 @@ async function passNow() {
   pass = await r.json();
   return pass.qt;
 }
-// (asked3: the answers before it knew how to start, 12-07, are never shown again)
-const KEPT = 'orbitShowcase.asked3';
-const keyOf = (q, cards) => `${en ? 'en' : 'zh'}|${q.trim().toLowerCase()}|${cards.map(c => c.id).join(',')}`;
+// (asked4: the answers from a few guessed cards, before 12-09, are never shown again)
+const KEPT = 'orbitShowcase.asked4';
+const keyOf = (q, at) => `${en ? 'en' : 'zh'}|${q.trim().toLowerCase()}|${at.join(',')}`;
 function kept(k) {
   try {
     return JSON.parse(localStorage.getItem(KEPT) || '{}')[k] || null;
@@ -85,16 +86,17 @@ function keep(k, v) {
     localStorage.setItem(KEPT, JSON.stringify(all));
   } catch {}
 }
-async function askAi(q, cards) {
-  const k = keyOf(q, cards);
+// at: the tree's cards of what's on screen (a question's 這個 / this).
+async function askAi(q, at) {
+  const k = keyOf(q, at);
   const had = kept(k);
   if (had) return had;
   const qt = await passNow();
   const r = await fetch(`${API}/ai?qt=${encodeURIComponent(qt)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ feature: 'showcase-ask', input: { q, cards, lang: en ? 'en' : 'zh' } }),
-    ...within(30_000)
+    body: JSON.stringify({ feature: 'showcase-ask', input: { q, at, lang: en ? 'en' : 'zh' } }),
+    ...within(45_000)
   });
   const j = await r.json().catch(() => null);
   const out = r.ok && j?.out ? j.out : null;
@@ -103,14 +105,9 @@ async function askAi(q, cards) {
   if (!out && ['used', 'cap'].includes(j?.error)) throw Object.assign(new Error('limit'), { limit: j.error });
   return out;
 }
-// The cards for a question: the ones sharing its words, those of what's on
-// screen next when they share any, six at most.
-// What the repos say besides the tree (scripts/know.mjs: every feature, Jay's
-// dated rules, the numbers from git), read once, the first time anyone asks.
-let knowing = null;
-const knowNow = () => (knowing ||= fetch('./data/know.json', within(10_000)).then(r => (r.ok ? r.json() : null)).then(k => k?.cards || []).catch(() => ((knowing = null), [])));
-// The cards for a question (lib/ask.mjs askCards): how to start, always, then those sharing its words.
-export const cardsAbout = (q, ids = [], more = []) => askCards(q, { en, ids, more });
+// The tree's cards for a question when the AI can't answer (lib/ask.mjs askCards: those sharing
+// its words, then what's on screen).
+export const cardsAbout = (q, ids = []) => askCards(q, { en, ids });
 
 const rowOf = id => {
   const n = NODES.get(id)?.node;
@@ -129,15 +126,13 @@ function exchange(q, ids) {
   const box = h('div', { class: 'sc-ask-x' }, [h('p', { class: 'sc-ask-q', text: q }), out]);
   out.replaceChildren(aiAnswerWait({ rows: 3, pics: true, text: t(['翻一下 Orbit 的說明…', 'Looking through Orbit’s story…']) }));
   const done = (async () => {
-    const cards = cardsAbout(q, ids, await knowNow());
+    const cards = cardsAbout(q, ids);
     let ans = null;
     let limit = '';
-    if (cards.length) {
-      try {
-        ans = await askAi(q, cards);
-      } catch (e) {
-        limit = e?.limit || '';
-      }
+    try {
+      ans = await askAi(q, ids.filter(id => NODES.has(id)));
+    } catch (e) {
+      limit = e?.limit || '';
     }
     // (Only the tree's cards open: the repos' are what the answer was read from.)
     const tree = cards.filter(c => NODES.has(c.id));
@@ -202,8 +197,7 @@ export function openAsk(q = '') {
     }
   });
   dock?.update();
-  // (What it reads and its pass, fetched while the reader types: the answer waits only on the AI.)
-  knowNow();
+  // (Its pass, fetched while the reader types: the answer waits only on the AI.)
   passNow().catch(() => {});
   if (q) send(q);
   else if (matchMedia('(hover: hover)').matches) setTimeout(() => bar.input.focus(), 300);

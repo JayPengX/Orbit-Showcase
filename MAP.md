@@ -72,22 +72,23 @@ A reader's question about how Orbit was made (the AI plan, 2026-11-11), asked fr
 (2026-11-14): a pill along the bottom (`askDock`) names a question about what's on screen
 (`setAskContext`: the chapter, an app's page, the system; every tree card ends on its own ask) and
 opens the conversation in a sheet. On a short screen it waits until the first screen's numbers and
-button have scrolled above it (11-17: it covered them on a 320 phone and one on its side). Code first: `lib/ask.mjs`
-`cardsFor` picks the structure tree's cards that share its words (pairs of Chinese characters,
-English words; a title counts double). Then one AI call, `showcase-ask` (Orbit-Core
+button have scrolled above it (11-17: it covered them on a 320 phone and one on its side). One AI call, `showcase-ask` (Orbit-Core
 `ai-features.js`: Haiku, Luna next), on the showcase's own pass (`/showcase/pass`, as the demos
-take theirs; 20 a day an address) says the answer from those cards only and names the ones to
-open, drawn by the kit's `aiAnswer` (rows open the card). What it reads (Jay 12-07: "how can I use
-the apps" got "not written in the books"; "make it super … smart, like it knows every details"):
-`askCards` puts `START` first every time (what Orbit is and how to begin, written by hand from the
-apps' own help and RULEBOOK 11-14), then up to two dozen cards sharing the question's words: the
-tree's, and `data/know.json` (`scripts/know.mjs`: every app's in-app help in the reader's language,
-from Orbit-Core `kit/help.mjs`; each README's opening and features; FEATURES; Jay's dated rules; the
-numbers from git). The model answers a how-to with its steps and never "the cards don't say" while
-one relates. The pass and `know.json` are fetched as the sheet opens, so the answer waits only on
-the AI (a few seconds). The showcase's AI day for everyone and each address's (Orbit-Core
-`showcase.js` `SHOW_DAY`) holds it; past it the line says so. An answer once given is kept on the
-device (localStorage `orbitShowcase.asked3`, 40 at most) and never asked again.
+take theirs; 20 a day an address), drawn by the kit's `aiAnswer` (rows open the card). What it
+reads (Jay 12-07: "how can I use the apps" got "not written in the books"; "make it super … smart,
+like it knows every details"; 12-09: a few cards guessed from the question's words missed most
+asks): the phone sends only the question, the reader's language and the cards on screen
+(`at`); the Worker (Orbit-Core `showcase-know.js`) reads all of `data/know.json` once an hour
+and gives the model the whole of it in that language, a prefix the model keeps an hour, so each
+ask pays for the question alone. `scripts/know.mjs` builds it: `START` (what Orbit is and how to
+begin, `lib/ask.mjs`, by hand from the apps' help and RULEBOOK), every tree card, the page's own
+story (`lib/story.mjs`: how it was made, Jay's calls, fixes, mistakes, rules, tools), every app's
+in-app help (Orbit-Core `kit/help.mjs`), each README's opening, FEATURES, Jay's dated rules and
+the numbers from git. Its numbers must be in what it read; the rows it names are tree cards.
+Without the AI, `cardsAbout` lists the tree cards sharing the question's words. The showcase's AI
+day for everyone and each address's (Orbit-Core `showcase.js` `SHOW_DAY`) holds it; past it the
+line says so. An answer once given is kept on the device (localStorage `orbitShowcase.asked4`, 40
+at most) and never asked again.
 
 ## Keeping it true
 

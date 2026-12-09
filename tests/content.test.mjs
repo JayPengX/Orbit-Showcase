@@ -77,9 +77,12 @@ test('the chapters draw their icons; every block opens a real card; every app ha
   const main = readFileSync(new URL('../public/views/main.mjs', import.meta.url), 'utf8');
   const chapters = [...main.matchAll(/\{ id: '(\w+)', icon: '(\w+)', label:/g)];
   for (const [, id, icon] of chapters) assert.ok(icons[icon], `chapter ${id}: icon ${icon}`);
-  const cards = [...main.matchAll(/(?:card: |openCard\()'([\w-]+)'/g)].map(m => m[1]);
+  // (The page's story is in lib/story.mjs since 12-09, so 問 Orbit reads it too.)
+  const story = readFileSync(new URL('../public/lib/story.mjs', import.meta.url), 'utf8');
+  const cards = [...`${main}\n${story}`.matchAll(/(?:card: |openCard\()'([\w-]+)'/g)].map(m => m[1]);
+  assert.ok(cards.length >= 10, 'the calls\' and the measured fixes\' cards are found');
   for (const id of cards) assert.ok(NODES.has(id) && SHOW[id], `${id}: a tree card with its picture`);
-  for (const [, icon] of main.matchAll(/icon: '(\w+)'/g)) assert.ok(icons[icon], `icon ${icon}`);
+  for (const [, icon] of `${main}\n${story}`.matchAll(/icon: '(\w+)'/g)) assert.ok(icons[icon], `icon ${icon}`);
   // Each problem solved: a number before and after, and its card.
   const solved = main.slice(main.indexOf('const SOLVED = ['), main.indexOf('];', main.indexOf('const SOLVED = [')));
   const rows = solved.split('\n').filter(l => l.includes('card:'));
