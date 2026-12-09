@@ -44,9 +44,6 @@ const domainSrc = readFileSync(domain, 'utf8');
 const offDomain = domainSrc.replace('const here = homes(DOMAIN, globalThis.location?.hostname);', "const here = homes(DOMAIN, 'demo.invalid');");
 if (offDomain === domainSrc) throw new Error('kit/domain.mjs changed: the demos need its `here` taken off the domain');
 writeFileSync(domain, offDomain);
-// No betting anywhere in the showcase (Jay): Money's help names the betting app beside Securities.
-const help = join(kitSrc, 'help.mjs');
-writeFileSync(help, readFileSync(help, 'utf8').replace('和 Securities、Longshot 的遊戲錢', '和 Securities 的遊戲錢').replace('play money in Securities and Longshot.', 'play money in Securities.'));
 rmSync(join(site, 'Orbit-Core'), { recursive: true, force: true });
 const stamp = (() => {
   try {
