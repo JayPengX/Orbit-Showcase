@@ -23,7 +23,7 @@ const nameOf = repo => NAME[repo] || repo.replace('Orbit-', '');
 const MAX = 700;
 // Nothing about betting (Jay 10-27), the win chance included (its prices come
 // from betting markets): those lines stay out of what it knows.
-export const OFF = /longshot|sportsbook|betting|\bbets?\b|\bodds\b|lottery|polymarket|kambi|draftkings|運彩|彩券|樂透|刮刮樂|賠率|盤口|下注|投注|博弈|勝率|win chance|win[- ]prob/i;
+export const OFF = /sportsbook|betting|\bbets?\b|\bodds\b|lottery|polymarket|kambi|draftkings|運彩|彩券|樂透|刮刮樂|賠率|盤口|下注|投注|博弈|勝率|win chance|win[- ]prob/i;
 // A line as a reader takes it: no code marks, no file lists after " — ".
 export const plainLine = (s, max = MAX) =>
   String(s || '')
