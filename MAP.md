@@ -83,8 +83,9 @@ and gives the model the whole of it in that language, a prefix the model keeps a
 ask pays for the question alone. `scripts/know.mjs` builds it: `START` (what Orbit is and how to
 begin, `lib/ask.mjs`, by hand from the apps' help and RULEBOOK), every tree card, the page's own
 story (`lib/story.mjs`: how it was made, Jay's calls, fixes, mistakes, rules, tools), every app's
-in-app help (Orbit-Core `kit/help.mjs`), each README's opening, FEATURES, Jay's dated rules and
-the numbers from git. Its numbers must be in what it read; the rows it names are tree cards.
+in-app help (Orbit-Core `kit/help.mjs`), each README's opening, FEATURES, Jay's dated rules (a rule or a feature in its whole sentences up
+to 260 or 160 characters: all of it stays under Haiku's 100k-token price step) and the numbers
+from git. Its numbers must be in what it read; the rows it names are tree cards.
 Without the AI, `cardsAbout` lists the tree cards sharing the question's words. The showcase's AI
 day for everyone and each address's (Orbit-Core `showcase.js` `SHOW_DAY`) holds it; past it the
 line says so. An answer once given is kept on the device (localStorage `orbitShowcase.asked4`, 40

@@ -82,6 +82,11 @@ test('know.json holds all the AI reads: the start card, every tree card and the 
     CALLS.forEach((_, i) => assert.ok(ids.has(`p:call${i}:${lang}|${lang}`)));
     for (const [id, { depth }] of NODES) if (depth) assert.ok(ids.has(`${id}|${lang}`), `tree ${id} ${lang}`);
   }
+  // (A rule or a feature is its whole sentences up to 260 or 160 characters: all of it must fit the
+  // AI's one cached read under Haiku's 100k-token price step, 12-09. One long sentence stays whole.)
+  const many = t => (t.match(/[.;。；](?=\s)/g) || []).length > 0;
+  for (const c of cards.filter(c => c.kind === 'rule')) assert.ok(c.text.length <= 260 || !many(c.text), `rule ${c.id}: ${c.text.length}`);
+  for (const c of cards.filter(c => c.kind === 'feature')) assert.ok(c.text.length <= 160 || !many(c.text), `feature ${c.id}: ${c.text.length}`);
   assert.match(cards.find(c => c.id === 'p:oops0:zh').text, /21,927/);
   assert.match(cards.find(c => c.id === 'start:zh').text, /每天還有一點免費的 Orbit AI/, 'the 12-08 free AI a day, not "no AI"');
 });
