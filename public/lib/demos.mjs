@@ -1,7 +1,8 @@
 // The apps that run for real inside the showcase (frozen copies under
 // demo/, scripts/demo/), and each one's guided tour: a step points at what
 // to tap in the app (`tap`, a selector inside it) and says why, in plain
-// words; `type`, words typed into the box once it's tapped. The recording
+// words; `type`, words typed into the box once it's tapped; `optional`, a
+// tap there only some of the year, passed by when it isn't. The recording
 // walks the same steps, so every tap has its answers.
 // `real`: its data is the real feeds' at the moment it was recorded, not made up.
 // `live`: it can also run on today's data (the player's 即時; a showcase pass, Orbit-Core showcase.js).
@@ -92,12 +93,14 @@ export const TOURS = {
     { tap: '.sport-list > :nth-child(2) > .sp-row', say: ['再選一個：數字是先後順序', 'Then another: the number is the order'] },
     { tap: '.sport-list > :nth-child(3) > .sp-row', say: ['想看的都選上', 'Pick every one you watch'] },
     { tap: '.sp-done', wait: 6000, say: ['選好了：今天在台灣看得到的比賽，放在一起', 'Done: today’s games you can watch in Taiwan, together'] },
-    { tap: 'button.event-row:not(.wide)', wait: 5000, say: ['點一場比賽', 'Tap a game'] },
+    // (The day's first game may be the top card: a list row only was tapped and the recording failed from 12-07.)
+    { tap: 'button.event-row:not(.wide), .hero-game, .score-card', wait: 5000, say: ['點一場比賽', 'Tap a game'] },
     { tap: '.match-tabs .q-seg button:last-child', wait: 3000, say: ['兩隊在聯賽排第幾', 'Where both sides stand in the league'] },
     { tap: '.q-close', say: ['看完關掉', 'Close it'] },
     { tap: '#tab-matches', wait: 5000, say: ['每個聯賽的賽程和排名', 'Every league’s games and table'] },
     { tap: '[data-league="f1"]', wait: 5000, say: ['F1：每一站、每一節', 'F1: every race, every session'] },
-    { tap: '.race-part button:nth-child(2)', say: ['看已經比完的', 'See the finished ones'] },
+    // (Only while races are to come: after the season's last, the page is the finished ones.)
+    { tap: '.race-part button:nth-child(2)', optional: true, say: ['看已經比完的', 'See the finished ones'] },
     { tap: '.wk-card', wait: 10000, say: ['冠軍、每一節、完整成績', 'Winner, sessions, full results'] },
     { tap: '.lb-views .q-chip:nth-child(2)', wait: 4000, say: ['每位車手怎麼換胎', 'Each driver’s tyres'] },
     { tap: '.lb-views .q-chip:nth-child(3)', wait: 4000, say: ['每一圈跑多快', 'Every lap’s time'] },

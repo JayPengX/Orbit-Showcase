@@ -379,6 +379,8 @@ export function openDemo(app, title) {
       else if (!moving) {
         const now = performance.now();
         missing ||= now;
+        // (A step there only some of the year, F1's 已結束 switch once the season's over: passed by.)
+        if (s.optional && !seen && now - missing > 1500) return step(at + 1);
         const closed = seen && /^(dialog\[open\] )?\.q-close$/.test(s.tap) && !doc.querySelector('dialog[open]');
         if (closed && now - missing > 1200) return step(at + 1);
         if (full && now - missing > LOST_MS && coach.hidden) {
