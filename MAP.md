@@ -96,7 +96,7 @@ at most) and never asked again.
 - **The demos are the apps as they are today.** The deploy (every push, and daily at 10:17 Taipei)
   records every demo again from each app's main and builds it the way the app's own deploy does
   (`scripts/demo/refresh.mjs` → `record.mjs --strict` → `build.mjs`: minified, hashed, the kit's
-  files preloaded). A demo whose walk fails (a step not there within 20 s, or a tour screen saying its data didn't come) keeps the copy the site serves now (each build lists a demo's files in `_demo/<id>.files.json`), else the one committed in `public/demo/`; every
+  files preloaded). A demo whose walk (`scripts/demo/walk.mjs`) fails (a step not there within 20 s, or a tour screen saying its data didn't come; a step marked `optional`, there only some of the year, is passed by in the walk and the player) keeps the copy the site serves now (each build lists a demo's files in `_demo/<id>.files.json`), else the one committed in `public/demo/`; every
   demo and their kit stay as live when the deploy runs outside 08:00–22:00 in Taiwan (before 08:00, Taiwan's date isn't
   UTC's, and a recording played in another time zone asks for other days). A demo's kit is addressed by its build, not
   file by file, so a copy kept from an older day still runs beside a rebuilt kit. Nobody catches the demos up by hand: every hour from 08:22 to 21:22 Taipei the proxy Worker starts the deploy
