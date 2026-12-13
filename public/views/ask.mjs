@@ -16,7 +16,7 @@
 import { aiBar, aiAnswer, aiAnswerWait } from '#kit/ai.mjs';
 import { sheet } from '#kit/ui.mjs';
 import { h, t, ico, en } from '../shell.mjs';
-import { cardOf, askCards } from '../lib/ask.mjs';
+import { askCards } from '../lib/ask.mjs';
 import { NODES } from '../lib/tree.mjs';
 import { openCard } from './how.mjs';
 
