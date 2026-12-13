@@ -45,10 +45,16 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
           tech: ['代理的 trimRotowireNba；lib/lineups.mjs；ESPN depthcharts 作為後備。', 'The proxy’s trimRotowireNba; lib/lineups.mjs; ESPN depth charts as the fallback.']
         }),
         n('sports-home-league', 'flag', ['補上球隊的國內聯賽', 'A club’s home league added'], ['歐洲盃賽球隊也看得到國內排名', 'Cup clubs show their home table too'], {
-          p: ['波蘭的 Lech 只出現在歐霸，ESPN 根本沒有波蘭聯賽。', 'Poland’s Lech appears only in the Europa League; ESPN has no Polish league at all.'],
-          i: ['從 FotMob 找到這支球隊，補上它國內聯賽的排名和賽程。', 'Find the club on FotMob and add its home league’s table and games.'],
-          r: ['點進任何球隊，都知道它在國內排第幾。', 'Any club page says where it stands at home.'],
-          tech: ['代理的 fotmob-team 修剪；espn.mjs clubAbroad。', 'The proxy’s fotmob-team trim; espn.mjs clubAbroad.']
+          p: ['葡萄牙的布拉加只出現在歐協聯，Orbit 沒有葡超，點進去看不到它在國內排第幾。', 'Portugal’s Braga appears only in the Conference League; Orbit doesn’t follow Liga Portugal, so its page couldn’t say where it stands at home.'],
+          i: ['從 ESPN 找到這支球隊的國內聯賽，補上那個聯賽的排名和它在國內的賽程。', 'Find the club’s home league on ESPN and add that league’s table and its games there.'],
+          r: ['點進盃賽的球隊，也知道它在國內排第幾：葡超 第 8 名 · 6勝3和4敗。', 'A cup club’s page says where it stands at home too: 8th in Liga Portugal, 6-3-4.'],
+          tech: ['espn.mjs clubAbroad：球隊的 defaultLeague，那個聯賽的排名和球隊的賽程；ESPN 這一季沒有排名的聯賽就不顯示。', 'espn.mjs clubAbroad: the club’s defaultLeague, that league’s table and the club’s schedule; a league ESPN has no table for this season isn’t shown.']
+        }),
+        n('sports-stats', 'chart', ['每個球員的整季數據', 'Every player’s season'], ['足球球員 22 項、球隊 15 項', '22 stats a footballer, 15 a club'], {
+          p: ['ESPN 的足球排行只有進球和助攻兩項，看不出誰傳得最多、誰撲得最多。', 'ESPN’s football lists have only goals and assists: nothing on who passes or saves the most.'],
+          i: ['雲端一天兩次讀 ESPN 裡每一個球員和球隊的整季數字，自己排名：球員 22 項（射門、創造機會、傳球、搶斷、撲救率…），球隊 15 項（控球率、預期進球、零封…）。', 'Twice a day the cloud reads every player’s and club’s season from ESPN and ranks them itself: 22 stats a player (shots, chances created, passes, tackles, save %…), 15 a club (possession, xG, clean sheets…).'],
+          r: ['十二個足球賽事，每一項都有前一百名；球隊頁看得到自己每個球員。', 'Twelve football competitions, a top hundred in every stat; a club’s page has every one of its players.'],
+          tech: ['Orbit-Core builders/football.js（football.yml，一天兩次）讀 ESPN core API 每個球員和球隊的 statistics，存成 R2 sports/<league>/stats.json；Sports lib/leaders.mjs parseFootball、lib/teamstats.mjs parseFootballTeams。', 'Orbit-Core builders/football.js (football.yml, twice a day) reads every player’s and club’s statistics from ESPN’s core API into R2 sports/<league>/stats.json; Sports lib/leaders.mjs parseFootball, lib/teamstats.mjs parseFootballTeams.']
         }),
         n('sports-push', 'bell', ['賽果通知兩分鐘內到', 'Results within two minutes'], ['App 關著也會收到', 'Even with the app closed'], {
           p: ['以前賽果通知常常晚十五分鐘以上。', 'Result notices used to come fifteen minutes late or more.'],
@@ -81,7 +87,7 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
       p: ['球員頁只有今年的數字，看不出他是誰、從哪裡來。', 'A player’s page had only this year’s numbers, not who he is or where he came from.'],
       i: ['每一種運動的球員和車手頁加上選秀、初登場、年資、待過的每一支球隊（年份、季數、出賽數，租借也算）、榮譽和歷年數據；球隊那一列點了就打開那支球隊。', 'Every sport’s player and driver page gains the draft, debut, years, each team with its years, seasons and games (loans too), honours and season by season; a team’s row opens that team.'],
       r: ['一頁看完一個球員的整個生涯。', 'A whole career on one page.'],
-      tech: ['lib/career.mjs，打開頁面後在背景讀：NBA、MLB 從 ESPN，足球從 FotMob（名字和球隊對上、生日再確認），F1 從 Jolpica；中職沒有球員資料來源，所以沒有。', 'lib/career.mjs, read behind the page: NBA and MLB from ESPN, football from FotMob (matched by name and club, birthday checked), F1 from Jolpica; CPBL has no player source, so none there.'],
+      tech: ['lib/career.mjs，打開頁面後在背景讀：NBA、MLB 和足球從 ESPN，F1 從 Jolpica；中職沒有球員資料來源，所以沒有。', 'lib/career.mjs, read behind the page: NBA, MLB and football from ESPN, F1 from Jolpica; CPBL has no player source, so none there.'],
       links: ['sports-data']
     }),
     n('sports-limits', 'shield', ['省著用、不被擋', 'Thrifty, never blocked'], ['不超過來源的額度', 'Under every source’s limits'], {
@@ -116,7 +122,7 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
           p: ['來源的一頁常常很大，手機只用到一小部分。', 'A source’s page is often big, and the phone uses a small part.'],
           i: ['雲端先把答案修剪成 App 會讀的欄位再傳。', 'The cloud trims an answer to the fields the app reads before sending it.'],
           r: ['在慢速網路上也很快。', 'Quick even on a slow connection.'],
-          tech: ['&trim= 修剪：ESPN、Jolpica、FotMob、愛爾達、YouTube、formula1.com。', '&trim= for ESPN, Jolpica, FotMob, ELTA, YouTube, formula1.com.'],
+          tech: ['&trim= 修剪：ESPN、Jolpica、愛爾達、YouTube、formula1.com。', '&trim= for ESPN, Jolpica, ELTA, YouTube, formula1.com.'],
           links: ['cloud-proxy']
         })
       ]
@@ -129,7 +135,7 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
       links: ['fast-morph', 'cheap-speeds']
     }),
     n('sports-data', 'tv', ['資料從哪裡來', 'Where the data comes from'], ['十幾個來源', 'A dozen sources'], {
-      tech: ['ESPN（比分、球員、排名）、MLB 官方、中華職棒官網和 TheSportsDB、TPBL 官網、F1 即時計時、Jolpica（F1 歷史）、FotMob、愛爾達節目表、NBA.com 愛爾達轉播表、Apple TV、YouTube 精華、RotoWire。全部經過雲端代理。', 'ESPN (scores, players, tables), MLB, CPBL’s site and TheSportsDB, TPBL’s site, F1 live timing, Jolpica (F1 history), FotMob, ELTA’s guide, NBA.com’s ELTA list, Apple TV, YouTube highlights, RotoWire. All through the cloud proxy.'],
+      tech: ['ESPN（比分、球員、排名）、MLB 官方、中華職棒官網和 TheSportsDB、TPBL 官網、F1 即時計時、Jolpica（F1 歷史）、愛爾達節目表、NBA.com 愛爾達轉播表、Apple TV、YouTube 精華、RotoWire。全部經過雲端代理。', 'ESPN (scores, players, tables), MLB, CPBL’s site and TheSportsDB, TPBL’s site, F1 live timing, Jolpica (F1 history), ELTA’s guide, NBA.com’s ELTA list, Apple TV, YouTube highlights, RotoWire. All through the cloud proxy.'],
       links: ['cloud-proxy', 'store-r2']
     }),
     n('sports-calls', 'pencil', ['Jay 的決定', 'Jay’s calls'], ['像真的觀眾一樣想', 'Thinking like a real viewer'], {
@@ -339,7 +345,7 @@ const classApp = n('class', 'school', ['Orbit Class', 'Orbit Class'], ['現在�
   kids: [
     n('class-more', 'ai', ['學校公告、待辦和問課表', 'School news, to-dos, ask your timetable'], ['和課表放在一起', 'Kept with the timetable'], {
       p: ['學校網站的公告一大堆，真正跟你有關的很難找；作業和要帶的東西也要另外記。', 'A school site’s notices are endless and the ones that matter are hard to find; homework and things to bring were kept somewhere else.'],
-      i: ['學校公告每小時讀學校自己的網站，分成考試、升學、活動、獎助，「跟你有關」放最前面，轉知的另放；待辦自己打進去，作業、考試、要帶的東西跟課表放一起；「問我的課表」在課表編輯器裡直接問；上課前一鍵打開到學校的路線，下課提醒背五個單字。', 'School news reads the school’s own site every hour, sorted into exams, admissions, events and awards, what concerns you first and notices passed on kept apart; to-dos are typed in, homework, tests and things to bring beside the timetable; ask your timetable in its editor; before class, one tap opens the trip to school, and a break offers five words to review.'],
+      i: ['學校公告每小時讀學校自己的網站，分成考試、升學、活動、獎助，「跟你有關」放最前面，轉知的另放，有新的、跟你有關的會發通知；待辦自己打進去，作業、考試、要帶的東西跟課表放一起；「問我的課表」在課表編輯器裡直接問；上課前一鍵打開到學校的路線，下課提醒背五個單字。', 'School news reads the school’s own site every hour, sorted into exams, admissions, events and awards, what concerns you first and notices passed on kept apart, a notice sent when something new concerns you; to-dos are typed in, homework, tests and things to bring beside the timetable; ask your timetable in its editor; before class, one tap opens the trip to school, and a break offers five words to review.'],
       r: ['每天要看的東西都在一個 App 裡。', 'What you check every school day, in one app.'],
       tech: ['Orbit-Core class-news.js（R2，45 天）；/ai 的 class-ask；src/todos.js；家族筆記把下兩週的課告訴其他 App。', 'Orbit-Core class-news.js (R2, 45 days); /ai’s class-ask; src/todos.js; the family notebook tells the other apps the next two weeks of classes.'],
       links: ['ai', 'ai-family']
@@ -514,7 +520,7 @@ const law = n('law', 'shield', ['Orbit Law', 'Orbit Law'], ['法規、裁判、�
     }),
     n('law-ai', 'send', ['問法律', 'Ask the law'], ['只用找到的資料回答，每點都附來源', 'Answers only from what it found, every point cited'], {
       p: ['一般 AI 回答法律問題會亂編條文。', 'A general AI makes up articles.'],
-      i: ['先在 App 自己的資料裡找出最多 14 條相關條文，加上類似判決、釋字、行政規則、最新公告；AI 只能用這些回答，每一點的引用都被檢查過，還要判斷誰可能有理、罰則和下一步。', 'First find up to 14 articles in the app’s own data, plus similar rulings, constitutional interpretations, agency rules and notices; the AI may answer only from these, every cite is checked, and it must judge who is likely right, penalties and next steps.'],
+      i: ['先在 App 自己的資料裡找出最多 14 條相關條文，加上類似判決、釋字、行政規則、最新公告；AI 只能用這些回答，每一點的引用都被檢查過，還要判斷誰可能有理、罰則和下一步。拍下合約一起問，它會逐條幫你看。', 'First find up to 14 articles in the app’s own data, plus similar rulings, constitutional interpretations, agency rules and notices; the AI may answer only from these, every cite is checked, and it must judge who is likely right, penalties and next steps. Attach a photo of a contract and it goes through it clause by clause.'],
       r: ['每一點都能點開原文。', 'Every point opens its source.'],
       tech: ['Orbit-Core law-chat.js（計畫用 Flash-Lite，回答用 Claude Sonnet，忙的時候換 GPT 同級的模型；五個模型用十個真實問題盲測後選的）、law-ground.js、law-more.js、law-local.js（議會和代表會）；條文交給主管機關定的，也跟去找那個辦法；記得前 8 題；每人每天 30 次；只有點了才問。', 'Orbit-Core law-chat.js (plan on Flash-Lite, answered by Claude Sonnet, a GPT model of its class when busy; picked by a blind test of five models on ten real questions), law-ground.js, law-more.js, law-local.js (councils and township councils); an article that leaves the details to a regulation is followed to it; remembers 8 questions back; 30 a day a Pass; only on a tap.'],
       links: ['cloud-relay', 'cheap-caps']
@@ -606,7 +612,7 @@ const money = n('money', 'wallet', ['Orbit Money', 'Orbit Money'], ['記自己�
     }),
     n('money-guess', 'spark', ['記一筆幾乎不用選', 'An entry nearly fills itself'], ['從你自己的紀錄猜', 'Guessed from your own entries'], {
       p: ['每記一筆都要選收支、分類、細項、付款方式，記帳很快就懶得記。', 'Every entry asked for its kind, category, sub-category and way to pay, so people soon stop logging.'],
-      i: ['從你過去最像現在的紀錄（同一個時段、星期幾、今天已經記過的）猜出全部，常用金額點一下就填好；分類是一組大家都用的十二大類，每類兩到五個細項（早餐、午餐、晚餐各算各的，統計看得出每一餐；YouBike、捷運、公車都在「交通 › 搭車」）。', 'Guess it all from your past entries most like now (the hour, the weekday, what you logged today), with your usual amounts one tap away; one broad set of twelve categories for everyone, each with two to five subs (breakfast, lunch and dinner each their own, so the stats show every meal; YouBike, the MRT and buses all under Transport › Rides).'],
+      i: ['從你過去最像現在的紀錄（同一個時段、星期幾、今天已經記過的）猜出全部，也看你自己寫過的備註：你寫「全家」記成什麼，下次就猜什麼；常用金額點一下就填好。分類照錢花在哪裡分成十五大類，每個細項都寫著裝什麼（「捷運公車」：捷運、公車、輕軌、渡輪），找不到可以搜尋；收入照錢從哪裡來分（薪水、兼職接案、家人給的、理財、紅包禮金、補助…）。', 'Guess it all from your past entries most like now (the hour, the weekday, what you logged today) and from your own notes: what you filed “FamilyMart” under before is the guess next time; your usual amounts one tap away. Spending sorted by what the money was for into fifteen categories, each sub saying what goes in it (“MRT & bus”: MRT, buses, light rail, ferries), with a search when you can’t find one; income by where it came from (pay, side work, from family, investing, red envelopes, grants…).'],
       r: ['大部分時候打開、點金額、儲存，就記好了。', 'Most of the time: open, tap the amount, save.'],
       tech: ['lib/cats.mjs 的猜測只讀本機帳本；金額不自動填，要點一下（Jay 10-30）。', 'The guesses in lib/cats.mjs read only the books on the phone; the amount is never filled without a tap (Jay 10-30).']
     }),
@@ -624,7 +630,7 @@ const money = n('money', 'wallet', ['Orbit Money', 'Orbit Money'], ['記自己�
       tech: ['views/photo.mjs；代理的 /money-read 用 Gemini Flash-Lite 讀圖並檢查（真的日期、整數金額、分類只能從清單裡選），每個 Pass 一天 30 次。', 'views/photo.mjs; the proxy’s /money-read reads the picture with Gemini Flash-Lite and checks it (real days, whole totals, categories only from the list), 30 a day a Pass.']
     }),
     n('money-calls', 'pencil', ['Jay 的決定', 'Jay’s calls'], ['真的錢不能亂編', 'Real money is never invented'], {
-      tech: ['從不自己生出帳目、餘額或分類；一組十二大類給所有人，不再先選「學生／上班族／家庭」；帳戶有現金、銀行、信用卡、儲值卡、電子支付。', 'Never invents entries, balances or categories; one set of twelve categories for everyone, no more picking student, office worker or family first; accounts are cash, bank, credit card, stored-value card and e-payment.']
+      tech: ['從不自己生出帳目、餘額或分類；一組十五大類給所有人，不再先選「學生／上班族／家庭」；每個預設分類都能刪、能改名、能加回來；帳戶有現金、銀行、信用卡、儲值卡、電子支付。', 'Never invents entries, balances or categories; one set of fifteen categories for everyone, no more picking student, office worker or family first; every default can be deleted, renamed and added back; accounts are cash, bank, credit card, stored-value card and e-payment.']
     })
   ]
 });

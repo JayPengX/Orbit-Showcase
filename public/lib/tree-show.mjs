@@ -28,8 +28,8 @@ const S = {
     tags: [['grid', ['分頁切換', 'Tabs']], ['live', ['進行中', 'Under way']], ['pencil', ['自訂名稱和圖示', 'Your name and icon']], ['star', ['好幾個 Orbit', 'Several Orbits']]]
   },
   'pass-levels': {
-    // (two levels side by side, not a before → after: each its name and what it has)
-    nums: [[['基本', 'Basic'], ['自己建立：每個 App，不含花錢的 AI', 'Made yourself: every app, no paid AI']], [['完整', 'Full'], ['Jay 給的：再加 Orbit AI 額度', 'From Jay: plus an Orbit AI allowance']]]
+    // (what a pass is and how much of the AI money a day may go, not a before → after)
+    nums: [[['1 種', '1 kind'], ['自己建立、自己取名', 'made and named by you']], [['1/14', '1/14'], ['每天最多用掉剩下的 AI 預算', 'of the AI money left, the most a day']]]
   },
   'ai-backup': {
     flow: [['ai', ['一家忙', 'One maker busy']], ['swap', ['同等級的另一家', 'Its class at another']], ['check', ['照樣回答', 'Still answers']]]
@@ -111,7 +111,7 @@ const S = {
     nums: [['3.08 → 0.14 MB', ['MLB 傷兵名單修剪後', 'MLB injury list, trimmed']], ['312 → 24', ['轉播頁每分鐘讀取', 'TV page reads a minute']]]
   },
   'sports-data': {
-    tags: [['ball', 'ESPN'], ['ball', 'MLB'], ['ball', ['中華職棒', 'CPBL']], ['list', 'TheSportsDB'], ['ball', 'TPBL'], ['flag', ['F1 即時計時', 'F1 live timing']], ['flag', 'Jolpica'], ['ball', 'FotMob'], ['tv', ['愛爾達', 'ELTA']], ['tv', 'NBA.com'], ['tv', 'Apple TV'], ['play', 'YouTube'], ['user', 'RotoWire']]
+    tags: [['ball', 'ESPN'], ['ball', 'MLB'], ['ball', ['中華職棒', 'CPBL']], ['list', 'TheSportsDB'], ['ball', 'TPBL'], ['flag', ['F1 即時計時', 'F1 live timing']], ['flag', 'Jolpica'], ['tv', ['愛爾達', 'ELTA']], ['tv', 'NBA.com'], ['tv', 'Apple TV'], ['play', 'YouTube'], ['user', 'RotoWire']]
   },
   'sports-calls': {
     rules: [['只放台灣看得到的聯賽', 'Only leagues Taiwan can watch'], ['球隊用中文，球員用英文原名', 'Teams in Chinese, players by their own names'], ['比賽頁不放新聞和 AI', 'Game pages: no news, no AI'], ['延期的比賽點了不開', 'A postponed game doesn’t open'], ['過去的比賽只顯示那一刻', 'A past game shows only its moment']]
@@ -263,7 +263,7 @@ const S = {
   },
   'money-calls': {
     tags: [['wallet', ['現金', 'Cash']], ['bank', ['銀行', 'Bank']], ['ticket', ['信用卡', 'Credit card']], ['bus', ['儲值卡', 'Stored-value card']], ['exchange', ['電子支付', 'E-payment']]],
-    rules: [['從不自己生出帳目、餘額或分類', 'Never invents entries, balances or categories'], ['一組十二大類給所有人', 'One set of twelve categories for everyone']]
+    rules: [['從不自己生出帳目、餘額或分類', 'Never invents entries, balances or categories'], ['一組十五大類給所有人', 'One set of fifteen categories for everyone']]
   },
 
   // ---- The shared parts ----
@@ -459,7 +459,10 @@ const S = {
     flow: [['user', ['RotoWire 預計先發', 'RotoWire’s lineups']], ['history', ['上一場的先發', 'Last game’s five']], ['list', ['球隊深度表', 'The depth chart']]]
   },
   'sports-home-league': {
-    pairs: [[['Lech 只出現在歐霸', 'Lech only in the Europa League'], ['補上波蘭聯賽排名', 'Its Polish table added']]]
+    pairs: [[['布拉加只出現在歐協聯', 'Braga only in the Conference League'], ['補上葡超排名：第 8 名', 'Its Liga Portugal place added: 8th']]]
+  },
+  'sports-stats': {
+    tags: [['ball', ['進球、助攻', 'Goals, assists']], ['spark', ['創造機會', 'Chances created']], ['list', ['傳球、長傳', 'Passes, long balls']], ['shield', ['搶斷、攔截、解圍', 'Tackles, interceptions']], ['check', ['零封、撲救率', 'Clean sheets, save %']], ['chart', ['控球率、預期進球', 'Possession, xG']]]
   },
   'sports-career': {
     tags: [['star', ['選秀', 'Draft']], ['calendar', ['初登場、年資', 'Debut, years']], ['list', ['生涯球隊', 'Every team']], ['trophy', ['榮譽', 'Honours']], ['chart', ['歷年數據', 'Each season']]]

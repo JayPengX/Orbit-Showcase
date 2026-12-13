@@ -55,6 +55,7 @@ const SHORT = {
   'transit-own': ['自己算得更準', 'Better than the feed'],
   'sports-final': ['照規則判完賽', 'Over by the rules'],
   'sports-home-league': ['補上國內聯賽', 'Home league added'],
+  'sports-stats': ['整季數據', 'Season stats'],
   'sports-push': ['兩分鐘內通知', 'Results in 2 min'],
   'sports-picks': ['今晚看哪場', 'Tonight’s plan'],
   'sports-breaks': ['中斷倒數', 'Break countdowns'],
