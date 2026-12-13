@@ -162,13 +162,13 @@ const pass = n('pass', 'key', ['一張通行證', 'One pass'], ['Orbit Pass：�
       p: ['想知道哪裡慢、哪裡壞、大家卡在哪一步，又不想知道是誰。', 'Jay wanted to know what’s slow, what breaks and where people get stuck, without knowing who.'],
       i: ['手機只送匿名的次數：打開了哪個 App 和分頁、快不快、有沒有出錯、什麼大小的螢幕；不送你是誰、在哪裡、打了什麼或存了什麼。Pass 的「隱私 › 使用統計」一鍵關掉，瀏覽器說不要追蹤也照做。不賣資料、沒有廣告、沒有第三方追蹤碼；要下載或刪除自己的資料，寫信到 privacy@，系統自動處理。', 'The phone sends only anonymous counts: which apps and tabs opened, how fast, what broke, what size of screen; never who you are, where you are, or what you type or keep. Pass › Privacy › Usage stats turns it off, and a browser asking not to be tracked is obeyed. No data sold, no ads, no third-party trackers; to download or delete your data, write to privacy@ and it’s handled automatically.'],
       r: ['Jay 看得到哪裡要修，卻不知道是誰在用。', 'Jay sees what needs fixing, never who is using it.'],
-      tech: ['kit usage.mjs（一次幾百 bytes、最多 30 秒一次、沒有帳號或裝置編號）、代理的 usage.js；Global Privacy Control；隱私權政策在 /privacy/；privacy-mail.js 自動處理資料請求。', 'The kit’s usage.mjs (a few hundred bytes, at most every 30 s, no account or device id), the proxy’s usage.js; Global Privacy Control; the policy at /privacy/; privacy-mail.js handles data requests by itself.']
+      tech: ['kit usage.mjs（一次幾百 bytes、最多 30 秒一次、沒有帳號或裝置編號）、代理的 usage.js；Global Privacy Control；隱私權政策在 /privacy/；寫到 privacy@ 的資料請求由 Jay 親自看，一鍵寄出取得、刪除或停止統計的連結。', 'The kit’s usage.mjs (a few hundred bytes, at most every 30 s, no account or device id), the proxy’s usage.js; Global Privacy Control; the policy at /privacy/; a data request to privacy@ is read by Jay, who sends the links for a copy, deletion or stats off in one tap.']
     }),
-    n('pass-levels', 'user', ['基本和完整', 'Basic and full'], ['會花錢的功能另外給', 'What costs money is given separately'], {
+    n('pass-levels', 'user', ['一種 Pass，AI 照預算分', 'One kind of pass, AI by the budget'], ['會花錢的功能有上限', 'What costs money has a limit'], {
       p: ['任何人都能建立帳號以後，如果新帳號也能無限用 AI，帳單就會失控，也會鼓勵一個人開很多個帳號。', 'Once anyone can make an account, new accounts with unlimited AI would run up the bill and invite people to make several.'],
-      i: ['自己建立的是「基本」：每個 App 都能用，但不會花錢的 AI 才有（大家共用、已經做好的答案照樣看得到）；「完整」由 Jay 在管理頁給，附 Orbit AI。每個帳號一天、一個月能用幾次 AI，Jay 可以按等級或一個一個設定；用完了，按鈕會平靜地說明。', 'A pass you make yourself is Basic: every app, but no AI that costs money (answers already kept for everyone still show); Full comes from Jay in admin, with Orbit AI. Jay sets how many AI answers an account may have a day or a month, by level or one by one; used up, the button says so calmly.'],
+      i: ['只有一種 Orbit Pass，建立時自己取名字。每個帳號每天都有一點免費的 Orbit AI，大家一起分，多少看剩下的 AI 預算（每天最多用掉剩下的十四分之一）；Jay 可以在管理頁替某些帳號另外設額度。用完了，按鈕會平靜地說明。', 'There is one kind of Orbit Pass, named by you when you make it. Every account has a little free Orbit AI each day, shared by everyone and sized by the AI money left (at most a fourteenth of it a day); Jay can give certain accounts their own allowance in admin. Used up, the button says so calmly.'],
       r: ['朋友可以自己加入，花多少錢仍然由 Jay 決定。', 'Friends can join on their own, and the cost stays in Jay’s hands.'],
-      tech: ['Orbit-Core ai-allow.js 每次都從帳號本身判斷（手機、票、合併都不能提高等級）；只有驗證過信箱的帳號能拿到額度。', 'Orbit-Core ai-allow.js decides from the account itself at every ask (no phone, ticket or merge can raise it); only an account with a proved email gets an allowance.'],
+      tech: ['Orbit-Core ai-allow.js 每次都從帳號本身判斷（手機、票、合併都不能提高額度）；只有驗證過信箱的帳號能拿到額度；AI 預算快用完時 Jay 會收到信。', 'Orbit-Core ai-allow.js decides from the account itself at every ask (no phone, ticket or merge can raise it); only an account with a proved email gets an allowance; Jay is mailed as the AI money runs low.'],
       links: ['ai-door']
     }),
     n('pass-session', 'live', ['同一個 App 只有一處在用', 'One live place per app'], ['另一處自動暫停', 'The other one pauses'], {
@@ -235,7 +235,7 @@ const cloud = n('cloud', 'cloud', ['雲端小幫手', 'The helper in the cloud']
       p: ['Gemini 不接受香港機房的請求，有些縣市法規網站和人事行政總處只接受台灣的連線。可是如果整個代理都固定在台灣，Yahoo 會擋 16 次中的 11 次。', 'Gemini refuses Hong Kong, and some county law sites and the DGPA answer only Taiwan; yet pinning the whole proxy to Taiwan made Yahoo refuse 11 of 16 reads.'],
       i: ['另外做一個只固定在台灣的小中繼站，沒有公開網址，只有代理叫得到它。', 'A separate small relay pinned to Taiwan, with no public address: only the proxy can call it.'],
       r: ['兩邊都能用：AI 和台灣網站走台灣，其他的走最近的機房。', 'Both work: AI and Taiwan-only sites through Taiwan, everything else from the nearest place.'],
-      tech: ['gemini-relay.js（wrangler.gemini.toml placement gcp:asia-east1）；service binding GEMINI_RELAY。', 'gemini-relay.js (wrangler.gemini.toml placement gcp:asia-east1); service binding GEMINI_RELAY.'],
+      tech: ['orbit-relay（relay.js，wrangler.relay.toml placement gcp:asia-east1）；service binding RELAY。', 'orbit-relay (relay.js, wrangler.relay.toml placement gcp:asia-east1); service binding RELAY.'],
       links: ['law-ai', 'class-ai', 'weather-typhoon']
     }),
     n('cloud-cron', 'clock', ['排程工作', 'Scheduled jobs'], ['偶數分鐘和奇數分鐘', 'Even and odd minutes'], {
@@ -249,7 +249,7 @@ const cloud = n('cloud', 'cloud', ['雲端小幫手', 'The helper in the cloud']
       p: ['雲端用量暴增會收到意外的帳單。', 'A usage spike means a surprise bill.'],
       i: ['另一個小程式每 5 分鐘讀一次用量，照免費方案每天的額度慢慢放慢，真的用到才放慢，不是用預估；Jay 的手機在 50/75/90% 收到通知。', 'Another small program reads usage every 5 minutes and paces things through the free plan’s day, slowing only on real use, never on a forecast; Jay’s phone hears at 50/75/90%.'],
       r: ['在免費方案上不會收任何錢：用多了只會慢一點，不會壞。', 'On the free plan nothing is ever billed: heavy use only slows things a little, nothing breaks.'],
-      tech: ['quota-guard（guard.js、Durable Object 鬧鐘）；pace.js；PLAN 列出每種 Cloudflare 產品的額度。另外每 3 小時一次「免費方案巡邏」（free-watch.yml）打開每個頁面和路線、看每個排程有沒有跑、每種額度用了幾成；AI 預付額度只寫在報告裡，不寄信。', 'quota-guard (guard.js, a Durable Object alarm); pace.js; PLAN lists every Cloudflare product’s allowance. And every 3 hours the free plans’ watch (free-watch.yml) opens every page and route, checks every scheduled job ran and how much of each allowance is used; the AI makers’ prepaid balances are only noted in its report, never mailed.'],
+      tech: ['orbit-guard（guard.js、Durable Object 鬧鐘）；pace.js；PLAN 列出每種 Cloudflare 產品的額度。另外每 3 小時一次「免費方案巡邏」（free-watch.yml）打開每個頁面和路線、看每個排程有沒有跑、每種額度用了幾成；AI 預算低於 US$1 或剩不到一週時寄信給 Jay。', 'orbit-guard (guard.js, a Durable Object alarm); pace.js; PLAN lists every Cloudflare product’s allowance. And every 3 hours the free plans’ watch (free-watch.yml) opens every page and route, checks every scheduled job ran and how much of each allowance is used; Jay is mailed when the AI money is under US$1 or a week.'],
       links: ['cheap-guard']
     })
   ]
@@ -369,7 +369,7 @@ const cheap = n('cheap', 'coin', ['不超過額度、不花錢', 'Staying under 
       links: ['store-pages']
     }),
     n('cheap-guard', 'shield', ['成本警衛會踩煞車', 'The guard brakes'], ['照每天的免費額度放慢', 'Paced by the day’s free amounts'], {
-      tech: ['quota-guard 每 5 分鐘讀用量，照 Workers 免費方案每天的額度（請求、CPU、KV、Durable Objects）放慢，不會停；新增 Cloudflare 產品時一定要同時加進它的 PLAN。', 'quota-guard reads usage every 5 minutes and paces by the Workers Free plan’s daily amounts (requests, CPU, KV, Durable Objects), never stopping; a new Cloudflare product goes into its PLAN in the same change.'],
+      tech: ['orbit-guard 每 5 分鐘讀用量，照 Workers 免費方案每天的額度（請求、CPU、KV、Durable Objects）放慢，不會停；新增 Cloudflare 產品時一定要同時加進它的 PLAN。', 'orbit-guard reads usage every 5 minutes and paces by the Workers Free plan’s daily amounts (requests, CPU, KV, Durable Objects), never stopping; a new Cloudflare product goes into its PLAN in the same change.'],
       links: ['cloud-guard']
     }),
     n('cheap-speeds', 'pencil', ['更新速度由 Jay 決定', 'Jay sets the speeds'], ['人變多就一起放慢', 'Slowed together as the family grows'], {
