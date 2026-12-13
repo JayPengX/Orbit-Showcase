@@ -122,7 +122,7 @@ export const TOURS = {
     { tap: '.mn-day[data-day="2026-10-26"]', say: ['點一天，看那天花了什麼', 'Tap a day to see what was spent'] },
     { tap: '.q-tab-action', say: ['記一筆', 'Add an entry'] },
     { tap: '.mn-cat[data-cat="food"]', say: ['選「餐飲」', 'Pick Food'] },
-    { tap: '.mn-subchip[data-sub="food:drink"]', say: ['細項選「飲料點心」', 'Then Drinks & snacks'] },
+    { tap: '.mn-subchip[data-sub="food:drink"]', say: ['細項選「飲料」', 'Then Drinks'] },
     { tap: '.mn-amount-in', type: '65', say: ['輸入金額', 'Type the amount'] },
     { tap: '.q-sheet-foot .q-btn.primary', say: ['儲存', 'Save'] },
     { tap: '#tab-stats', say: ['錢花到哪裡', 'Where the money went'] },
