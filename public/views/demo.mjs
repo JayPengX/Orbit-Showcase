@@ -1,6 +1,6 @@
 // The demo player: an app running for real (its frozen copy in demo/) on
-// today's data (shim.js `live`, Jay 12-14: "always real data"; past the showcase
-// pass's limits, 免費開始用 over it, never a recording), and its guided tour.
+// today's data (shim.js `live`, Jay 12-14: "always real data"; with the proxy out
+// of reach, 再試一次 or 免費開始用 over it, never a recording), and its guided tour.
 // On a phone the app fills the screen as itself, under a slim, quiet bar
 // (close, the app's name, start over), and the tour is a small coach mark:
 // a bubble that points at what to tap, in the app's own colour, gone the
@@ -42,7 +42,7 @@ export function openDemo(app, title) {
   open?.close();
   const demo = DEMOS[app.id];
   const TOUR = TOURS[app.id] || [];
-  // (today's data turned down, past the pass's limits: 免費開始用 over the app, never a recording)
+  // (no showcase pass came: the proxy out of reach. Never a recording in its place.)
   let full_up = false;
   const tour = TOUR;
   const src = `./demo/${demo.repo}/?lang=${en ? 'en' : 'zh'}`;
@@ -100,13 +100,13 @@ export function openDemo(app, title) {
   // (A phone's slim head has room for a short line beside ↻: the long one was cut with … at 320, 11-12.)
   const L = (long, short) => t(full ? short : long);
   const label = h('small', { text: demo.sample ? L(['試玩 · 範例資料，什麼都不會存', 'Demo · sample data, nothing kept'], ['範例資料，不會存', 'Sample data, not kept']) : L(['試玩 · 今天的真實資料，什麼都不會存', 'Demo · today’s real data, nothing kept'], ['今天的真實資料', 'Today’s real data']) });
-  // (the sandbox says whether today's data came. Past the showcase pass's limits, the way to the
-  // real app, free (Jay 12-14: "I don't care too many people cause we already made creating
-  // account free"): never a recording in its place.)
+  // (the sandbox says whether today's data came. No cap on visitors (Jay 12-14: "No need to limit
+  // it cause we already allow account creation"), so none came only when the proxy can't be
+  // reached: 再試一次, or the real app, free; never a recording in its place.)
   const heard = e => {
     if (e.source !== frame?.contentWindow || e.data?.scDemo !== 'live' || e.data.ok || full_up) return;
     full_up = true;
-    label.textContent = L(['試玩今天額滿了', 'Demos are full today'], ['今天額滿了', 'Full today']);
+    label.textContent = L(['試玩 · 現在連不上', 'Demo · can’t connect now'], ['現在連不上', 'Can’t connect']);
     cancelAnimationFrame(watch);
     unhook?.();
     coach.hidden = true;
@@ -114,9 +114,10 @@ export function openDemo(app, title) {
     if (card) card.hidden = true;
     stage.append(
       h('div', { class: 'sc-player-out', role: 'alert' }, [
-        h('strong', { text: t(['今天的試玩額滿了', 'Today’s demos are full']) }),
-        h('p', { text: t(['免費建立 Orbit Pass，就能用真的 App。', 'Make a free Orbit Pass and use the real app.']) }),
-        h('a', { class: 'sc-cta', href: JOIN, target: '_blank', rel: 'noopener' }, [t(['免費開始用', 'Start free'])])
+        h('strong', { text: t(['現在連不上今天的資料', 'Can’t reach today’s data']) }),
+        h('p', { text: t(['等一下再試，或免費建立 Orbit Pass 用真的 App。', 'Try again soon, or make a free Orbit Pass and use the real app.']) }),
+        h('a', { class: 'sc-cta', href: JOIN, target: '_blank', rel: 'noopener' }, [t(['免費開始用', 'Start free'])]),
+        h('button', { class: 'q-more sc-player-retry', type: 'button', onclick: () => ((full_up = false), box.querySelector('.sc-player-out')?.remove(), card && (card.hidden = false), load()) }, [t(['再試一次', 'Try again'])])
       ])
     );
   };

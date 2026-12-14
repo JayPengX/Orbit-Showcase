@@ -27,7 +27,7 @@ body.entering{transform:translateZ(0)}
 .ot-hero{margin:2120px 16px 0;height:200px;background:#246;border-radius:20px}
 </style></head><body class="entering"><div class="loading q-boot"></div><div class="ot-hero"></div>
 <script>scrollTo(0, 2000); setTimeout(() => document.querySelector('.q-boot').remove(), 600); setTimeout(() => document.body.classList.remove('entering'), 1400)</script></body></html>`;
-// News's demo as a made-up app whose showcase pass is turned down (the day's limits): the sandbox says so.
+// News's demo as a made-up app whose showcase pass never comes (the proxy out of reach): the sandbox says so.
 const FULL = `<!doctype html><html><body><div class="nw-card">story</div>
 <script>setTimeout(() => parent.postMessage({ scDemo: 'live', ok: false }, location.origin), 300)</script></body></html>`;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
@@ -85,9 +85,9 @@ test('a demo opens on today’s data, its words at once, its ring on the target 
   }
 });
 
-// Jay 12-14: "I don't care too many people cause we already made creating account free": past the
-// showcase pass's limits the demo offers a free pass over the app, never a recording in its place.
-test('past the day’s limits: 免費開始用 over the demo, never a recording', async t => {
+// Jay 12-14: no cap on visitors ("why should we limit it"): a pass that doesn't come means the proxy
+// is out of reach; the demo says so, with 再試一次 and a free pass over it, never a recording.
+test('no showcase pass: 連不上, 再試一次 and 免費開始用 over the demo, never a recording', async t => {
   if (!chromium || !existsSync(chromium.executablePath()) || !existsSync(join(root, '.kit', 'ui.mjs'))) return t.skip('no Chromium or no kit here');
   const { srv, url } = await serve();
   const browser = await chromium.launch();
@@ -99,11 +99,15 @@ test('past the day’s limits: 免費開始用 over the demo, never a recording'
     await page.goto(url);
     await page.locator('.sc-poster:has(a[href="#apps/news"]) .sc-trypill').click();
     await page.waitForSelector('.sc-player-out', { timeout: 5000 });
-    assert.match(await page.textContent('.sc-player-out'), /今天的試玩額滿了.*免費建立 Orbit Pass/);
+    assert.match(await page.textContent('.sc-player-out'), /現在連不上今天的資料.*免費建立 Orbit Pass.*再試一次/);
     assert.match(await page.getAttribute('.sc-player-out a', 'href'), /^https:\/\/orbit\.[^/]+\/app\/\?join$/);
     await page.waitForTimeout(800);
     assert.ok(asked.length && asked.every(u => /[?&]live\b/.test(u)), `never the recording: ${asked}`);
     assert.equal(await page.locator('.sc-coach:not([hidden])').count(), 0, 'no tour over it');
+    const before = asked.length;
+    await page.click('.sc-player-retry');
+    await page.waitForTimeout(600);
+    assert.ok(asked.length > before && asked.slice(before).every(u => /[?&]live\b/.test(u)), '再試一次: the app again, on today’s data');
   } finally {
     await browser.close();
     srv.close();
