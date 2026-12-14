@@ -1182,6 +1182,29 @@ html.sc-playing body {
   place-items: center;
   min-height: 0;
   overflow: hidden;
+  position: relative;
+}
+/* Past the showcase pass's limits: the way to the real app, over the demo (Jay 12-14). */
+.sc-player-out {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  background: color-mix(in srgb, var(--q-bg, #000) 88%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.sc-player-out strong {
+  font-size: 22px;
+}
+.sc-player-out p {
+  margin: 0 0 8px;
+  color: var(--q-label-2, #aaa);
 }
 .sc-player-phone {
   padding: 6px;

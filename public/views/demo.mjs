@@ -1,6 +1,6 @@
 // The demo player: an app running for real (its frozen copy in demo/) on
-// today's data (shim.js `live`; its recording only past the showcase pass's
-// limits, Jay 12-14: "always real data"), and its guided tour.
+// today's data (shim.js `live`, Jay 12-14: "always real data"; past the showcase
+// pass's limits, 免費開始用 over it, never a recording), and its guided tour.
 // On a phone the app fills the screen as itself, under a slim, quiet bar
 // (close, the app's name, start over), and the tour is a small coach mark:
 // a bubble that points at what to tap, in the app's own colour, gone the
@@ -13,7 +13,11 @@
 // The browser's back closes the demo once the app has nothing left to go
 // back to.
 import { h, t, ico, appImg, en, reduced, framed } from '../shell.mjs';
+import { DOMAIN } from '#kit/domain.mjs';
 import { DEMOS, TOURS } from '../lib/demos.mjs';
+
+// Where a new person makes a pass at once (main.mjs's 免費開始用).
+const JOIN = `https://orbit.${DOMAIN}/app/?join`;
 
 // The screens a computer can show the app on (a phone shows it on itself).
 const DEVICES = {
@@ -38,8 +42,8 @@ export function openDemo(app, title) {
   open?.close();
   const demo = DEMOS[app.id];
   const TOUR = TOURS[app.id] || [];
-  // (today's data turned down, past the pass's limits: the recording, for the rest of this demo)
-  let resting = false;
+  // (today's data turned down, past the pass's limits: 免費開始用 over the app, never a recording)
+  let full_up = false;
   const tour = TOUR;
   const src = `./demo/${demo.repo}/?lang=${en ? 'en' : 'zh'}`;
   const full = !framed();
@@ -96,12 +100,25 @@ export function openDemo(app, title) {
   // (A phone's slim head has room for a short line beside ↻: the long one was cut with … at 320, 11-12.)
   const L = (long, short) => t(full ? short : long);
   const label = h('small', { text: demo.sample ? L(['試玩 · 範例資料，什麼都不會存', 'Demo · sample data, nothing kept'], ['範例資料，不會存', 'Sample data, not kept']) : L(['試玩 · 今天的真實資料，什麼都不會存', 'Demo · today’s real data, nothing kept'], ['今天的真實資料', 'Today’s real data']) });
-  // (the sandbox says whether today's data came: past the pass's limits, the recording)
+  // (the sandbox says whether today's data came. Past the showcase pass's limits, the way to the
+  // real app, free (Jay 12-14: "I don't care too many people cause we already made creating
+  // account free"): never a recording in its place.)
   const heard = e => {
-    if (e.source !== frame?.contentWindow || e.data?.scDemo !== 'live' || e.data.ok || resting) return;
-    resting = true;
-    label.textContent = L(['今天試玩的人太多 · 先播稍早錄好的', 'Busy today · playing an earlier recording'], ['先播稍早錄好的', 'An earlier recording']);
-    load();
+    if (e.source !== frame?.contentWindow || e.data?.scDemo !== 'live' || e.data.ok || full_up) return;
+    full_up = true;
+    label.textContent = L(['試玩今天額滿了', 'Demos are full today'], ['今天額滿了', 'Full today']);
+    cancelAnimationFrame(watch);
+    unhook?.();
+    coach.hidden = true;
+    if (ring) ring.hidden = true;
+    if (card) card.hidden = true;
+    stage.append(
+      h('div', { class: 'sc-player-out', role: 'alert' }, [
+        h('strong', { text: t(['今天的試玩額滿了', 'Today’s demos are full']) }),
+        h('p', { text: t(['免費建立 Orbit Pass，就能用真的 App。', 'Make a free Orbit Pass and use the real app.']) }),
+        h('a', { class: 'sc-cta', href: JOIN, target: '_blank', rel: 'noopener' }, [t(['免費開始用', 'Start free'])])
+      ])
+    );
   };
   addEventListener('message', heard);
   // (a computer: which screen the app is shown on)
@@ -175,7 +192,7 @@ export function openDemo(app, title) {
     clearTimeout(fade);
     coach.hidden = true;
     const d = full ? DEVICES.phone : DEVICES[device];
-    frame = h('iframe', { class: 'sc-player-frame', src: resting ? src : `${src}&live`, title, width: String(d.w), height: String(d.h), loading: 'eager' });
+    frame = h('iframe', { class: 'sc-player-frame', src: `${src}&live`, title, width: String(d.w), height: String(d.h), loading: 'eager' });
     screen.replaceChildren(frame);
     fit();
     frame.addEventListener('load', () => {

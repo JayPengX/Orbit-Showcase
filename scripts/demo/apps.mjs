@@ -17,7 +17,8 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebK
 const steps = id => (TOURS[id] || []).map(s => ({ tap: s.tap, hash: s.hash, type: s.type && [s.tap, s.type], wait: s.wait, optional: s.optional }));
 
 export const DEMOS = {
-  weather: { app: 'weather', repo: 'Orbit-Weather', clock: 'now', geo: [25.034, 121.565], tour: steps('weather'), explore: [
+  // Today's real forecast (--live: the preview's own sample is 10-02's, with no hours left on today's clock, 12-14).
+  weather: { app: 'weather', repo: 'Orbit-Weather', clock: 'now', geo: [25.034, 121.565], serve: ['--live'], tour: steps('weather'), explore: [
     { tap: '#tab-now' }, { tap: '.ot-g[data-metric="uv"]' }, { tap: 'dialog[open] .q-close' }, { tap: '.ot-g[data-metric="air"]' }, { tap: 'dialog[open] .q-close' },
     { tap: '.ot-hr >> nth=3' }, { tap: 'dialog[open] .q-close' }, { tap: '.ot-hr >> nth=20' }, { tap: 'dialog[open] .q-close' },
     { tap: '#tab-places' }, { tap: '#tab-now' }

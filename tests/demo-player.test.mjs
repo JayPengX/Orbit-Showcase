@@ -27,12 +27,16 @@ body.entering{transform:translateZ(0)}
 .ot-hero{margin:2120px 16px 0;height:200px;background:#246;border-radius:20px}
 </style></head><body class="entering"><div class="loading q-boot"></div><div class="ot-hero"></div>
 <script>scrollTo(0, 2000); setTimeout(() => document.querySelector('.q-boot').remove(), 600); setTimeout(() => document.body.classList.remove('entering'), 1400)</script></body></html>`;
+// News's demo as a made-up app whose showcase pass is turned down (the day's limits): the sandbox says so.
+const FULL = `<!doctype html><html><body><div class="nw-card">story</div>
+<script>setTimeout(() => parent.postMessage({ scDemo: 'live', ok: false }, location.origin), 300)</script></body></html>`;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.mjs': 'text/javascript', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const serve = () =>
   new Promise(done => {
     const srv = createServer(async (req, res) => {
       let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
       if (p.startsWith('/Orbit-Showcase/demo/Orbit-Weather/')) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(APP);
+      if (p.startsWith('/Orbit-Showcase/demo/Orbit-News/')) return res.writeHead(200, { 'content-type': TYPES['.html'] }).end(FULL);
       if (p.endsWith('/')) p += 'index.html';
       const file = p.startsWith('/Orbit-Showcase/') ? join(root, 'public', normalize(p.slice(16))) : p.startsWith('/Orbit-Core/kit/') ? join(root, '.kit', normalize(p.slice(16))) : '';
       try {
@@ -75,6 +79,31 @@ test('a demo opens on today’s data, its words at once, its ring on the target 
     const up = await look();
     assert.ok(up.ring, 'the ring, once the app is up');
     assert.ok(Math.abs(up.ring.x - up.hero.x) < 2 && Math.abs(up.ring.y - up.hero.y) < 2, `on its target: ${JSON.stringify(up)}`);
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+});
+
+// Jay 12-14: "I don't care too many people cause we already made creating account free": past the
+// showcase pass's limits the demo offers a free pass over the app, never a recording in its place.
+test('past the day’s limits: 免費開始用 over the demo, never a recording', async t => {
+  if (!chromium || !existsSync(chromium.executablePath()) || !existsSync(join(root, '.kit', 'ui.mjs'))) return t.skip('no Chromium or no kit here');
+  const { srv, url } = await serve();
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'zh-TW', isMobile: true, hasTouch: true })).newPage();
+    await page.route(u => !u.href.startsWith(url.slice(0, url.indexOf('/Orbit-Showcase/'))), r => r.abort());
+    const asked = [];
+    page.on('request', r => r.url().includes('/demo/Orbit-News/') && asked.push(r.url()));
+    await page.goto(url);
+    await page.locator('.sc-poster:has(a[href="#apps/news"]) .sc-trypill').click();
+    await page.waitForSelector('.sc-player-out', { timeout: 5000 });
+    assert.match(await page.textContent('.sc-player-out'), /今天的試玩額滿了.*免費建立 Orbit Pass/);
+    assert.match(await page.getAttribute('.sc-player-out a', 'href'), /^https:\/\/orbit\.[^/]+\/app\/\?join$/);
+    await page.waitForTimeout(800);
+    assert.ok(asked.length && asked.every(u => /[?&]live\b/.test(u)), `never the recording: ${asked}`);
+    assert.equal(await page.locator('.sc-coach:not([hidden])').count(), 0, 'no tour over it');
   } finally {
     await browser.close();
     srv.close();
