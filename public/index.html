@@ -55,10 +55,63 @@
   <div id="view-app" class="sc-view" hidden></div>
   <div id="view-how" class="sc-view" hidden></div>
 </main>
-<!-- A browser too old for the page (it has no import maps: Safari before 16.4,
-     so iOS and iPadOS 16.3 or older) is told so, never left on a blank page.
-     Only once nothing has drawn after 3 s; the page drawing takes its place. -->
-<script>!function(o,t){try{o=HTMLScriptElement.supports&&HTMLScriptElement.supports('importmap')}catch(e){}o||setTimeout(function(){var b=document.getElementById('bar'),m=document.getElementById('view-main');if(!m||b&&b.firstChild)return;t=document.createElement('p');t.id='too-old';t.setAttribute('style','margin:0;padding:28vh 28px 0;text-align:center;font:17px/1.6 -apple-system,BlinkMacSystemFont,sans-serif');t.textContent=/^zh/i.test(navigator.language||'zh')?'這個瀏覽器的版本太舊，打不開這個頁面。請更新到 iOS 16.4 以上，或用電腦上新版的 Chrome、Safari、Edge 開啟。':'This browser is too old to open this page. Please update to iOS 16.4 or later, or open it in a current Chrome, Safari or Edge on a computer.';m.appendChild(t)},3000)}()</script>
+<!-- Never a blank page. A browser too old for it (no import maps: Safari before 16.4, so iOS
+     and iPadOS 16.3 or older) is told so once nothing has drawn after 3 s. A page that didn't
+     draw for another reason (one of its scripts failed, or 10 s with nothing more arriving: a
+     kit address or a file this browser kept, gone bad; Jay 12-14: "loading then failed with
+     blank black, I had to delete the website data") forgets what this site kept and loads
+     again, once a session; still nothing, a line says so with 重新載入. -->
+<script>
+!function () {
+  var zh = /^zh/i.test(navigator.language || 'zh');
+  var drawn = function () { var b = document.getElementById('bar'); return !!(b && b.firstChild); };
+  var say = function (id, text, again) {
+    var m = document.getElementById('view-main');
+    if (!m || drawn() || document.getElementById(id)) return;
+    var p = document.createElement('p');
+    p.id = id;
+    p.setAttribute('style', 'margin:0;padding:28vh 28px 0;text-align:center;font:17px/1.6 -apple-system,BlinkMacSystemFont,sans-serif');
+    p.textContent = text;
+    if (again) {
+      var a = document.createElement('button');
+      a.type = 'button';
+      a.textContent = zh ? '重新載入' : 'Reload';
+      a.setAttribute('style', 'display:block;margin:16px auto 0;padding:10px 20px;border:0;border-radius:999px;font:600 16px -apple-system,BlinkMacSystemFont,sans-serif;background:#2c2c2e;color:#fff');
+      a.onclick = function () { mend(true); };
+      p.appendChild(a);
+    }
+    m.appendChild(p);
+  };
+  var maps = false;
+  try { maps = HTMLScriptElement.supports && HTMLScriptElement.supports('importmap'); } catch (e) {}
+  if (!maps) return void setTimeout(function () { say('too-old', zh ? '這個瀏覽器的版本太舊，打不開這個頁面。請更新到 iOS 16.4 以上，或用電腦上新版的 Chrome、Safari、Edge 開啟。' : 'This browser is too old to open this page. Please update to iOS 16.4 or later, or open it in a current Chrome, Safari or Edge on a computer.'); }, 3000);
+  var KEY = 'orbitShowcase.mended';
+  var mend = function (force) {
+    var n = 0;
+    try { n = Number(sessionStorage.getItem(KEY)) || 0; } catch (e) {}
+    if (n && !force) return say('stuck', zh ? '頁面沒有載入完成。' : 'The page didn’t finish loading.', true);
+    try { sessionStorage.setItem(KEY, String(n + 1)); localStorage.clear(); } catch (e) {}
+    var jobs = [];
+    if (window.caches) jobs.push(caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }));
+    if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }));
+    Promise.all(jobs).catch(function () {}).then(function () { location.replace(location.pathname + '?v=' + Date.now() + location.hash); });
+  };
+  var done = false;
+  var stop = function () { if (done || drawn()) return; done = true; mend(false); };
+  // (An error before the page drew: its code, or one of its own scripts that didn't come; a picture or another site's script is no failure.)
+  addEventListener('error', function (e) { var t = e && e.target; if (t && t !== window && (t.tagName !== 'SCRIPT' || String(t.src).indexOf(location.origin) !== 0)) return; stop(); }, true);
+  addEventListener('unhandledrejection', function (e) { if (/import|module|load failed/i.test(String(e && e.reason && (e.reason.message || e.reason)))) stop(); });
+  // (Files still arriving, a slow first opening: waited for, up to a minute.)
+  var seen = -1;
+  var late = function () {
+    if (drawn()) return;
+    var now = performance.getEntriesByType ? performance.getEntriesByType('resource').length : 0;
+    if (now > seen && performance.now() < 60000) return void ((seen = now), setTimeout(late, 4000));
+    stop();
+  };
+  setTimeout(late, 10000);
+}();
+</script>
 <script type="module" src="./app.mjs"></script>
 </body>
 </html>

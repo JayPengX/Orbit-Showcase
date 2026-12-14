@@ -49,7 +49,10 @@ chapter's short name where it has one; on a computer its ends on the page's edge
 On an app's page or the system's, the bar's second row is the way back, where you are and 試玩.
 A link to a chapter on the page scrolls there; back and forward return to where the reader was.
 A browser too old for the page (no import maps: Safari before 16.4) reads a line saying so,
-from a plain script in `index.html` (`tests/too-old.test.mjs`). The apps' pages need import maps
+from a plain script in `index.html`; a page that didn't draw for any other reason (one of its
+scripts failed, or 10 s with nothing more arriving: something this browser kept gone bad) forgets
+what the site kept (storage, caches, the service worker) and loads again once a session, then
+says so with 重新載入, never a blank page (Jay 12-14; `tests/too-old.test.mjs`). The apps' pages need import maps
 too and have no such line: there that Safari still sees a blank page.
 
 Jay's own homepage lives here too: `public/home/index.html`, one self-contained file (no kit,

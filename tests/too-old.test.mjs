@@ -74,3 +74,33 @@ test('a browser with no import maps reads why, in its language; one that has the
     srv.close();
   }
 });
+
+// Jay 12-14: "it spent time loading then failed with blank black, I had to delete the website data".
+test('a page that fails to draw forgets what the site kept and loads again by itself; still failing, a line and 重新載入', async t => {
+  if (!chromium || !existsSync(chromium.executablePath()) || !existsSync(join(root, '.kit', 'ui.mjs'))) return t.skip('no Chromium or no kit here');
+  const { srv, url } = await serve();
+  const browser = await chromium.launch();
+  const open = async breaks => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, locale: 'zh-TW' });
+    const page = await ctx.newPage();
+    await page.route(u => !u.href.startsWith(url.slice(0, url.indexOf('/Orbit-Showcase/'))), r => r.abort());
+    // (A file this browser kept gone bad: the page's own script answers broken, `breaks` times.)
+    let left = breaks;
+    await page.route(u => u.pathname.endsWith('/app.mjs'), r => (left-- > 0 ? r.fulfill({ status: 200, contentType: 'text/javascript', body: 'import "#kit/gone-for-good.mjs";' }) : r.continue()));
+    await page.addInitScript(() => sessionStorage.getItem('orbitShowcase.mended') || localStorage.setItem('orbit.kitFiles', '{"version":"x","files":{"ui.mjs":"bad"}}'));
+    await page.goto(url);
+    return page;
+  };
+  try {
+    const once = await open(1);
+    await once.waitForSelector('#bar > *', { timeout: 15000 });
+    assert.equal(await once.evaluate(() => localStorage.getItem('orbit.kitFiles')), null, 'what it kept forgotten');
+    assert.match(once.url(), /\?v=\d+/, 'loaded again by itself');
+    const always = await open(99);
+    await always.waitForSelector('#stuck', { timeout: 15000 });
+    assert.match(await always.textContent('#stuck'), /沒有載入完成.*重新載入/);
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+});
