@@ -95,7 +95,7 @@ function poster(a) {
 
 function apps() {
   return h('section', { class: 'sc-sec', id: 'apps' }, [
-    head(['十個 App，|各做好一件事', 'Ten apps, each good at one thing'], ['每一個都能在這裡直接試玩：真的 App、真的資料，不用註冊。', 'Try any of them right here: the real app, on real data, no sign-up.']),
+    head(['十個 App，|各做好一件事', 'Ten apps, each good at one thing'], ['每個都能直接試玩：今天的真實資料，不用註冊。', 'Try any of them here, on today’s real data, no sign-up.']),
     h('ul', { class: 'sc-posters', tabindex: '0', 'aria-label': t(['十個 App', 'The ten apps']) }, APPS.map(poster))
   ]);
 }
@@ -115,7 +115,7 @@ function why() {
   );
   const one = h('article', { class: 'sc-why sc-why-one' }, [
     h('h3', { text: t(['一個帳號，十個 App', 'One account, ten apps']) }),
-    h('p', { text: t(['一個 Orbit Pass 登入全部。在 Orbit 裡切換 App 不用重新載入，正在搭的車也一直跟著你。', 'One Orbit Pass signs you in to all of them. Switching apps inside Orbit never reloads, and a trip you’re on stays with you.']) }),
+    h('p', { text: t(['一個 Orbit Pass 登入全部。', 'One Orbit Pass signs you in to all of them.']) }),
     icons,
     h('p', { class: 'sc-why-pair' }, [
       appImg(appOf('weather').brand, 22),
@@ -126,13 +126,12 @@ function why() {
   ]);
   const lockIt = h('article', { class: 'sc-why sc-why-lock' }, [
     h('h3', { text: t(['你的資料，連我們都看不到', 'Your data, unreadable even to us']) }),
-    h('p', { text: t(['帳本、課表這些資料，先在你的手機上鎖好才上傳。我們的資料庫和備份，存到的只是一串亂碼。', 'Your books and timetable are locked on your phone before they leave it. Our database and its backups only ever hold scrambled text.']) }),
+    h('p', { text: t(['在你手機上鎖好才上傳，我們只存到亂碼。', 'Locked on your phone before it leaves; we only ever hold scrambled text.']) }),
     lockDemo(),
     howLink('pass-vault')
   ]);
   const free = h('article', { class: 'sc-why sc-why-free' }, [
     h('h3', { text: t(['免費，沒有廣告', 'Free, with no ads']) }),
-    h('p', { text: t(['不收錢，也不靠廣告或賣資料賺錢：雲端費用省到每個月 NT$0，只付網域的錢。', 'No fee, and no ads or data sold to pay for it: the cloud costs NT$0 a month; only the domain is paid for.']) }),
     h(
       'ul',
       { class: 'sc-zeros' },
@@ -207,7 +206,7 @@ function lockDemo() {
   return h('div', { class: 'sc-lock' }, [
     h('div', { class: 'sc-lock-row' }, [field, btn]),
     out,
-    h('p', { class: 'sc-lock-note', text: t(['用跟 Orbit 一樣的方法，在這個頁面上鎖（範例密碼），什麼都不會送出。', 'Locked right here the way Orbit does it (a sample pass); nothing is sent.']) })
+    h('p', { class: 'sc-lock-note', text: t(['跟 Orbit 一樣的鎖法，什麼都不會送出。', 'Orbit’s own lock; nothing is sent.']) })
   ]);
 }
 
@@ -216,11 +215,11 @@ function start() {
   const STEPS = [
     [
       ['打開 Orbit', 'Open Orbit'],
-      ['在手機的瀏覽器輸入 orbit.jaypengx.com，或按下面的按鈕。', 'On your phone, go to orbit.jaypengx.com, or tap the button below.'],
-      ['在手機的瀏覽器輸入 orbit.jaypengx.com，或用手機掃右邊的 QR code。', 'On your phone, go to orbit.jaypengx.com, or scan the QR code with it.']
+      ['在手機打開 orbit.jaypengx.com。', 'On your phone, go to orbit.jaypengx.com.'],
+      ['用手機掃右邊的 QR code。', 'Scan the QR code with your phone.']
     ],
-    [['加到主畫面', 'Add it to your home screen'], ['iPhone：Safari 的分享 › 加入主畫面。Android：Chrome 的選單 › 加到主畫面。', 'iPhone: Safari’s Share › Add to Home Screen. Android: Chrome’s menu › Add to Home screen.']],
-    [['建立 Orbit Pass', 'Make your Orbit Pass'], ['輸入 Email，填上收到的驗證碼，十個 App 就都能用了。', 'Enter your email and the code it gets, and all ten apps are yours.']]
+    [['加到主畫面', 'Add it to your home screen'], ['分享 › 加入主畫面。', 'Share › Add to Home Screen.']],
+    [['建立 Orbit Pass', 'Make your Orbit Pass'], ['輸入 Email 和驗證碼。', 'Your email and the code it gets.']]
   ];
   const qr = h('div', { class: 'sc-qr', 'aria-hidden': 'true' });
   // (The QR code drawn by the kit's share sheet, read only once a wide page shows it.)
@@ -251,7 +250,7 @@ function start() {
       h('div', { class: 'sc-start-go' }, [
         qr,
         h('a', { class: 'sc-cta', href: ORBIT_JOIN, target: '_blank', rel: 'noopener' }, [t(['打開 Orbit', 'Open Orbit'])]),
-        h('p', { class: 'sc-start-note', text: t(['新帳號可以用全部的 App；AI 功能目前只開放給部分帳號。', 'A new account gets every app; the AI features are open to some accounts only, for now.']) })
+        h('p', { class: 'sc-start-note', text: t(['AI 功能目前只開放部分帳號。', 'AI features: some accounts only, for now.']) })
       ])
     ])
   ]);
@@ -334,6 +333,17 @@ function milestones(stats) {
   );
 }
 
+// 從第一天到今天, one tap away.
+function timeline(stats) {
+  // (in a box of its own: the list's own display would show it hidden)
+  const list = h('div', { hidden: true }, [milestones(stats)]);
+  return h('div', { class: 'sc-tl-box' }, [
+    h('h3', { class: 'sc-subhead', text: t(['從第一天到今天', 'From day one to today']) }),
+    list,
+    moreToggle({ more: t(['看每一天', 'See each day']), less: t(['收起', 'Show less']), onToggle: open => (list.hidden = !open) })
+  ]);
+}
+
 function made(stats) {
   const first = stats?.first || '2026-08-26';
   const days = stats ? daysBetween(stats.first, twToday(Date.parse(stats.at))) + 1 : null;
@@ -369,7 +379,6 @@ function made(stats) {
     h('div', { class: 'sc-calls' }, CALLS.map(call)),
 
     h('h3', { class: 'sc-subhead', text: t(['改了之後，差多少', 'What changed, measured']) }),
-    h('p', { class: 'sc-subline', text: t(['每個數字都是改之前和改之後量的。點一列看怎麼做到的。', 'Each number was measured before and after the change. Tap one to see how.']) }),
     h('div', { class: 'sc-fixbox' }, [
       race(),
       h('div', { class: 'sc-fixes' }, SOLVED.slice(1, LEAD).map(fix)),
@@ -389,8 +398,8 @@ function made(stats) {
       class: 'sc-subline',
       text: t(
         stats?.rules
-          ? [`每發現一個問題，我就定一條規則、寫上日期，之後每次修改都要遵守。現在有 ${num(stats.rules)} 條，這是其中六條：`, `Each problem becomes a dated rule that every later change must keep. There are ${num(stats.rules)} now; here are six:`]
-          : ['每發現一個問題，我就定一條規則、寫上日期，之後每次修改都要遵守。這是其中六條：', 'Each problem becomes a dated rule that every later change must keep. Here are six:']
+          ? [`每個問題都變成一條規則，現在有 ${num(stats.rules)} 條。其中三條：`, `Each problem becomes a rule; there are ${num(stats.rules)}. Three of them:`]
+          : ['每個問題都變成一條規則。其中三條：', 'Each problem becomes a rule. Three of them:']
       )
     }),
     h(
@@ -402,8 +411,8 @@ function made(stats) {
       })
     ),
 
-    stats?.repos ? h('h3', { class: 'sc-subhead', text: t(['從第一天到今天', 'From day one to today']) }) : null,
-    stats?.repos ? milestones(stats) : null
+    // (folded: Jay 12-14, a friend found the page too much text)
+    stats?.repos ? timeline(stats) : null
   ]);
 }
 

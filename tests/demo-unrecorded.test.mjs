@@ -78,3 +78,40 @@ test('a demo: a file not copied from the live app, an unrecorded read and AI ask
     srv.close();
   }
 });
+
+// Live (the player always asks it, Jay 12-14 "always real data"): the app's own data is its live
+// site's now, the copy's only when the live site fails.
+test('a demo live: its own data from the live site, the copy when that fails', async t => {
+  if (!chromium || !existsSync(chromium.executablePath()) || !existsSync(join(root, '.kit', 'data-pack.mjs'))) return t.skip('no Chromium or no kit here');
+  const srv = createServer((req, res) => {
+    const p = new URL(req.url, 'http://x').pathname;
+    const f = FILES[p];
+    if (!f) return res.writeHead(404).end();
+    res.writeHead(200, { 'content-type': TYPES[p.split('.').pop()] || 'text/plain' }).end(typeof f === 'function' ? f() : f);
+  });
+  await new Promise(done => srv.listen(0, '127.0.0.1', done));
+  const browser = await chromium.launch();
+  try {
+    const page = await (await browser.newContext()).newPage();
+    await page.route('https://orbit.jaypengx.com/**', r => {
+      const u = r.request().url();
+      if (u.endsWith('/law/data/kept.json')) return r.fulfill({ json: { today: true } });
+      if (u.endsWith('/law/data/_packs.json')) return r.fulfill({ json: { law: { n: 1, h: ['abc'], loose: '' } } });
+      return r.fulfill({ status: 503 });
+    });
+    await page.route('https://api.jaypengx.com/showcase/pass', r => r.fulfill({ json: { qt: 'SHOWPASS', e: Date.now() + 1_800_000 } }));
+    FILES['/showcase/demo/Orbit-Law/data/old.json'] = '{"old":true}';
+    FILES['/showcase/demo/Orbit-Law/data/_packs.json'] = '{"law":{"n":1,"h":["old"],"loose":""}}';
+    await page.goto(`http://127.0.0.1:${srv.address().port}/showcase/demo/Orbit-Law/index.html?live`);
+    const got = await page.evaluate(async () => {
+      const j = r => r.json().catch(() => null);
+      return { kept: await fetch('./data/kept.json').then(j), list: await fetch('./data/_packs.json').then(j), down: await fetch('./data/old.json').then(j) };
+    });
+    assert.deepEqual(got.kept, { today: true }, 'a file the copy holds: the live site’s now');
+    assert.deepEqual(got.list, { law: { n: 1, h: ['abc'], loose: '' } }, 'the pack list as it is, for the app’s own reader');
+    assert.deepEqual(got.down, { old: true }, 'the live site failing: the copy’s');
+  } finally {
+    await browser.close();
+    srv.close();
+  }
+});

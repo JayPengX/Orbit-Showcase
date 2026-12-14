@@ -1436,10 +1436,6 @@ html.sc-playing body {
 .sc-coach.done {
   padding: 10px 14px;
 }
-.sc-coach.done.offer .sc-coach-foot {
-  display: flex;
-  justify-content: flex-end;
-}
 /* the tip, on the side facing the target */
 .sc-coach-tip {
   position: absolute;
@@ -1791,52 +1787,6 @@ html.sc-playing body {
     }
   }
 }
-/* 即時: the app on today's data (demos.mjs `live`), a pill in the player's bar. */
-.sc-player-head.slim:has(.sc-player-live) {
-  grid-template-columns: 36px minmax(0, 1fr) auto 36px;
-}
-.sc-player-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--q-fill-2);
-  color: var(--q-label);
-  font: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  align-self: center;
-  -webkit-tap-highlight-color: transparent;
-}
-.sc-live-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--q-label-3, #8e8e93);
-}
-.sc-player-live[aria-pressed='true'] {
-  background: color-mix(in srgb, #ff3b30 14%, transparent);
-  color: #ff3b30;
-}
-.sc-player-live[aria-pressed='true'] .sc-live-dot {
-  background: #ff3b30;
-  animation: sc-live-pulse 1.6s ease-in-out infinite;
-}
-@keyframes sc-live-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sc-player-live[aria-pressed='true'] .sc-live-dot {
-    animation: none;
-  }
-}
-
 /* ======== The frame, the page and the views (this redesign: 2026-11-04) ======== */
 /* The kit's tab rail never stands here: the bar along the top is the
    showcase's own. The body spans the screen; the page
@@ -3736,10 +3686,6 @@ html.sc-playing .sc-dock {
 }
 .sc-howhead {
   margin-bottom: 16px;
-}
-/* the tour's end offers 即時 on the card's main button */
-.sc-btn-main .sc-live-dot {
-  background: currentColor;
 }
 /* 問 Orbit's points (views/ask.mjs): a fact a row, read whole, never cut at one line. */
 .sc-ask-a div.q-aia-row .q-aia-label { overflow: visible; white-space: normal; }

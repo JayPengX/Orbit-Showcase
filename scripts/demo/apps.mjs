@@ -17,22 +17,22 @@ const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebK
 const steps = id => (TOURS[id] || []).map(s => ({ tap: s.tap, hash: s.hash, type: s.type && [s.tap, s.type], wait: s.wait, optional: s.optional }));
 
 export const DEMOS = {
-  weather: { app: 'weather', repo: 'Orbit-Weather', clock: '2026-10-02T19:30:00+08:00', geo: [25.034, 121.565], tour: steps('weather'), explore: [
+  weather: { app: 'weather', repo: 'Orbit-Weather', clock: 'now', geo: [25.034, 121.565], tour: steps('weather'), explore: [
     { tap: '#tab-now' }, { tap: '.ot-g[data-metric="uv"]' }, { tap: 'dialog[open] .q-close' }, { tap: '.ot-g[data-metric="air"]' }, { tap: 'dialog[open] .q-close' },
     { tap: '.ot-hr >> nth=3' }, { tap: 'dialog[open] .q-close' }, { tap: '.ot-hr >> nth=20' }, { tap: 'dialog[open] .q-close' },
     { tap: '#tab-places' }, { tap: '#tab-now' }
   ] },
-  money: { app: 'money', repo: 'Orbit-Money', clock: '2026-10-27T20:30:00+08:00', geo: [25.034, 121.565], payload: 'scripts/demo/money-books.mjs', tour: steps('money'), explore: [
+  money: { app: 'money', repo: 'Orbit-Money', clock: 'now', geo: [25.034, 121.565], payload: 'scripts/demo/money-books.mjs', tour: steps('money'), explore: [
     { tap: '#tab-more' }, { tap: '#tab-cal' }, { tap: '.mn-row' }
   ] },
-  words: { app: 'words', repo: 'Orbit-Words', clock: '2026-10-27T20:30:00+08:00', geo: [25.034, 121.565], skip: ['data'], keep: ['fare', 'hit', 'how', 'military'].map(w => `data/audio/${w}.mp3`), tour: steps('words'), explore: [{ tap: '#tab-review' }, { tap: '#tab-today' }, { tap: '.wotd' }] },
+  words: { app: 'words', repo: 'Orbit-Words', clock: 'now', geo: [25.034, 121.565], skip: ['data'], keep: ['fare', 'hit', 'how', 'military'].map(w => `data/audio/${w}.mp3`), tour: steps('words'), explore: [{ tap: '#tab-review' }, { tap: '#tab-today' }, { tap: '.wotd' }] },
   sports: { app: 'sports', repo: 'Orbit-Sports', clock: 'now', geo: [25.034, 121.565], tour: steps('sports'), explore: [], settle: 9000,
     built: { 'nba-elta.json': 'https://orbit.jaypengx.com/sports/nba-elta.json' },
     // No betting anywhere in the showcase (Jay): the win chance cards come from betting prices, so they stay hidden.
     css: '.q-card:has(.wp){display:none!important}' },
   securities: { app: 'securities', repo: 'Orbit-Securities', clock: 'now', geo: [25.034, 121.565], tour: steps('securities'), explore: [{ tap: '.q-tab[data-tab="markets"]' }, { tap: '.q-tab[data-tab="fx"]' }, { tap: '.q-tab[data-tab="home"]' }, { tap: '[data-action="go-product"][data-id="tw"]' }], settle: 9000 },
   class: { app: 'orbit', repo: 'Orbit-Class', dist: 'dist', ua: IPHONE, wall: true, clock: '2026-10-28T09:20:00+08:00', geo: [25.034, 121.565], stores: [['classFocusData', JSON.stringify(timetable)]], tour: steps('class'), explore: [] },
-  beats: { app: 'beats', repo: 'Orbit-Beats', clock: '2026-11-04T20:30:00+08:00', geo: [25.034, 121.565], tour: steps('beats'), explore: [] },
+  beats: { app: 'beats', repo: 'Orbit-Beats', clock: 'now', geo: [25.034, 121.565], tour: steps('beats'), explore: [] },
   // Today's real laws, rulings and bills (the live site's data, as recorded); 問法律 needs a Pass, so it stays out.
   law: { app: 'law', repo: 'Orbit-Law', clock: 'now', geo: [25.034, 121.565], tour: steps('law'), explore: [{ tap: '#tab-rulings', wait: 4000 }, { tap: '#tab-laws', wait: 3000 }, { tap: '#tab-home', wait: 2000 }], settle: 8000 },
   // Today's real buses, trains and bikes (--live), on Google's map in the showcase like the real app (liveMap).

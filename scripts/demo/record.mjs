@@ -42,7 +42,8 @@ const playwright = (() => {
 let payload = '';
 if (demo.payload) {
   payload = join(mkdtempSync(join(tmpdir(), 'demo-')), 'payload.txt');
-  writeFileSync(payload, execFileSync(process.execPath, [new URL(`../../${demo.payload}`, import.meta.url).pathname, repos, demo.clock]));
+  // (on today's clock, the books run up to today: the demo plays on the real day, Jay 12-14)
+  writeFileSync(payload, execFileSync(process.execPath, [new URL(`../../${demo.payload}`, import.meta.url).pathname, repos, demo.clock === 'now' ? new Date().toISOString() : demo.clock]));
 }
 const port = 8300 + Object.keys(DEMOS).indexOf(id);
 const serveArgs = [join(repos, 'Orbit-Core/tools/preview.mjs'), demo.app, '--serve', '--port', String(port), '--root', repos, ...(payload ? ['--payload', payload] : []), ...(demo.serve || [])];
