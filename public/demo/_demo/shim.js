@@ -22,7 +22,7 @@
 // data files are its live site's, and other sites' public reads go out as they are. Everything else stays as above: storage in
 // memory, the recorded place, no writes (a POST is answered from the
 // recording). Any read refused or failed is answered from the recording,
-// and past the pass's limits the showcase offers a free pass instead (Jay 12-14).
+// and with no pass at all the showcase says it can't connect (Jay 12-14: no cap on visitors).
 // Not recorded (Jay 12-07: "make showcase work exactly like the real app"),
 // either way: a file the copy doesn't hold (a law's text, a pack) is read
 // from the live app on orbit.<domain>, and a call to the proxy that wasn't
@@ -250,8 +250,8 @@
       });
     return pass;
   };
-  // A live read turned down, past the pass's limits: the player says so and offers a
-  // free pass over the app (Jay 12-14), never a recording in its place.
+  // No pass, or one turned down twice: the player says it can't connect and offers
+  // 再試一次 and a free pass over the app (Jay 12-14), never a recording in its place.
   // (Playing the recording already, one call not recorded turned down: only that call.)
   const giveUp = () => {
     if (refused) return;
