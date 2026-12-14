@@ -15,11 +15,11 @@
 //   the one exception is a map like the real app's (D.liveMap: Transit's
 //   Google map, its key asked of the proxy and its tiles from Google, live),
 //   NLSC's recorded map whenever that isn't given.
-// Live (?live in the address: the player's 即時, for the apps demos.mjs marks `live`): the app runs on
-// today's data instead. The clock and chance are real; the proxy's reads go
-// out with a showcase pass (Orbit-Core showcase.js: short, reads only, its
-// own limits) in place of the app's made-up one, and other sites' public
-// reads go out as they are. Everything else stays as above: storage in
+// Live (?live in the address: the player always asks it, Jay 12-14 "always real
+// data"): the app runs on today's data instead. The clock and chance are real;
+// the proxy's reads go out with a showcase pass (Orbit-Core showcase.js: short,
+// reads only, its own limits) in place of the app's made-up one, the app's own
+// data files are its live site's, and other sites' public reads go out as they are. Everything else stays as above: storage in
 // memory, the recorded place, no writes (a POST is answered from the
 // recording). Any read refused or failed is answered from the recording,
 // and past the pass's limits the whole demo is the recording again.
@@ -318,12 +318,13 @@
     const held = await lists.get(repo);
     return Boolean(held) && !held.has(rel);
   };
-  const liveFile = async url => {
+  // (`raw`: the file itself, as the app's own reader asks it: Law's pack list and packs)
+  const liveFile = async (url, raw = false) => {
     const m = url.pathname.startsWith(demoRoot) && url.pathname.slice(demoRoot.length).match(/^(Orbit-[A-Za-z]+)\/(.+)$/);
     if (!m) return null;
     const base = `${LIVE.site}${m[1] === 'Orbit-Core' ? m[1] : m[1].slice(6).toLowerCase()}/`;
     try {
-      const d = m[2].match(/^data\/(.+\.json)$/);
+      const d = !raw && m[2].match(/^data\/(.+\.json)$/);
       if (d) {
         if (!readers.has(base))
           readers.set(
@@ -341,6 +342,7 @@
       return null;
     }
   };
+  const ownData = url => /^Orbit-(?!Core\/)[A-Za-z]+\/data\//.test(url.pathname.startsWith(demoRoot) ? url.pathname.slice(demoRoot.length) : '');
   // A call to the proxy the recording doesn't hold: out with a showcase pass
   // (the reads it opens, and the AI), past its limits the answer it gives
   // (a 429 the app shows as it would its own day's cap).
@@ -365,6 +367,12 @@
         const kit = /\/Orbit-Core\/kit\//.test(url.pathname);
         const v = kit ? 'local' : document.querySelector('meta[name="build-version"]')?.content || 'dev';
         return new Response(JSON.stringify({ version: v }), { headers: { 'content-type': 'application/json' } });
+      }
+      // Live: the app's own data as its live site has it now (Law's laws and bills of
+      // today, Jay 12-14: "always real data"); this copy's when that fails.
+      if (method === 'GET' && live && !refused && ownData(url)) {
+        const got = await liveFile(url, true);
+        if (got) return got;
       }
       // (a file the build's list says this copy doesn't hold: straight to the live app's)
       if (method === 'GET' && (await notHeld(url))) {

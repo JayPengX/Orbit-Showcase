@@ -39,7 +39,7 @@ const PAGE = `<!doctype html><body>
   $('.wk-card').onclick = () => $('#wk').showModal();
 </script>`;
 
-test('the Sports tour walks in December: the top game card taps, F1 with no 已結束 switch passes by', { skip: !pw && 'no playwright' }, async () => {
+test('the Sports tour walks in December: the top game card taps', { skip: !pw && 'no playwright' }, async () => {
   const browser = await pw.chromium.launch();
   try {
     const page = await browser.newPage();

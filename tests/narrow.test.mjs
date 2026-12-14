@@ -1,4 +1,4 @@
-// At 320: a phone demo's label beside 即時 and ↻ is never cut with …, the
+// At 320: a phone demo's label beside ↻ is never cut with …, the
 // homepage fits with every app's name whole on Orbit's card (2026-11-12:
 // 「試玩 · 範例資料，什麼都…」), and 成果's numbers stay in their cards.
 import { test } from 'node:test';
@@ -17,14 +17,14 @@ const home = readFileSync(new URL('../public/home/index.html', import.meta.url),
 // Every short label a phone's slim head shows (L(long, short): the short pair).
 const shorts = [...demo.matchAll(/L\(\[[^\]]*\],\s*\[\s*'([^']*)'\s*,\s*'([^']*)'\s*\]\)/g)].flatMap(m => [m[1], m[2]]);
 
-test('the phone demo labels: all short ones found', () => assert.ok(shorts.length >= 10, String(shorts.length)));
+test('the phone demo labels: all short ones found', () => assert.ok(shorts.length >= 6, String(shorts.length)));
 
-test('at 320 the phone demo label fits beside 即時 and ↻', async t => {
+test('at 320 the phone demo label fits beside ↻', async t => {
   if (!chromium || !existsSync(chromium.executablePath())) return t.skip('no Chromium here');
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 320, height: 700 } });
-    const head = s => `<header class="sc-player-head slim"><button class="sc-player-x"><span class="sc-ico"></span></button><div class="sc-player-name"><strong>Orbit Securities</strong><small>${s}</small></div><button class="sc-player-live"><span class="sc-live-dot"></span>即時</button><button class="sc-player-x"><span class="sc-ico"></span></button></header>`;
+    const head = s => `<header class="sc-player-head slim"><button class="sc-player-x"><span class="sc-ico"></span></button><div class="sc-player-name"><strong>Orbit Securities</strong><small>${s}</small></div><button class="sc-player-x"><span class="sc-ico"></span></button></header>`;
     await page.setContent(`<style>${css}</style><div class="sc-player full">${shorts.map(head).join('')}</div>`);
     const cut = await page.evaluate(() => [...document.querySelectorAll('.sc-player-name small')].filter(s => s.scrollWidth > s.clientWidth + 1).map(s => s.textContent));
     assert.deepEqual(cut, []);

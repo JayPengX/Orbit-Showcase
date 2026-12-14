@@ -119,6 +119,20 @@ test('every demo is a frozen copy behind the sandbox, with a tour that says both
   }
 });
 
+// Jay 12-14: a step that's only words to read and 下一步 confused; a tour runs on today's data
+// (never a day fixed in it), short, in a few words a step.
+test('every tour step is a tap on today’s app, a tour is short and its words few', async () => {
+  const { TOURS } = await import('../public/lib/demos.mjs');
+  for (const [id, tour] of Object.entries(TOURS)) {
+    assert.ok(tour.length <= 7, `${id}: ${tour.length} steps`);
+    for (const s of tour) {
+      assert.ok(s.tap, `${id}: a step with nothing to tap (${s.say?.[0]})`);
+      assert.ok(!/\d{4}-\d\d-\d\d/.test(s.tap), `${id}: a fixed day in ${s.tap}`);
+      assert.ok([...s.say[0]].length <= 14, `${id}: ${s.say[0]}`);
+    }
+  }
+});
+
 // English mode reads all English: no Chinese name left inside a card's English
 // line (2026-11-12: 31 lines quoted 人事行政總處, 高鐵, 問法律 and the like).
 test('every card line in English is English', async () => {

@@ -1,5 +1,6 @@
-// The demo player: an app running for real (its frozen copy in demo/, with
-// made-up or recorded data and nothing live) and its guided tour.
+// The demo player: an app running for real (its frozen copy in demo/) on
+// today's data (shim.js `live`; its recording only past the showcase pass's
+// limits, Jay 12-14: "always real data"), and its guided tour.
 // On a phone the app fills the screen as itself, under a slim, quiet bar
 // (close, the app's name, start over), and the tour is a small coach mark:
 // a bubble that points at what to tap, in the app's own colour, gone the
@@ -37,11 +38,9 @@ export function openDemo(app, title) {
   open?.close();
   const demo = DEMOS[app.id];
   const TOUR = TOURS[app.id] || [];
-  // 即時 (demo.live): the app on today's data, explored freely, no tour (shim.js `live`).
-  let liveOn = false;
-  // (live turned down this time: the recording until 即時 is pressed again)
+  // (today's data turned down, past the pass's limits: the recording, for the rest of this demo)
   let resting = false;
-  let tour = TOUR;
+  const tour = TOUR;
   const src = `./demo/${demo.repo}/?lang=${en ? 'en' : 'zh'}`;
   const full = !framed();
   let frame = null;
@@ -94,23 +93,17 @@ export function openDemo(app, title) {
   // The phone's back gesture: the app goes back inside itself first; once
   // there is nothing left, back leaves the demo.
   const popped = () => open && close();
-  // (A phone's slim head has room for a short line beside 即時 and ↻: the long one was cut with … at 320, 11-12.)
+  // (A phone's slim head has room for a short line beside ↻: the long one was cut with … at 320, 11-12.)
   const L = (long, short) => t(full ? short : long);
-  const recorded = demo.real ? L(['試玩 · 錄下那一刻的真實資料', 'Demo · real data, as recorded'], ['錄下的真實資料', 'Recorded real data']) : L(['試玩 · 範例資料，什麼都不會存', 'Demo · sample data, nothing kept'], ['範例資料，不會存', 'Sample data, not kept']);
-  const label = h('small', { text: recorded });
-  // (the sandbox says whether the live data came: past its limits it plays the recording)
+  const label = h('small', { text: demo.sample ? L(['試玩 · 範例資料，什麼都不會存', 'Demo · sample data, nothing kept'], ['範例資料，不會存', 'Sample data, not kept']) : L(['試玩 · 今天的真實資料，什麼都不會存', 'Demo · today’s real data, nothing kept'], ['今天的真實資料', 'Today’s real data']) });
+  // (the sandbox says whether today's data came: past the pass's limits, the recording)
   const heard = e => {
-    if (e.source !== frame?.contentWindow || e.data?.scDemo !== 'live' || !liveOn || resting) return;
-    if (e.data.ok) return void (label.textContent = L(['即時 · 現在的真實資料，什麼都不會存', 'Live · today’s real data, nothing kept'], ['真實資料，不會存', 'Real data, not kept']));
+    if (e.source !== frame?.contentWindow || e.data?.scDemo !== 'live' || e.data.ok || resting) return;
     resting = true;
-    label.textContent = L(['即時資料休息中 · 先播錄好的', 'Live data is resting · playing the recording'], ['休息中，播錄好的', 'Resting: recording']);
-    freeSay.textContent = t(['自由點點看：每個分頁、每個按鈕都是真的 App。', 'Tap around: every tab and button is the real app.']);
+    label.textContent = L(['今天試玩的人太多 · 先播稍早錄好的', 'Busy today · playing an earlier recording'], ['先播稍早錄好的', 'An earlier recording']);
     load();
   };
   addEventListener('message', heard);
-  const liveBtn = demo.live
-    ? h('button', { class: 'sc-player-live', type: 'button', 'aria-pressed': 'false', title: t(['用現在的真實資料', 'Use today’s real data']), onclick: () => switchLive() }, [h('span', { class: 'sc-live-dot', 'aria-hidden': 'true' }), t(['即時', 'Live'])])
-    : null;
   // (a computer: which screen the app is shown on)
   const sizes = full
     ? null
@@ -131,31 +124,17 @@ export function openDemo(app, title) {
     ? h('header', { class: 'sc-player-head slim' }, [
         h('button', { class: 'sc-player-x', type: 'button', 'aria-label': t(['結束試玩', 'Close the demo']), onclick: close }, [ico('x')]),
         h('div', { class: 'sc-player-name' }, [h('strong', { text: title }), label]),
-        liveBtn,
         h('button', { class: 'sc-player-x', type: 'button', 'aria-label': t(['從頭開始', 'Start over']), onclick: () => load() }, [ico('history')])
       ])
     : h('header', { class: 'sc-player-head' }, [
         appImg(app.brand, 34),
         h('div', {}, [h('strong', { text: title }), label]),
         sizes,
-        liveBtn,
         h('button', { class: 'sc-btn', type: 'button', 'aria-label': t(['重來', 'Restart']), onclick: () => load() }, [ico('history'), h('span', { class: 'sc-player-again', text: t(['重來', 'Restart']) })]),
         h('button', { class: 'sc-btn sc-icon', type: 'button', 'aria-label': t(['關閉', 'Close']), onclick: close }, [ico('x')])
       ]);
-  const freeSay = h('p', { class: 'sc-player-say', text: t(['自由點點看：每個分頁、每個按鈕都是真的 App。', 'Tap around: every tab and button is the real app.']) });
+  const freeSay = h('p', { class: 'sc-player-say', text: t(['自由點點看：每個按鈕都是真的。', 'Tap around: every button is real.']) });
   const freeCard = h('div', { class: 'sc-player-card' }, [freeSay]);
-  // 即時 on: the app again on today's data, no tour; off: the recording and its tour.
-  function switchLive() {
-    liveOn = !liveOn;
-    resting = false;
-    tour = liveOn ? [] : TOUR;
-    liveBtn.setAttribute('aria-pressed', String(liveOn));
-    label.textContent = liveOn ? L(['即時 · 連線中…', 'Live · connecting…'], ['連線中…', 'Connecting…']) : recorded;
-    freeSay.textContent = liveOn ? t(['現在的真實資料：每個分頁、每個按鈕都是真的 App，什麼都不會存。', 'Today’s real data: every tab and button is the real app, and nothing is kept.']) : t(['自由點點看：每個分頁、每個按鈕都是真的 App。', 'Tap around: every tab and button is the real app.']);
-    if (!full) body.children[1]?.replaceWith(tour.length ? card : freeCard);
-    at = -1;
-    load();
-  }
   const box = h('div', { class: `sc-player${full ? ' full' : ''}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': t(['試玩', 'Try it']) }, [
     head,
     (body.append(...(full ? [stage] : [stage, tour.length ? card : freeCard])), body)
@@ -196,7 +175,7 @@ export function openDemo(app, title) {
     clearTimeout(fade);
     coach.hidden = true;
     const d = full ? DEVICES.phone : DEVICES[device];
-    frame = h('iframe', { class: 'sc-player-frame', src: liveOn && !resting ? `${src}&live` : src, title, width: String(d.w), height: String(d.h), loading: 'eager' });
+    frame = h('iframe', { class: 'sc-player-frame', src: resting ? src : `${src}&live`, title, width: String(d.w), height: String(d.h), loading: 'eager' });
     screen.replaceChildren(frame);
     fit();
     frame.addEventListener('load', () => {
@@ -214,7 +193,7 @@ export function openDemo(app, title) {
           if (ring) ring.hidden = true;
           cancelAnimationFrame(watch);
           const typing = s.type ? typeInto(e.target.closest(s.tap), s.type) : 0;
-          setTimeout(() => step(at + 1), typing + (s.after || 700));
+          setTimeout(() => step(at + 1), typing + (s.after || 350));
         }
       };
       // (a box to type in counts once it has the focus: a phone's tap there may never make a click)
@@ -257,12 +236,11 @@ export function openDemo(app, title) {
       doc.addEventListener('focusin', onFocus, true);
       unhook = () => (GATED.forEach(ev => win.removeEventListener(ev, gate, true)), doc.removeEventListener('click', onTap, true), doc.removeEventListener('focusin', onFocus, true));
       ring = null;
-      // the app's own colour, once its page has its styles
-      setTimeout(() => {
-        accent = getComputedStyle(doc.body).getPropertyValue('--q-accent').trim() || getComputedStyle(doc.documentElement).getPropertyValue('--q-accent').trim();
-        if (accent) box.style.setProperty('--app', accent);
-        step(tour.length ? 0 : -1);
-      }, 400);
+      // the app's own colour (its styles are in by its load), and the first step at once
+      // (Jay 12-14: the ring came late; the tour's words show while its target loads)
+      accent = getComputedStyle(doc.body).getPropertyValue('--q-accent').trim() || getComputedStyle(doc.documentElement).getPropertyValue('--q-accent').trim();
+      if (accent) box.style.setProperty('--app', accent);
+      step(tour.length ? 0 : -1);
     });
   }
 
@@ -316,6 +294,8 @@ export function openDemo(app, title) {
     coach.style.setProperty('--tip', `${Math.max(18, Math.min(bw - 18, cx - left))}px`);
   }
 
+  // The app's boot cover (the kit's boot.js .q-boot) still over the page.
+  const booting = doc => [...doc.querySelectorAll('.q-boot')].some(b => b.getClientRects().length && getComputedStyle(b).visibility !== 'hidden' && Number(getComputedStyle(b).opacity) > 0.1);
   // Whether what's at the target's middle is something else laid over it (the ring itself lets taps through).
   // (A target still a loading placeholder, the kit's .q-skel, isn't the thing yet.)
   const real = el => !el.closest('.q-skel');
@@ -339,6 +319,7 @@ export function openDemo(app, title) {
     if (!ring || !ring.isConnected) {
       ring = doc.createElement('div');
       ring.className = 'sc-demo-ring';
+      ring.hidden = true;
       ring.setAttribute('style', `position:fixed;z-index:2147483647;pointer-events:none;border-radius:14px;box-shadow:0 0 0 2.5px ${c},0 0 0 8px color-mix(in srgb, ${c} 22%, transparent);transition:width .25s ease,height .25s ease;`);
       ring.animate?.([{ opacity: 1 }, { opacity: 0.7 }, { opacity: 1 }], { duration: 2400, iterations: Infinity });
       doc.body.append(ring);
@@ -372,6 +353,14 @@ export function openDemo(app, title) {
     doc.addEventListener('scroll', rolls, opts);
     unhands = () => (['pointerdown', 'wheel', 'touchstart', 'keydown'].forEach(ev => doc.removeEventListener(ev, hands, opts)), doc.removeEventListener('scroll', rolls, opts));
     const loop = () => {
+      // (The app still under the kit's boot cover: its target may be drawn beneath it already,
+      // and a ring there pointed at the loading screen, 12-14. Words low until it's up.)
+      if (booting(doc)) {
+        if (shown) (shown = false), (ring.hidden = true), full && place(null);
+        missing = performance.now();
+        watch = requestAnimationFrame(loop);
+        return;
+      }
       if (!el?.isConnected || !el.getClientRects().length) el = [...doc.querySelectorAll(s.tap)].find(x => x.getClientRects().length && real(x)) || null;
       // (Already as the step asks, 台股 already chosen: never asked for, on to the next, Jay 11-20.)
       if (el && !seen && !moving && ahead && el.closest('[aria-selected="true"], [aria-pressed="true"], [aria-current]:not([aria-current="false"])')) return (passed++, step(at + 1));
@@ -383,7 +372,7 @@ export function openDemo(app, title) {
         if (s.optional && !seen && now - missing > 1500) return step(at + 1);
         const closed = seen && /^(dialog\[open\] )?\.q-close$/.test(s.tap) && !doc.querySelector('dialog[open]');
         if (closed && now - missing > 1200) return step(at + 1);
-        if (full && now - missing > LOST_MS && coach.hidden) {
+        if (full && now - missing > LOST_MS && next.hidden) {
           coach.hidden = false;
           next.hidden = false;
           place(null);
@@ -395,7 +384,11 @@ export function openDemo(app, title) {
         if (ring.parentNode !== home) (home.append(ring), (last = ''));
         const r = el.getBoundingClientRect();
         const at = `${r.left}|${r.top}|${r.width}|${r.height}`;
-        if (at !== last || !shown) {
+        // (and wherever the ring isn't on it: what holds it can still be sliding in, a page's
+        // entrance, and a ring measured then sat 2,000 px off, 12-14: "the frame comes out late")
+        const o = ring.hidden ? null : ring.getBoundingClientRect();
+        const off = o && (Math.abs(o.left - (r.left - 4)) > 1 || Math.abs(o.top - (r.top - 4)) > 1);
+        if (at !== last || !shown || off) {
           last = at;
           shown = true;
           // Where the ring lands depends on what holds it (a sliding sheet moves
@@ -432,29 +425,21 @@ export function openDemo(app, title) {
     loop();
   }
 
-  // At the tour's end, a demo that can run on today's data offers it (Jay
-  // 2026-11-11: the tour first, 即時 one tap away once it's done).
-  const offerLive = () => Boolean(liveBtn) && !liveOn && !resting;
-  const LIVE_GO = ['看現在的真實資料', 'See today’s real data'];
-
   // The tour's end: a phone says so for a moment and gets out of the way.
   function finish() {
     at = tour.length;
     cancelAnimationFrame(watch);
     if (ring) ring.hidden = true;
     if (!full) return step(tour.length);
-    const offer = offerLive();
-    say.textContent = t(offer ? ['好了，自由點點看。也可以換成現在的真實資料。', 'That’s it. Tap around, or switch to today’s real data.'] : ['好了，自由點點看。', 'That’s it. Tap around.']);
+    say.textContent = t(['好了，自由點點看。', 'That’s it. Tap around.']);
     n.textContent = '';
     skip.hidden = true;
-    next.hidden = !offer;
-    if (offer) (next.replaceChildren(t(LIVE_GO)), (next.onclick = () => switchLive()));
+    next.hidden = true;
     coach.hidden = false;
     coach.classList.add('done');
-    coach.classList.toggle('offer', offer);
     place(null);
     clearTimeout(fade);
-    fade = setTimeout(() => (coach.hidden = true), offer ? 7000 : 2200);
+    fade = setTimeout(() => (coach.hidden = true), 2200);
   }
 
   function step(i) {
@@ -463,19 +448,13 @@ export function openDemo(app, title) {
     ahead = i > at;
     at = Math.max(-1, Math.min(i, tour.length));
     back.disabled = at <= 0;
-    coach.classList.remove('done', 'offer');
+    coach.classList.remove('done');
     if (at >= tour.length || at < 0) {
       if (full) return tour.length && at >= 0 ? finish() : (coach.hidden = true);
       n.textContent = tour.length ? t(['導覽結束', 'Tour done']) : '';
-      if (offerLive()) {
-        say.textContent = t(['接下來自由點點看，或換成現在的真實資料：同一個 App，今天的資料，什麼都不會存。', 'Now tap around, or switch to today’s real data: the same app on today’s data, and nothing is kept.']);
-        next.replaceChildren(h('span', { class: 'sc-live-dot', 'aria-hidden': 'true' }), t(LIVE_GO));
-        next.onclick = () => switchLive();
-      } else {
-        say.textContent = t(['接下來自由點點看：每個分頁、每個按鈕都是真的 App。', 'Now tap around freely: every tab and button is the real app.']);
-        next.replaceChildren(t(['再看一次導覽', 'Tour again']));
-        next.onclick = () => load();
-      }
+      say.textContent = t(['接下來自由點點看：每個按鈕都是真的。', 'Now tap around: every button is real.']);
+      next.replaceChildren(t(['再看一次導覽', 'Tour again']));
+      next.onclick = () => load();
       cancelAnimationFrame(watch);
       if (ring) ring.hidden = true;
       return;
@@ -487,10 +466,13 @@ export function openDemo(app, title) {
     say.textContent = t(s.say);
     skip.hidden = false;
     if (full) {
-      // a step with something to tap moves on by that tap; one without, by 下一步
-      next.hidden = Boolean(s.tap);
+      // Every step is a tap: its words show at once, low on the screen, and move beside the
+      // ring once its target is there (Jay 12-14: the ring came late, the words alone confused);
+      // 下一步 only for a target long lost.
+      next.hidden = true;
       next.replaceChildren(t(['下一步', 'Next']));
-      coach.hidden = Boolean(s.tap);
+      coach.hidden = false;
+      place(null);
     } else next.replaceChildren(t(s.tap ? ['跳過', 'Skip'] : ['下一步', 'Next']), ico('chevron'));
     next.onclick = () => step(at + 1);
     track();
