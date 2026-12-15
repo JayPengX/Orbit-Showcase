@@ -88,6 +88,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           repository: JayPengX/Orbit-Core
+          ref: ${{ github.ref_name }}
           path: .shared
           sparse-checkout: |
             kit
@@ -101,7 +102,7 @@ jobs:
           mkdir -p .family && ln -sfn "$PWD" .family/Orbit-Showcase
           ok=1
           for r in Orbit-Core Orbit-Sports Orbit-Transit Orbit-Weather Orbit-Class Orbit-Words Orbit-Beats Orbit-Law Orbit-Securities Orbit-Money Orbit-News; do
-            git clone --quiet "https://github.com/JayPengX/$r.git" ".family/$r" || ok=0
+            git clone --quiet --branch "$GITHUB_REF_NAME" "https://github.com/JayPengX/$r.git" ".family/$r" || ok=0
           done
           if [ "$ok" = 1 ] && TZ=Asia/Taipei node scripts/stats.mjs .family > /tmp/stats.json; then
             mv /tmp/stats.json public/data/stats.json
@@ -111,7 +112,7 @@ jobs:
           else
             echo "::warning::Counts not refreshed; the last committed ones are published."
           fi
-      - name: Every demo again, from each app's main
+      - name: Every demo again, from each app's matching branch
         # Recorded afresh and built from today's code (scripts/demo/refresh.mjs);
         # a demo whose recording fails keeps the copy committed here. Never
         # stops the deploy.
@@ -133,13 +134,13 @@ jobs:
         # deploy didn't change.
         run: node scripts/stamp-version.mjs "$(git rev-parse HEAD)"
       # 大學選系 (Apply-116; Jay 12-08: "move that tool under my domain … it's not a part of
-      # Orbit"): its built pages from its main at jaypengx.com/apply/, put in after the stamp
+      # Orbit"): its built pages from its matching branch at jaypengx.com/apply/, put in after the stamp
       # (they're built already), with the commit they came from (head.txt, for the hourly
       # look: scripts/demo/stale.mjs). If they can't be fetched the deploy stops: the live
       # site keeps its copy, never a site without it.
-      - name: 大學選系 at /apply/, from Apply-116's main
+      - name: 大學選系 at /apply/, from Apply-116's matching branch
         run: |
-          git clone --quiet --depth 1 https://github.com/JayPengX/apply-116.git .apply
+          git clone --quiet --branch "$GITHUB_REF_NAME" --depth 1 https://github.com/JayPengX/apply-116.git .apply
           test -s .apply/docs/index.html
           rm -rf public/home/apply && cp -r .apply/docs public/home/apply
           git -C .apply rev-parse HEAD > public/home/apply/head.txt
