@@ -89,6 +89,21 @@ test('the chapters draw their icons; every block opens a real card; every app ha
   for (const r of rows) assert.ok(/was: /.test(r) && /now: /.test(r), r.slice(0, 60));
 });
 
+// Jay's own write-up on #made (12-15): every app's need, the icons the kit
+// draws, and nothing that names him beyond "Jay": no school (any 某某高中 or
+// 高級中學), no 自主學習 piece, no teacher, no class or seat.
+test('the write-up on #made: a need for every app, real icons, no school, class or teacher named', async () => {
+  const { NEEDS, LOOP, LOOKING_BACK, PHASES } = await import('../public/lib/story.mjs');
+  const { APPS } = await import('../public/lib/apps.mjs');
+  for (const a of APPS) assert.ok(NEEDS[a.id]?.every(Boolean), `${a.id}: why it exists`);
+  for (const [icon] of [...LOOP, ...LOOKING_BACK]) assert.ok(icons[icon], `icon ${icon}`);
+  assert.ok(PHASES.every(([m]) => /^\d{4}-\d{2}$/.test(m)), 'phases are months');
+  const page = ['../public/lib/story.mjs', '../public/views/main.mjs', '../public/lib/tree-apps.mjs', '../public/lib/tree-show.mjs'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
+  const schools = [...page.matchAll(/([\u4e00-\u9fff]{2})(高級中學|高中|國中)/g)].filter(m => !['全國', '灣的', '一位'].includes(m[1]));
+  assert.deepEqual(schools.map(m => m[0]), [], 'no school named');
+  for (const bad of [/自主學習/, /老師|導師/, /座號|班級/]) assert.doesNotMatch(page, bad);
+});
+
 test('stats.json has what the pages read', () => {
   const s = JSON.parse(readFileSync(new URL('../public/data/stats.json', import.meta.url), 'utf8'));
   for (const k of ['apps', 'commits', 'claude', 'copilot', 'lines', 'tests', 'rules', 'added', 'removed', 'reverts', 'sources', 'outlets']) assert.ok(Number.isInteger(s[k]) && s[k] >= 0, k);

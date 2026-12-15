@@ -2146,9 +2146,15 @@ html.q-tabrail.q-tabrail.q-tabrail {
 }
 .sc-howgo {
   margin-top: auto;
+  color: var(--sc-ac);
 }
+/* Every 怎麼做到的 / 再看 / 看每一天 is a whole 44 px row to hit. */
+.sc-sec .q-more {
+  min-height: 44px;
+}
+
 /* A card of the page: Orbit's graphite, its hairline edge, no shadow box. */
-:is(.sc-why, .sc-start, .sc-call, .sc-fixbox, .sc-myrules li, .sc-tool, .sc-deeper) {
+:is(.sc-why, .sc-start, .sc-call, .sc-fixbox, .sc-myrules li, .sc-tool, .sc-deeper, .sc-needs a, .sc-loop, .sc-phases, .sc-back li) {
   border-radius: var(--q-r-card, 22px);
   background: var(--nv-card, var(--sc-card));
   box-shadow: var(--sc-edge);
@@ -2222,8 +2228,12 @@ html.q-tabrail.q-tabrail.q-tabrail {
 .sc-hero-by {
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  padding: 6px 4px;
+  gap: 4px;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  background: var(--q-fill-4);
   color: var(--q-label-2);
   font: 500 15px/1.3 var(--q-font);
   text-decoration: none;
@@ -2364,10 +2374,12 @@ html.q-tabrail.q-tabrail.q-tabrail {
   color: var(--q-label-2);
   font: 400 14px/1.4 var(--q-font);
 }
+/* (12-15 Jay: buttons too small were missed: 試玩 is a full 40 px, in Orbit's colour) */
 .sc-poster .sc-trypill {
-  height: 32px;
-  padding: 0 12px 0 10px;
-  font-size: 14px;
+  height: 40px;
+  padding: 0 14px 0 11px;
+  background: color-mix(in srgb, var(--sc-ac) 14%, transparent);
+  color: var(--sc-ac);
 }
 @container page (min-width: 900px) {
   .sc-posters {
@@ -2439,27 +2451,6 @@ html.q-tabrail.q-tabrail.q-tabrail {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.sc-why-pair {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin: auto 0 0;
-  padding: 12px 14px;
-  border-radius: 14px;
-  background: var(--q-fill-4);
-  font: 500 14px/1.45 var(--q-font);
-}
-.sc-why-pair img {
-  flex: none;
-  border-radius: 22.5%;
-}
-.sc-why-pair .sc-why-arrow {
-  color: var(--q-label-3);
-  font-size: 11px;
-}
-.sc-why-pair span {
-  margin-left: 6px;
 }
 /* The lock, done for real on the page. */
 .sc-lock {
@@ -2728,6 +2719,268 @@ html.q-tabrail.q-tabrail.q-tabrail {
     font-size: 44px;
   }
 }
+/* The 12-15 story: each block rises in once it scrolls into view (main.mjs rise). */
+:is(.sc-needs, .sc-loop, .sc-back) > li {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transition-delay: calc(var(--i) * 60ms);
+}
+:is(.sc-needs, .sc-loop, .sc-back).in > li {
+  opacity: 1;
+  transform: none;
+}
+/* Ten needs */
+.sc-needs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-needs li {
+  display: grid;
+}
+.sc-needs a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 14px;
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+.sc-needs a:active {
+  transform: scale(0.97);
+}
+.sc-needs img {
+  flex: none;
+  border-radius: 8px;
+}
+.sc-needs span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.sc-needs strong {
+  font: 600 15px/1.25 var(--q-font);
+}
+.sc-needs small {
+  color: var(--q-label-2);
+  font: 400 13px/1.35 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (max-width: 300px) {
+  .sc-needs {
+    grid-template-columns: none;
+  }
+}
+@container page (min-width: 760px) {
+  .sc-needs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .sc-needs a {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+/* How a day's work goes: a light walks round the four steps. */
+.sc-loopbox {
+  display: grid;
+  gap: 12px;
+}
+.sc-loop {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+  margin: 0;
+  padding: 20px;
+  list-style: none;
+}
+.sc-loop li {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+.sc-loop-ico {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 4px;
+  border-radius: 14px;
+  background: var(--q-fill-4);
+  color: var(--sc-ac);
+  font-size: 22px;
+}
+.sc-loop.in .sc-loop-ico {
+  animation: sc-loop-lit 6s calc(var(--i) * 1.5s + 0.6s) infinite;
+}
+@keyframes sc-loop-lit {
+  0%,
+  22% {
+    background: var(--sc-ac);
+    color: #fff;
+    transform: scale(1.08);
+  }
+  30%,
+  100% {
+    background: var(--q-fill-4);
+    color: var(--sc-ac);
+    transform: none;
+  }
+}
+.sc-loop strong {
+  font: 600 16px/1.3 var(--q-font);
+}
+.sc-loop small {
+  color: var(--q-label-2);
+  font: 400 13px/1.4 var(--q-font);
+}
+.sc-tips {
+  display: grid;
+  gap: 10px;
+}
+.sc-tip {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0 4px;
+  color: var(--q-label-2);
+  font: 400 15px/1.6 var(--q-font);
+  text-wrap: pretty;
+}
+.sc-tip .sc-ico {
+  flex: none;
+  margin-top: 4px;
+  color: var(--q-label-3);
+}
+@container page (min-width: 760px) {
+  .sc-loop {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .sc-tips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+/* Four stretches: each month a row, its changes a bar that grows in. */
+.sc-phases {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 18px 18px 20px;
+  list-style: none;
+}
+.sc-phases li {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: baseline;
+}
+.sc-phases time {
+  color: var(--q-label-3);
+  font: 600 13px/1.3 var(--q-font);
+}
+.sc-phase-say {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.sc-phases strong {
+  font: 700 16px/1.3 var(--q-font);
+}
+.sc-phases small {
+  color: var(--q-label-2);
+  font: 400 14px/1.4 var(--q-font);
+}
+.sc-phase-bar {
+  display: flex;
+  grid-column: 2;
+  align-items: center;
+  gap: 8px;
+  height: 14px;
+}
+.sc-phase-fill {
+  width: calc(var(--h) * 0.8);
+  height: 10px;
+  border-radius: 5px;
+  background: var(--sc-ac);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--i) * 140ms);
+}
+.sc-phase-n {
+  flex: none;
+  color: var(--q-label-2);
+  font: 600 13px/1 var(--q-font);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 0.4s calc(var(--i) * 140ms + 0.6s);
+}
+.sc-phases.in .sc-phase-fill {
+  transform: none;
+}
+.sc-phases.in .sc-phase-n {
+  opacity: 1;
+}
+.sc-phase-note {
+  margin-top: 8px;
+  font-size: 13px;
+}
+/* Looking back */
+.sc-back {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sc-back li {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.sc-back-ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--q-fill-4);
+  color: var(--sc-ac);
+  font-size: 18px;
+}
+.sc-back strong {
+  font: 700 16px/1.35 var(--q-font);
+}
+.sc-back p {
+  margin: 4px 0 0;
+  color: var(--q-label-2);
+  font: 400 15px/1.55 var(--q-font);
+  text-wrap: pretty;
+}
+@container page (min-width: 640px) {
+  .sc-back {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.sc-needs, .sc-loop, .sc-back) > li,
+  .sc-phase-fill,
+  .sc-phase-n {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .sc-loop.in .sc-loop-ico {
+    animation: none;
+  }
+}
 /* Three calls */
 .sc-calls {
   display: grid;
@@ -2801,7 +3054,7 @@ html.q-tabrail.q-tabrail.q-tabrail {
 .sc-race-go {
   flex: none;
   gap: 6px;
-  min-height: 34px;
+  min-height: 40px;
   padding: 0 14px 0 11px;
   font-size: 14px;
 }
