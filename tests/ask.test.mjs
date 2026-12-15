@@ -80,6 +80,7 @@ test('know.json holds all the AI reads: the start card, every tree card and the 
     assert.ok(ids.has(`p:made:${lang}|${lang}`), 'who made it, in his words');
     MISTAKES.forEach((_, i) => assert.ok(ids.has(`p:oops${i}:${lang}|${lang}`)));
     CALLS.forEach((_, i) => assert.ok(ids.has(`p:call${i}:${lang}|${lang}`)));
+    for (const k of ['needs', 'loop', 'phases', 'back']) assert.ok(ids.has(`p:${k}:${lang}|${lang}`), `the write-up's ${k}, ${lang}`);
     for (const [id, { depth }] of NODES) if (depth) assert.ok(ids.has(`${id}|${lang}`), `tree ${id} ${lang}`);
   }
   // (A rule or a feature is its whole sentences up to 260 or 160 characters: all of it must fit the

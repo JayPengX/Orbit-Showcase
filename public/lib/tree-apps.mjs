@@ -150,9 +150,9 @@ const transit = n('transit', 'bus', ['Orbit Transit', 'Orbit Transit'], ['全台
   i: ['照一個人真正的移動方式來規劃和排名，再用即時資料一路導航。', 'Plan and rank the way a person really travels, then navigate with live data all the way.'],
   r: ['第一個推薦就是你會選的那條。', 'The first suggestion is the one you’d pick.'],
   kids: [
-    n('transit-ai', 'ai', ['用說的查路線', 'Just say where you’re going'], ['下雨改搭車、這班為什麼慢', 'Rain-aware trips, why a train is late'], {
-      p: ['規劃路線要一格一格選起點、終點和時間；下雨天還推薦騎 YouBike。', 'Planning meant picking start, end and time field by field; on a rainy day it still suggested a YouBike.'],
-      i: ['說一句「明天早上八點從新竹車站到台北101」，簡單的由程式讀，有時間的交給 AI 讀成起點、終點和時間，先給你看懂了什麼再查；Weather 說路上會下雨，就把公車、捷運排在 YouBike 前面，淋雨的那段標一滴水；台鐵誤點時點「晚 N 分」看它現在在哪、什麼時候到你這站。', 'Say “tomorrow 8am from Hsinchu Station to Taipei 101”: plain phrases read by code, a time read by AI into from, to and when, shown as understood before searching; when Weather says rain is due, a bus or the metro goes before a YouBike, the wet legs marked with a drop; a late train’s “N min late” opens where it is now and when it reaches you.'],
+    n('transit-ai', 'ai', ['用說的查路線', 'Just say where you’re going'], ['用一句話查路線、這班為什麼慢', 'Say it to plan, why a train is late'], {
+      p: ['規劃路線要一格一格選起點、終點和時間。', 'Planning meant picking start, end and time field by field.'],
+      i: ['說一句「明天早上八點從新竹車站到台北101」，簡單的由程式讀，有時間的交給 AI 讀成起點、終點和時間，先給你看懂了什麼再查；台鐵誤點時點「晚 N 分」看它現在在哪、什麼時候到你這站。', 'Say “tomorrow 8am from Hsinchu Station to Taipei 101”: plain phrases read by code, a time read by AI into from, to and when, shown as understood before searching; a late train’s “N min late” opens where it is now and when it reaches you.'],
       r: ['少打很多字，下雨天不會被叫去騎車。', 'Far less typing, and no bike ride into the rain.'],
       tech: ['/ai 的 transit-say（只讀成 from、to、時間）；手機上的家族筆記 weather.rain；lib/rain.mjs。', '/ai’s transit-say (only from, to and time); the phone’s family notebook weather.rain; lib/rain.mjs.'],
       links: ['ai', 'ai-family']

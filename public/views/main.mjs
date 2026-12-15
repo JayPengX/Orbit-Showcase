@@ -21,7 +21,7 @@ import { APPS, phrases } from '../lib/apps.mjs';
 import { hasDemo, openDemo } from './demo.mjs';
 import { openCard } from './how.mjs';
 import { askOrbit } from './ask.mjs';
-import { CALLS, SOLVED, LEAD, MISTAKES, RULES, DATED, APPLY, TOOLS, MADE_WORDS } from '../lib/story.mjs';
+import { CALLS, SOLVED, LEAD, MISTAKES, RULES, DATED, APPLY, TOOLS, MADE_WORDS, NEEDS, LOOP, LOOP_TIPS, PHASES, LATER, LOOKING_BACK } from '../lib/story.mjs';
 
 // The page's chapters, as the bar along the top names them.
 // (short: the name on a phone under 360 wide, where four don't fit one row)
@@ -101,9 +101,7 @@ function apps() {
 }
 
 // ---- Why use it ----
-// Each point is what the apps do today (their FEATURES.md, RULEBOOK): the one
-// way the apps still help each other is Weather's rain for Transit's trips
-// (kit family.mjs; Jay 11-24 cut the rest).
+// Each point is what the apps do today (their FEATURES.md, RULEBOOK).
 function why() {
   const icons = evenGrid(
     h(
@@ -116,13 +114,7 @@ function why() {
   const one = h('article', { class: 'sc-why sc-why-one' }, [
     h('h3', { text: t(['一個帳號，十個 App', 'One account, ten apps']) }),
     h('p', { text: t(['一個 Orbit Pass 登入全部。', 'One Orbit Pass signs you in to all of them.']) }),
-    icons,
-    h('p', { class: 'sc-why-pair' }, [
-      appImg(appOf('weather').brand, 22),
-      ico('chevron', 'sc-why-arrow'),
-      appImg(appOf('transit').brand, 22),
-      h('span', { text: t(['天氣知道等一下會下雨，交通就不叫你騎 YouBike。', 'When Weather knows rain is coming, Transit stops suggesting a YouBike.']) })
-    ])
+    icons
   ]);
   const lockIt = h('article', { class: 'sc-why sc-why-lock' }, [
     h('h3', { text: t(['你的資料，連我們都看不到', 'Your data, unreadable even to us']) }),
@@ -344,6 +336,87 @@ function timeline(stats) {
   ]);
 }
 
+// A block that plays its animation once it scrolls into view (class `in`).
+let seen;
+const rise = el => {
+  if (typeof IntersectionObserver !== 'function' || reduced()) return el.classList.add('in'), el;
+  // (one already scrolled past, as a jump to a chapter does, is shown as it is)
+  seen ||= new IntersectionObserver(es => es.forEach(e => (e.isIntersecting || e.boundingClientRect.bottom < 0) && (seen.unobserve(e.target), e.target.classList.add('in'))), { rootMargin: '0px 0px -12% 0px' });
+  seen.observe(el);
+  return el;
+};
+
+// Why each app exists: the need before it, a tap opens the app's poster.
+const needs = () =>
+  rise(
+    h(
+      'ul',
+      { class: 'sc-needs' },
+      APPS.filter(a => NEEDS[a.id]).map((a, i) =>
+        h('li', { style: `--i:${i}` }, [
+          h('a', { href: `#apps/${a.id}` }, [appImg(a.brand, 32), h('span', {}, [h('strong', { text: appName(a) }), h('small', { text: t(NEEDS[a.id]) })])])
+        ])
+      )
+    )
+  );
+
+// The loop of a day's work: a light walks round its four steps.
+const loop = () =>
+  h('div', { class: 'sc-loopbox' }, [
+    rise(
+      h(
+        'ol',
+        { class: 'sc-loop' },
+        LOOP.map(([icon, say, sub], i) => h('li', { style: `--i:${i}` }, [h('span', { class: 'sc-loop-ico' }, [ico(icon)]), h('strong', { text: t(say) }), h('small', { text: t(sub) })]))
+      )
+    ),
+    h('div', { class: 'sc-tips' }, LOOP_TIPS.map(x => h('p', { class: 'sc-tip' }, [ico('chat'), h('span', { text: t(x) })])))
+  ]);
+
+// Each month's changes from git, under the stretch of the work it was.
+function phases(stats) {
+  const month = {};
+  for (const [d, n] of Object.entries(stats?.days || {})) month[d.slice(0, 7)] = (month[d.slice(0, 7)] || 0) + n;
+  const keys = Object.keys(month).sort();
+  if (keys.length < 2) return null;
+  const peak = Math.max(...Object.values(stats.days));
+  const top = Math.max(...keys.map(k => month[k]));
+  const said = k => PHASES.find(p => p[0] === k) || (k > PHASES.at(-1)[0] ? [k, ...LATER] : null);
+  return h('div', { class: 'sc-phasebox' }, [
+    h('h3', { class: 'sc-subhead', text: t(['四個時期', 'Four stretches']) }),
+    rise(
+      h(
+        'ol',
+        { class: 'sc-phases' },
+        keys.map((k, i) => {
+          const p = said(k);
+          const [, m] = k.split('-').map(Number);
+          return h('li', { style: `--i:${i};--h:${Math.max(3, Math.round((month[k] / top) * 100))}%` }, [
+            h('time', { datetime: k, text: t([`${m} 月`, new Date(Date.UTC(2026, m - 1, 15)).toLocaleDateString('en-GB', { month: 'short' })]) }),
+            h('div', { class: 'sc-phase-say' }, [p ? h('strong', { text: t(p[1]) }) : null, p ? h('small', { text: t(p[2]).replace('{peak}', num(peak)) }) : null]),
+            h('span', { class: 'sc-phase-bar' }, [h('span', { class: 'sc-phase-fill' }), h('span', { class: 'sc-phase-n', text: num(month[k]) })])
+          ]);
+        })
+      )
+    ),
+    h('p', { class: 'sc-subline sc-phase-note', text: t(['柱子是那個月的修改次數。', 'Each bar is that month’s changes.']) })
+  ]);
+}
+
+// Looking back: four short lines; {gone} is from git.
+const lookBack = stats => {
+  const gone = stats?.added ? `${Math.round((stats.removed / stats.added) * 100)}%` : null;
+  return rise(
+    h(
+      'ul',
+      { class: 'sc-back' },
+      LOOKING_BACK.filter(([, , say]) => gone || !t(say).includes('{gone}')).map(([icon, title, say], i) =>
+        h('li', { style: `--i:${i}` }, [h('span', { class: 'sc-back-ico' }, [ico(icon)]), h('div', {}, [h('strong', { text: t(title) }), h('p', { text: t(say).replace('{gone}', gone) })])])
+      )
+    )
+  );
+};
+
 function made(stats) {
   const first = stats?.first || '2026-08-26';
   const days = stats ? daysBetween(stats.first, twToday(Date.parse(stats.at))) + 1 : null;
@@ -374,6 +447,14 @@ function made(stats) {
           )
         : null
     ]),
+
+    h('h3', { class: 'sc-subhead', text: t(['十個需要，十個 App', 'Ten needs, ten apps']) }),
+    needs(),
+
+    h('h3', { class: 'sc-subhead', text: t(['我怎麼和 AI 一起做', 'How I work with the AI']) }),
+    loop(),
+
+    phases(stats),
 
     h('h3', { class: 'sc-subhead', text: t(['我做的三個決定', 'Three calls I made']) }),
     h('div', { class: 'sc-calls' }, CALLS.map(call)),
@@ -410,6 +491,9 @@ function made(stats) {
         return h('li', {}, [h('span', { class: 'sc-rule-at' }, [appImg(a.brand, 20), h('span', { text: `${appName(a)} · ${fmtDay(day)}` })]), h('p', { text: t(say) })]);
       })
     ),
+
+    h('h3', { class: 'sc-subhead', text: t(['回頭看', 'Looking back']) }),
+    lookBack(stats),
 
     // (folded: Jay 12-14, a friend found the page too much text)
     stats?.repos ? timeline(stats) : null

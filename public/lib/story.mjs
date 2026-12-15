@@ -8,8 +8,8 @@ export const MADE_WORDS = first => {
   const [y, m] = String(first || '2026-08-26').split('-').map(Number);
   return [
     [
-            `我是 Jay，台灣的高中生。${y} 年 ${m} 月為了一個好用的課表開始做，現在有十個 App。`,
-            `I’m Jay, a high-school student in Taiwan. I started in ${new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })} with a class timetable; now there are ten apps.`
+            `我是 Jay，台灣的高中生。${y} 年 ${m} 月，我老是記不住課表，就先用 ChatGPT 做成一個網頁；後來它長大了，搬上 GitHub 交給 Claude。現在有十個 App。`,
+            `I’m Jay, a high-school student in Taiwan. In ${new Date(Date.UTC(y, m - 1, 15)).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })} I kept forgetting my timetable, so I made it a web page with ChatGPT; when it outgrew the chat it moved to GitHub and Claude. Now there are ten apps.`
     ],
     [
             '程式是 AI（Claude）寫的；做什麼、做到多好由我決定。我每天在 iPhone 上用，挑出毛病再叫它改。',
@@ -17,6 +17,54 @@ export const MADE_WORDS = first => {
     ]
   ];
 };
+
+// Why each app exists: the need Jay had before it (his 12-15 write-up). In
+// the order the page lists the apps.
+export const NEEDS = {
+  class: ['老是記不住課表', 'I kept forgetting my timetable'],
+  words: ['要準備英文單字比賽', 'A spelling contest to train for'],
+  sports: ['比賽資訊散在各處', 'Game info was scattered everywhere'],
+  securities: ['18 歲前先搞懂股市', 'Learn the market before I turn 18'],
+  transit: ['導航不太會排大眾運輸', 'Maps were bad at buses and trains'],
+  weather: ['氣象署和 Google 常說不一樣', 'The CWA and Google often disagreed'],
+  law: ['法律很分散，立法院也想跟', 'Laws are scattered; I wanted to follow the legislature'],
+  money: ['別的記帳 App 不合我的習慣', 'Other money apps didn’t fit my habits'],
+  news: ['想比較各方怎麼報', 'I wanted to compare each side'],
+  beats: ['想玩玩音樂和節奏', 'I wanted to play with music and rhythm']
+};
+
+// How a day of work goes (the loop in Jay's 12-15 write-up), and what he
+// learned about asking.
+export const LOOP = [
+  ['chat', ['我說要什麼', 'I say what I want'], ['用例子說，不寫程式', 'With examples, no code']],
+  ['spark', ['Claude 寫程式', 'Claude writes it'], ['我先去做別的事', 'I go do something else']],
+  ['phone', ['我在 iPhone 上試', 'I try it on my iPhone'], ['每天自己用', 'I use it every day']],
+  ['check', ['錯了就寫成規則', 'A mistake becomes a rule'], ['下次照規則做', 'Next time follows it']]
+];
+export const LOOP_TIPS = [
+  ['說得太細，AI 想不出更好的做法；太模糊，它會誤會。我舉幾個例子，請它找共同點。', 'Too exact and the AI finds nothing better; too vague and it misreads. I give examples and ask for the common thread.'],
+  ['AI 一次看不完全部的程式，就像大海撈針：問得模糊，它會改錯地方。所以規則要寫清楚。', 'The AI can’t see all the code at once, a needle in a haystack: ask vaguely and it fixes the wrong place. So the rules are written down.']
+];
+
+// The four stretches of the work, by month (Jay's write-up); the page draws
+// each month's real number of changes from git under them.
+export const PHASES = [
+  ['2026-08', ['起點', 'Start'], ['課表搬上 GitHub', 'The timetable moves to GitHub']],
+  ['2026-09', ['整合', 'Together'], ['共用零件、雲端小幫手', 'Shared parts, a helper in the cloud']],
+  ['2026-10', ['高峰', 'Peak'], ['一天最多 {peak} 次修改', 'Up to {peak} changes a day']],
+  ['2026-11', ['收斂', 'Steady'], ['停止加新功能，只修好', 'No new features, only fixes']]
+];
+// (a month after the last one is 維護)
+export const LATER = [['維護', 'Upkeep'], ['每天用，壞了就修', 'Used daily, fixed when it breaks']];
+
+// Looking back (the end of Jay's write-up). {gone} is the share of every line
+// ever written that was taken out again, from git.
+export const LOOKING_BACK = [
+  ['book', ['看懂最重要', 'Understanding matters most'], ['AI 寫得很快，但做什麼、為什麼，要我自己懂。', 'The AI writes fast; knowing what to build, and why, is on me.']],
+  ['shield', ['穩定比功能多重要', 'Steady beats more features'], ['寫過的程式，有 {gone} 後來刪掉或改寫。', '{gone} of all code ever written was later taken out or rewritten.']],
+  ['history', ['如果重來', 'If I started over'], ['第一天就定規則、做共用零件，多用現成的工具。', 'Rules and shared parts from day one, and more ready-made tools.']],
+  ['flag', ['下一步', 'Next'], ['學好基本的程式，讓更多人用、聽更多意見。', 'Learn programming basics, and get more people using it and talking back.']]
+];
 
 // Three of his calls, each from its tree card (the question, what he did, what
 // it became).
@@ -68,6 +116,11 @@ export const MISTAKES = [
     day: '2026-10-31',
     what: ['只顧了手機', 'Built for phones only'],
     story: ['在平板和電腦上只剩窄窄一條。現在每種尺寸都截圖檢查才上線。', 'On tablets and computers it was a narrow strip. Now every size is checked in screenshots first.']
+  },
+  {
+    day: '2026-11-15',
+    what: ['管理後台看得到每個人的資料', 'The admin page could see everyone’s data'],
+    story: ['記帳和地點，我都看得到。現在資料先鎖好，資料庫和後台只看得到鎖住的內容。', 'Books and places, all in plain sight. Now data is locked first: the database and the admin page see only locked data.']
   },
   {
     day: '2026-10-05',

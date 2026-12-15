@@ -16,7 +16,7 @@ import { pathToFileURL } from 'node:url';
 import { REPOS } from './stats.mjs';
 import { NODES } from '../public/lib/tree.mjs';
 import { cardOf, START } from '../public/lib/ask.mjs';
-import { MADE_WORDS, CALLS, SOLVED, MISTAKES, RULES, APPLY, TOOLS } from '../public/lib/story.mjs';
+import { MADE_WORDS, CALLS, SOLVED, MISTAKES, RULES, APPLY, TOOLS, NEEDS, LOOP, LOOP_TIPS, PHASES, LOOKING_BACK } from '../public/lib/story.mjs';
 
 const NAME = { 'Orbit-Core': 'Orbit (shared)', 'Orbit-Showcase': 'Showcase' };
 const nameOf = repo => NAME[repo] || repo.replace('Orbit-', '');
@@ -111,6 +111,10 @@ export function knowOf(dir, stats = null, { help = null } = {}) {
     const said = (id, title, text) => add(id, 'page', 'Jay', title, text, { lang }, 1200);
     const words = MADE_WORDS(stats?.first);
     said(`p:made:${lang}`, en ? 'Who made Orbit (Jay, in his own words)' : '誰做的（Jay 自己說）', `${two(words[0])} ${two(words[1])}`);
+    said(`p:needs:${lang}`, en ? 'Why each app exists (the need Jay had first)' : '每個 App 為什麼做（Jay 先有的需要）', Object.entries(NEEDS).map(([app, x]) => `${app}: ${two(x)}`).join('; '));
+    said(`p:loop:${lang}`, en ? 'How Jay works with the AI' : 'Jay 怎麼和 AI 一起做', `${LOOP.map(([, a, b]) => `${two(a)} (${two(b)})`).join(' → ')}. ${LOOP_TIPS.map(two).join(' ')}`);
+    said(`p:phases:${lang}`, en ? 'The four stretches of the work, by month' : '做的四個時期（按月）', PHASES.map(([m, a, b]) => `${m} ${two(a)}: ${two(b).replace('{peak}', Math.max(0, ...Object.values(stats?.days || {})))}`).join('; '));
+    said(`p:back:${lang}`, en ? 'Looking back (Jay)' : '回頭看（Jay）', LOOKING_BACK.map(([, a, b]) => `${two(a)}: ${two(b).replace('{gone}', stats?.added ? `${Math.round((stats.removed / stats.added) * 100)}%` : '?')}`).join(' '));
     CALLS.forEach((c, i) => said(`p:call${i}:${lang}`, `${en ? 'A call Jay made' : 'Jay 做的決定'}${c.day ? `, ${c.day}` : ''}: ${two(c.q)}`, two(c.did)));
     SOLVED.forEach((x, i) => said(`p:fix${i}:${lang}`, `${en ? 'Measured before and after' : '改之前和改之後'}: ${two(x.what)}`, `${two(x.was)} → ${two(x.now)}${x.jay ? (en ? ` (Jay raised it ${x.jay})` : `（Jay ${x.jay} 提出）`) : ''}`));
     MISTAKES.forEach((x, i) => said(`p:oops${i}:${lang}`, `${en ? 'Something Jay got wrong' : 'Jay 做錯過的事'}, ${x.day}: ${two(x.what)}`, two(x.story)));
