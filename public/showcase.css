@@ -2428,6 +2428,7 @@ html.q-tabrail.q-tabrail.q-tabrail {
   text-wrap: pretty;
 }
 .sc-why-apps {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   display: grid;
   gap: 12px 6px;
   margin: 4px 0;
