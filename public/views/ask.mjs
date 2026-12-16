@@ -217,13 +217,17 @@ export function askDock() {
   let turn = 0;
   let timer = 0;
   let frame = 0;
-  const show = () => el.classList.toggle('away', Boolean(away) || Boolean(open));
+  const show = () => {
+    const hidden = Boolean(away) || Boolean(open);
+    el.classList.toggle('away', hidden);
+    el.inert = hidden;
+  };
   // A short screen (a small phone, one on its side) has the first screen's numbers and its button where the
   // pill sits: it waits until they have scrolled above it (11-17: it covered the first screen's numbers; 12-08 its buttons).
   const clear = () => {
     frame = 0;
     const top = innerHeight - el.offsetHeight - 28;
-    const under = [...document.querySelectorAll('.sc-hero-go, .sc-hero-by')].some(x => {
+    const under = [...document.querySelectorAll('.sc-examples, .sc-hero-go, .sc-hero-by')].some(x => {
       const r = x.getBoundingClientRect();
       return r.height > 0 && r.bottom > top && r.top < innerHeight;
     });
@@ -232,6 +236,9 @@ export function askDock() {
   const soon = () => (frame ||= requestAnimationFrame(clear));
   addEventListener('scroll', soon, { passive: true });
   addEventListener('resize', soon, { passive: true });
+  // WebKit can finish sizing the hero after the dock's initial measurement.
+  document.fonts?.ready.then(soon);
+  addEventListener('load', soon, { once: true });
   dock = {
     el,
     hide(on, why) {

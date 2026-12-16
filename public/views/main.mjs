@@ -57,9 +57,30 @@ const head = (title, sub) => h('header', { class: 'sc-sechead' }, [h('h2', {}, [
 const howLink = (id, label = ['怎麼做到的', 'How it works']) => h('button', { class: 'q-more sc-howgo', type: 'button', onclick: () => openCard(id) }, [h('span', { text: t(label) }), ico('chevron')]);
 
 // ---- The top: what Orbit is ----
+function demoRing() {
+  const apps = APPS.filter(a => hasDemo(a.id));
+  const ring = orbitRing({ apps: apps.map(a => a.brand) });
+  const hint = t(['點選圖示試玩', 'Choose an icon to try an app']);
+  const caption = h('span', { class: 'sc-ring-hint', text: hint });
+  ring.removeAttribute('aria-hidden');
+  ring.setAttribute('role', 'group');
+  ring.setAttribute('aria-label', hint);
+  ring.querySelectorAll('.q-orbit-ring-at').forEach((slot, i) => {
+    const app = apps[i];
+    const name = t([`試玩${appTitle(app)}`, `Try ${appTitle(app)}`]);
+    const button = h('button', {
+      class: 'sc-ring-app', type: 'button', 'aria-label': name, onclick: () => tryApp(app)
+    }, [slot.firstElementChild]);
+    slot.append(button);
+    const paint = () => { caption.textContent = ring.querySelector('button:is(:focus-visible,:hover)')?.getAttribute('aria-label') || hint; };
+    for (const ev of ['pointerenter', 'pointerleave', 'focus', 'blur']) button.addEventListener(ev, paint);
+  });
+  return h('div', { class: 'sc-hero-ring' }, [ring, caption]);
+}
+
 function top() {
   return h('section', { class: 'sc-hero', id: 'home' }, [
-    h('div', { class: 'sc-hero-ring' }, [orbitRing()]),
+    demoRing(),
     h('div', { class: 'sc-hero-text' }, [
       h('h1', { class: 'sc-hero-h' }, [line(['台灣生活用得到的，|都在一個 App 裡。', 'Life in Taiwan, all in one app.'])]),
       h('p', { class: 'sc-hero-sub' }, [line(['公車、天氣、課表、|記帳、單字、比賽，|十個 App 用同一個帳號，|免費，沒有廣告。', 'Buses, weather, classes, money, words, games: ten apps, one account, free and with no ads.'])]),
