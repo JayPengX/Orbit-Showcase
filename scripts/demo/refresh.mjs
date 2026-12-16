@@ -92,13 +92,6 @@ if (night) {
     console.log(`${id}: outside 08:00–22:00 in Taiwan, ${kept ? 'the live copy stays' : 'the committed copy stays'}`);
     if (!kept) delete was[id];
   }
-  if (process.env.GITHUB_REF_NAME === 'demo/orbit-adaptive') {
-    // Keep the night recording rule and the previous data, but use this
-    // branch's app and kit code for the guided demos as well as the main site.
-    execFileSync(process.execPath, [`${here}build.mjs`, '--reuse-walk', ...ids, '--repos', repos], { stdio: 'inherit' });
-    for (const id of ids) was[id] = head(DEMOS[id].repo);
-    was.kit = head('Orbit-Core', 'kit');
-  }
   writeHeads(was);
   process.exit(0);
 }

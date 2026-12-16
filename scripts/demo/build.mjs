@@ -26,10 +26,6 @@ import { DEMOS } from './apps.mjs';
 const args = process.argv.slice(2);
 const r = args.indexOf('--repos');
 const repos = resolve(r < 0 ? new URL('../../..', import.meta.url).pathname : args.splice(r, 2)[1]);
-// Outside recording hours the demo branch can still build its new UI
-// against the last successful walk. The player continues to request live data.
-const reuse = args.includes('--reuse-walk');
-if (reuse) args.splice(args.indexOf('--reuse-walk'), 1);
 const ids = args.length ? args : Object.keys(DEMOS);
 const site = new URL('../../public/demo/', import.meta.url).pathname;
 const TOKEN = 'eyJkIjoiMDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWYifQ.preview';
@@ -66,15 +62,10 @@ writeFileSync(join(site, '_demo', 'kit.files.json'), `${JSON.stringify(walk(join
 
 for (const id of ids) {
   const demo = DEMOS[id];
-  const rec = reuse ? null : JSON.parse(readFileSync(join(repos, '.demo-records', `${id}.json`), 'utf8'));
+  const rec = JSON.parse(readFileSync(join(repos, '.demo-records', `${id}.json`), 'utf8'));
   const from = join(repos, demo.repo, demo.dist || 'public');
   const to = join(site, demo.repo);
-  // Preserve assets loaded by the walk (Words' dictionary, Law's packs).
-  if (reuse && existsSync(to)) {
-    for (const child of readdirSync(to)) {
-      if (child !== 'data') rmSync(join(to, child), { recursive: true, force: true });
-    }
-  } else rmSync(to, { recursive: true, force: true });
+  rmSync(to, { recursive: true, force: true });
   const skip = demo.skip || [];
   cpSync(from, to, { recursive: true, filter: p => !skip.some(s => p.startsWith(join(from, s))) && !/\/sw\.js$/.test(p) });
   // Files the app's deploy builds (not in the repo), from the live site.
@@ -87,8 +78,8 @@ for (const id of ids) {
   const answers = [];
   const items = {};
   const pics = {};
-  const origin = rec && new URL(rec.base).origin;
-  for (const g of rec?.got || []) {
+  const origin = new URL(rec.base).origin;
+  for (const g of rec.got) {
     const body = Buffer.from(g.body, 'base64');
     const type = g.type.split(/[;,]/)[0].trim(); // (some send theirs twice: 'application/json, application/json')
     let url = g.url;
@@ -132,14 +123,11 @@ for (const id of ids) {
     }
   }
   // (liveMap: the map the real app shows, asked of the proxy when the demo opens; shim.js)
-  if (rec) {
-    const data = { at: rec.at, geo: demo.geo, ua: demo.ua, wall: demo.wall, token: TOKEN, stores: demo.stores || [], answers, items, pics, ...(demo.liveMap ? { liveMap: 'https://api.jaypengx.com/transit/showcase-map' } : {}) };
-    writeFileSync(join(site, '_demo', `${id}.js`), `window.__DEMO=${JSON.stringify(data)};\n`);
-  }
+  const data = { at: rec.at, geo: demo.geo, ua: demo.ua, wall: demo.wall, token: TOKEN, stores: demo.stores || [], answers, items, pics, ...(demo.liveMap ? { liveMap: 'https://api.jaypengx.com/transit/showcase-map' } : {}) };
+  writeFileSync(join(site, '_demo', `${id}.js`), `window.__DEMO=${JSON.stringify(data)};\n`);
   // Minified and addressed by content like the real app's deploy, its kit's
   // files listed for modulepreload: the demo opens as fast as the app.
-  const version = rec ? `demo-${rec.at}` : `demo-${execFileSync('git', ['-C', join(repos, demo.repo), 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()}`;
-  await stampApp({ root: to, version, kitDir: kitSrc, kit: { version: kitBuilt.version, files: {} } });
+  await stampApp({ root: to, version: `demo-${rec.at}`, kitDir: kitSrc, kit: { version: kitBuilt.version, files: {} } });
   const index = join(to, 'index.html');
   const html = readFileSync(index, 'utf8');
   // (the page's version and version.json the same, whatever the app's build wrote: never "a newer deploy", never a reload)
@@ -151,7 +139,7 @@ for (const id of ids) {
   // these from the live site, so the demo stays today's, never git's older copy (refresh.mjs).
   const files = [...walk(to).map(f => relative(site, f)), `_demo/${id}.js`, ...new Set(readFileSync(join(site, '_demo', `${id}.js`), 'utf8').match(/_x\/[\w.]+/g) || [])];
   writeFileSync(join(site, '_demo', `${id}.files.json`), `${JSON.stringify(files)}\n`);
-  console.log(reuse ? `${id}: last successful walk, new app code` : `${id}: ${answers.length} answers, ${Object.keys(items).length} proxy reads, ${Object.keys(pics).length} pictures`);
+  console.log(`${id}: ${answers.length} answers, ${Object.keys(items).length} proxy reads, ${Object.keys(pics).length} pictures`);
 }
 
 // Answers no demo uses any more (an earlier recording's) go.
