@@ -2428,7 +2428,6 @@ html.q-tabrail.q-tabrail.q-tabrail {
   text-wrap: pretty;
 }
 .sc-why-apps {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
   display: grid;
   gap: 12px 6px;
   margin: 4px 0;
@@ -3990,4 +3989,23 @@ html.sc-playing .sc-dock {
 }
 @container page (min-width: 341px) and (max-width: 410px) {
   .sc-hero-go .sc-cta, .sc-hero-go .sc-cta2 { padding-inline: 16px; }
+}
+
+/* Adaptive */
+
+.sc-hero-ring { position: relative; }
+.sc-hero-ring .q-orbit-ring::before {
+  content: ""; position: absolute; inset: 12%; border-radius: 50%; pointer-events: none;
+  border: 1px solid color-mix(in srgb,var(--q-indigo) 16%,transparent);
+  background: radial-gradient(circle at 36% 22%,rgb(255 255 255 / .21),transparent 64%);
+  box-shadow: inset 0 1px #fff5, inset 0 -14px 36px color-mix(in srgb,var(--q-indigo) 9%,transparent);
+}
+.sc-hero-ring .sc-ring-hint {
+  display: block; text-align: center; padding: 6px 14px; border-radius: 99px;
+  background: var(--q-glass); box-shadow: var(--q-glass-rim); color: var(--q-label);
+}
+.sc-hero-ring:focus-within .sc-ring-hint { color: var(--q-accent); }
+@media (min-width:960px) and (min-height:680px) {
+  .sc-hero-ring .q-orbit-ring { --r: clamp(150px,14vw,182px); --i: 64px; }
+  .sc-hero-text .sc-hero-sub { max-width: 42ch; }
 }
