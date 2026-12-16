@@ -176,7 +176,7 @@
   /* Arriving: each part rises in as it comes into view. */
   .in { opacity: 0; transform: translateY(16px); transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
   .in.seen { opacity: 1; transform: none; }
-  h1 .ch { display: inline-block; opacity: 0; transform: translateY(0.4em) rotate(6deg); animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--c) * 45ms + 150ms); }
+  h1 .ch { display: inline-block; opacity: 0; transform: translateY(0.4em) rotate(6deg); animation: rise 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--c) * 45ms + 150ms); }
   h1 { background: linear-gradient(100deg, var(--label) 40%, var(--glow) 50%, var(--label) 60%) 0 0 / 300% 100%; -webkit-background-clip: text; background-clip: text; }
   h1.shine { -webkit-text-fill-color: transparent; animation: shine 1.6s ease-in-out forwards; background-position: 100% 0; }
   @keyframes rise { to { opacity: 1; transform: none; } }
@@ -188,6 +188,11 @@
     .in, .in.seen { opacity: 1; transform: none; transition: none; }
     h1 .ch { animation: none; opacity: 1; transform: none; }
     .core, .stars i { animation: none; }
+    h1.shine { animation: none; -webkit-text-fill-color: currentColor; }
+  }
+  :is(h2,section)[id] { scroll-margin-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
     h1.shine { animation: none; -webkit-text-fill-color: currentColor; }
   }
 </style>

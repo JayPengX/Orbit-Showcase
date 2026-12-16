@@ -3965,3 +3965,28 @@ html.sc-playing .sc-dock {
 }
 /* 問 Orbit's points (views/ask.mjs): a fact a row, read whole, never cut at one line. */
 .sc-ask-a div.q-aia-row .q-aia-label { overflow: visible; white-space: normal; }
+
+/* Keep the Orbit mark intact. The orbit pauses while someone aims at it. */
+.sc-hero-text { min-width: 0; }
+.sc-hero-ring { gap: 18px; isolation: isolate; position: relative; }
+.sc-hero-ring::before {
+  content: ""; position: absolute; width: 125%; max-width: 100vw; aspect-ratio: 1;
+  background: radial-gradient(circle, color-mix(in srgb, var(--q-indigo) 16%, transparent), transparent 68%);
+  pointer-events: none; z-index: -1;
+}
+.sc-ring-hint { font: 500 13px/18px var(--q-font); color: var(--q-label-2); }
+.sc-ring-app {
+  position: absolute; inset: 0; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; cursor: pointer; touch-action: manipulation;
+}
+.sc-ring-app::after { content: ""; position: absolute; inset: min(0px, (var(--i) - 44px) / 2); }
+.sc-ring-app:focus-visible { outline: 3px solid var(--q-indigo); outline-offset: 4px; }
+.sc-hero-ring:is(:hover,:focus-within,:active) :is(.q-orbit-ring-spin,.q-orbit-ring-icon) { animation-play-state: paused; }
+@media (prefers-reduced-motion: no-preference) {
+  .sc-ring-app { transition: scale 180ms ease-out; }
+  .sc-ring-app:is(:hover,:focus-visible) { scale: 1.15; }
+  .sc-ring-app:active { scale: .96; }
+}
+@container page (min-width: 341px) and (max-width: 410px) {
+  .sc-hero-go .sc-cta, .sc-hero-go .sc-cta2 { padding-inline: 16px; }
+}

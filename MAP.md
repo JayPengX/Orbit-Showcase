@@ -3,6 +3,8 @@
 Orbit explained for anyone, in what a page does better than a PDF: the structure, the numbers
 and the apps themselves, running.
 Jay's showcase of the Orbit project. Live at https://jaypengx.com/showcase/.
+The hero keeps Orbit’s ring visible. Its ten icons open their guided demos directly, with focus and reduced-motion support.
+
 
 Open to everyone: no Orbit Pass and no Add to Home Screen step. It works on phones and on
 computers, either way up, in Safari and Chrome. The page lays itself out by its own width
