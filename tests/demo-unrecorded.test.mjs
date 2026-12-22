@@ -46,12 +46,13 @@ test('a demo: a file not copied from the live app, an unrecorded read and AI ask
       if (u.endsWith('/law/data/text/1699.json')) return r.fulfill({ json: { text: '押金' } });
       return r.fulfill({ status: 404 });
     });
-    await page.route('https://api.jaypengx.com/showcase/pass', r => r.fulfill({ json: { qt: 'SHOWPASS', e: Date.now() + 1_800_000 } }));
     await page.route('https://api.jaypengx.com/**', r => {
       const u = new URL(r.request().url());
       out.push(`${r.request().method()} ${u.pathname} qt=${u.searchParams.get('qt')}`);
       return r.fulfill({ json: u.pathname === '/ai' ? { out: { line: '明天下午有雨' } } : { live: [] } });
     });
+    // (Registered last, so it answers before the catch-all above: Playwright tries the newest route first.)
+    await page.route('https://api.jaypengx.com/showcase/pass', r => r.fulfill({ json: { qt: 'SHOWPASS', e: Date.now() + 1_800_000 } }));
     await page.goto(`http://127.0.0.1:${srv.address().port}/showcase/demo/Orbit-Law/index.html`);
     const got = await page.evaluate(async () => {
       const api = 'https://api.jaypengx.com';
