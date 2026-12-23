@@ -108,7 +108,7 @@ export const APPS = [
     q: ['來點好聽、不會重複的音樂', 'Something good to hear that never repeats'],
     shots: [
       ['beats/1', ['手機現做的音樂，首首不重複', 'Endless music, made on your phone']],
-      ['beats/2', ['49 種曲風，說想聽什麼就換', '49 styles: say what you want to hear'], 'computer'],
+      ['beats/2', ['16 種曲風，說想聽什麼就換', '16 genres: say what you want to hear'], 'computer'],
       ['beats/3', ['在樂器室，做你自己的節拍', 'Make your own beats in the studio']],
       ['beats/4', ['16 個打擊墊，隨手即興', '16 pads to jam on']],
       ['beats/5', ['喜歡就收藏，首首都有封面', 'Keep favorites, each with its own cover'], 'tablet'],
