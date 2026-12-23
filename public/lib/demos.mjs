@@ -28,7 +28,7 @@ export const TOURS = {
     { tap: '.nw-card', say: ['點一則：各家怎麼報同一件事', 'Tap one: how each outlet tells it'] },
     { tap: 'dialog[open] .q-close', say: ['關掉', 'Close it'] },
     { tap: '#tab-outlets', say: ['每家媒體偏哪邊', 'Where each outlet leans'] },
-    { tap: '.nw-chip', say: ['點一家，看為什麼', 'Tap one to see why'] }
+    { tap: '.nw-place-tiles .q-tcard', say: ['點一家，看為什麼', 'Tap one to see why'] }
   ],
   law: [
     { tap: '.nv-topic', wait: 2500, say: ['依生活的事找：勞動', 'Find by topic: work'] },

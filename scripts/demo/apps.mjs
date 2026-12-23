@@ -24,18 +24,18 @@ export const DEMOS = {
     { tap: '#tab-places' }, { tap: '#tab-now' }
   ] },
   money: { app: 'money', repo: 'Orbit-Money', clock: 'now', geo: [25.034, 121.565], payload: 'scripts/demo/money-books.mjs', tour: steps('money'), explore: [
-    { tap: '#tab-more' }, { tap: '#tab-cal' }, { tap: '.mn-row' }
+    { tap: '#tab-tools' }, { tap: '#tab-cal' }, { tap: '.mn-row' }
   ] },
-  words: { app: 'words', repo: 'Orbit-Words', clock: 'now', geo: [25.034, 121.565], skip: ['data'], keep: ['fare', 'hit', 'how', 'military'].map(w => `data/audio/${w}.mp3`), tour: steps('words'), explore: [{ tap: '#tab-review' }, { tap: '#tab-today' }, { tap: '.wotd' }] },
+  words: { app: 'words', repo: 'Orbit-Words', clock: 'now', geo: [25.034, 121.565], skip: ['data'], keep: ['fare', 'hit', 'how', 'military'].map(w => `data/audio/${w}.mp3`), tour: steps('words'), explore: [{ tap: '#tab-list' }, { tap: '#tab-today' }, { tap: '.wotd' }] },
   sports: { app: 'sports', repo: 'Orbit-Sports', clock: 'now', geo: [25.034, 121.565], tour: steps('sports'), explore: [], settle: 9000,
     built: { 'nba-elta.json': 'https://orbit.jaypengx.com/sports/nba-elta.json' },
     // No betting anywhere in the showcase (Jay): the win chance cards come from betting prices, so they stay hidden.
     css: '.q-card:has(.wp){display:none!important}' },
-  securities: { app: 'securities', repo: 'Orbit-Securities', clock: 'now', geo: [25.034, 121.565], tour: steps('securities'), explore: [{ tap: '.q-close' }, { tap: '.q-tab[data-tab="history"]' }, { tap: '[data-action="hview"][data-view="orders"]' }, { tap: '.q-tab[data-tab="markets"]' }, { tap: '.q-tab[data-tab="fx"]' }, { tap: '.q-tab[data-tab="home"]' }, { tap: '[data-action="go-product"][data-id="tw"]' }], settle: 9000 },
+  securities: { app: 'securities', repo: 'Orbit-Securities', clock: 'now', geo: [25.034, 121.565], tour: steps('securities'), explore: [{ tap: '.q-close' }, { tap: '.q-tab[data-tab="history"]' }, { tap: '[data-action="hview"][data-view="orders"]' }, { tap: '.q-tab[data-tab="markets"]' }, { tap: '.q-tab[data-tab="portfolio"]' }, { tap: '.q-tab[data-tab="home"]' }, { tap: '[data-action="go-product"][data-id="tw"]' }], settle: 9000 },
   class: { app: 'orbit', repo: 'Orbit-Class', dist: 'dist', ua: IPHONE, wall: true, clock: '2026-10-28T09:20:00+08:00', geo: [25.034, 121.565], stores: [['classFocusData', JSON.stringify(timetable)]], tour: steps('class'), explore: [] },
   beats: { app: 'beats', repo: 'Orbit-Beats', clock: 'now', geo: [25.034, 121.565], tour: steps('beats'), explore: [] },
   // Today's real laws, rulings and bills (the live site's data, as recorded); 問法律 needs a Pass, so it stays out.
-  law: { app: 'law', repo: 'Orbit-Law', clock: 'now', geo: [25.034, 121.565], tour: steps('law'), explore: [{ tap: '#tab-rulings', wait: 4000 }, { tap: '#tab-laws', wait: 3000 }, { tap: '#tab-home', wait: 2000 }], settle: 8000 },
+  law: { app: 'law', repo: 'Orbit-Law', clock: 'now', geo: [25.034, 121.565], tour: steps('law'), explore: [{ tap: '#tab-laws', wait: 3000 }, { tap: '.lw-side [data-id="rulings"]', wait: 4000 }, { tap: '#tab-home', wait: 2000 }], settle: 8000 },
   // Today's real buses, trains and bikes (--live), on Google's map in the showcase like the real app (liveMap).
   transit: { app: 'transit', repo: 'Orbit-Transit', clock: 'now', geo: [24.8016, 120.9716], serve: ['--live'], liveMap: true, tour: steps('transit'), explore: [], settle: 9000 },
   // Today's real stories (the live builder's), as recorded; the outlets' pictures stay theirs (linked, never copied).
