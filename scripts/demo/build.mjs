@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { DEMOS } from './apps.mjs';
+import { offDomain } from './off-domain.mjs';
 
 const args = process.argv.slice(2);
 const r = args.indexOf('--repos');
@@ -40,10 +41,7 @@ cpSync(join(repos, 'Orbit-Core/kit'), kitSrc, { recursive: true, filter: p => !/
 // The demos run on the proxy's own addresses (workers.dev, as recorded), wherever the
 // showcase is served: the page counts as off the domain.
 const domain = join(kitSrc, 'domain.mjs');
-const domainSrc = readFileSync(domain, 'utf8');
-const offDomain = domainSrc.replace('const here = homes(DOMAIN, globalThis.location?.hostname);', "const here = homes(DOMAIN, 'demo.invalid');");
-if (offDomain === domainSrc) throw new Error('kit/domain.mjs changed: the demos need its `here` taken off the domain');
-writeFileSync(domain, offDomain);
+writeFileSync(domain, offDomain(readFileSync(domain, 'utf8')));
 rmSync(join(site, 'Orbit-Core'), { recursive: true, force: true });
 const stamp = (() => {
   try {
