@@ -158,7 +158,7 @@ export const STORIES = [
     short: ['法律', 'Law'],
     steps: [
       ['phone', ['你問：「房東不還押金怎麼辦？」AI 只在你按下送出才會跑。', 'You ask: “My landlord won’t return my deposit.” The AI runs only when you tap send.']],
-      ['gate', ['確認 Pass；每人每天最多 30 次，費用不會失控。', 'Your Pass is checked; 30 questions a day each keeps costs in hand.']],
+      ['gate', ['確認 Pass；每問一次用掉你的 AI 點數，費用不會失控。', 'Your Pass is checked; each question uses your AI points, which keeps costs in hand.']],
       ['kv', ['一樣的問題、一樣版本的法律，答過就直接用。', 'The same question on the same version of the law reuses its answer.']],
       ['app', ['從 Orbit Law 自己的資料找出最多 14 條相關條文，加上類似的判決、條文交給主管機關定的辦法、議員和代表的質詢。', 'Up to 14 relevant articles are found in Orbit Law’s own data, with similar rulings, the regulations an article leaves details to, and councillors’ questions.']],
       ['relay', ['經過台灣的中繼站去問 AI。', 'The question goes through the Taiwan relay to the AI.']],

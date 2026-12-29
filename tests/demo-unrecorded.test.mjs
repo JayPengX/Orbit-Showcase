@@ -61,7 +61,7 @@ test('a demo: a file not copied from the live app, an unrecorded read and AI ask
         kept: await fetch('./data/kept.json').then(j),
         text: await fetch('./data/text/1699.json').then(j),
         live: await fetch(`${api}/law-live`).then(r => r.status),
-        ai: await fetch(`${api}/ai?v=1&qt=made-up`, { method: 'POST', body: '{"feature":"weather-ask"}' }).then(j),
+        ai: await fetch(`${api}/ai?v=1&qt=made-up`, { method: 'POST', body: '{"feature":"words-check"}' }).then(j),
         write: await fetch(`${api}/eco?app=law`, { method: 'POST', body: '{"op":"write"}' }).then(r => r.status)
       };
     });

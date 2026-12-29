@@ -23,10 +23,10 @@ const apps = n('apps', 'grid', ['十個 App', 'Ten apps'], ['你手上真正會�
   ]
 });
 
-const ai = n('ai', 'ai', ['Orbit AI', 'Orbit AI'], ['九個 App 聽得懂你的話，但先讓程式做', 'Nine apps take plain words, code first'], {
+const ai = n('ai', 'ai', ['Orbit AI', 'Orbit AI'], ['只放在真的幫得上忙的地方，程式能做的先做', 'Only where it truly helps, code first'], {
   p: ['很多 App 加 AI 只是多一個聊天框：答案是一大段字，還常常編造。', 'Many apps bolt on a chat box: answers in paragraphs, often made up.'],
   i: ['程式讀得懂、算得出來的就由程式做；AI 只拿到程式先整理好的一小份事實，寫一句話、挑出要畫哪幾張表。AI 可以算出占多少、加起來多少、差多少、平均多少，但每個數字程式都會再算一次，對不上就不給。答案一定畫成圖：隊徽、大頭照、分類圖示、長條；等待時先畫出答案的形狀。凡是聰明的地方都標 Orbit AI 的記號。', 'What code can read or add up, code does; AI gets only a small digest of facts that code picked, writes one line and picks which tables to draw. AI may work out a share, a total, a gap or an average, but code works out every such number again and drops an answer that doesn’t match. Answers are always drawn: logos, faces, category tiles, bars; while waiting, the answer’s shape shimmers. Every smart thing carries the Orbit AI mark.'],
-  r: ['九個 App 都能用說的（News 完全不用 AI），答案一眼看懂，每個數字都是 App 自己讀到或程式驗算過的。', 'Nine apps take plain words (News uses no AI at all), answers read at a glance, and every number is one the app read or code checked.'],
+  r: ['只留下幫得上忙的 AI（只是重複畫面上已經有的，都拿掉了），答案一眼看懂，每個數字都是 App 自己讀到或程式驗算過的。', 'Only AI that helps is kept (what only repeated the screen is gone), answers read at a glance, and every number is one the app read or code checked.'],
   kids: [
     n('ai-door', 'chat', ['一個 AI 門口', 'One AI door'], ['每個功能有固定的題目和上限', 'Each feature a fixed prompt and a cap'], {
       p: ['如果手機自己送題目給 AI，任何人都能拿我們的 AI 免費用，費用也可能失控。', 'If phones sent their own prompts, anyone could use our AI for free, and the bill could run away.'],

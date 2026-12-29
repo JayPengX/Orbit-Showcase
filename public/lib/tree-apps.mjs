@@ -15,13 +15,6 @@ const sports = n('sports', 'ball', ['Orbit Sports', 'Orbit Sports'], ['在台灣
   i: ['以台灣看得到的聯賽為主：愛爾達、Apple TV，還有 TPBL 每一場的 YouTube 直播；西甲和 NFL 台灣沒有轉播，一樣有比分、排名和賽程。比分、排名、轉播台放在同一個地方，還幫你排好今晚要看哪幾場；「轉播」列出每天在台灣播的比賽，今天打完的附上比分，點一下就打開播的地方（還沒開始的開節目表）。', 'Built around what you can watch in Taiwan: ELTA, Apple TV, and every TPBL game live on YouTube; LaLiga and the NFL, not shown here, still get scores, tables and games. Scores, tables and channels in one place, plus a plan for tonight; On TV lists each day’s games shown in Taiwan, today’s finished ones with their scores, and a tap opens where it’s on (its timetable for a game still to come).'],
   r: ['打開就知道現在有什麼好看、在哪一台。', 'Open it and you know what’s worth watching and where.'],
   kids: [
-    n('sports-ai', 'ai', ['問比賽', 'Ask about your teams'], ['AI 從 App 讀到的表裡挑', 'AI picks from the tables the app read'], {
-      p: ['想知道「湖人排第幾」「這週有誰比賽」，要自己翻好幾頁。', 'To know where the Lakers stand or who plays this week, you flipped through several pages.'],
-      i: ['在「追蹤」問一句，手機先把讀到的東西排成幾張表（你的球隊排第幾、上一場和下一場、追蹤聯賽的排名、今天的比賽），AI 只挑哪幾張回答、寫一句話；要算勝場差、占多少，AI 可以算，但每個數字程式都會再算一次。說「追蹤湖人」這種話，程式自己讀懂，不用 AI。', 'Ask on Following: the phone lays out what it read as a few tables (your teams’ places, last and next games, followed leagues’ tables, today’s games), and AI only picks which answer and writes one line; it may work out a gap or a share, but code works out every such number again. Saying “follow the Lakers” is read by code, no AI.'],
-      r: ['答案畫成有隊徽的列，點了就打開那隊或那場；比賽頁本身不放 AI。', 'Answers are rows with each team’s logo, each opening the team or game; game pages themselves carry no AI.'],
-      tech: ['/ai 的 sports-ask；Orbit-Core ai-util.js 的 numbersWorked 驗算每個數字；kit aiAnswer 把答案畫成列；lib/ask.mjs askTables。', '/ai’s sports-ask; Orbit-Core ai-util.js numbersWorked checks every number; the kit’s aiAnswer draws the rows; lib/ask.mjs askTables.'],
-      links: ['ai']
-    }),
     n('sports-own', 'spark', ['比原始資料更快、更準', 'Better than the raw feed'], ['我們自己算的部分', 'What we work out ourselves'], {
       kids: [
         n('sports-table', 'trophy', ['排名自己算', 'Tables counted ourselves'], ['比賽一結束，排名就變', 'The table moves the moment a game ends'], {
@@ -150,13 +143,6 @@ const transit = n('transit', 'bus', ['Orbit Transit', 'Orbit Transit'], ['全台
   i: ['照一個人真正的移動方式來規劃和排名，再用即時資料一路導航。', 'Plan and rank the way a person really travels, then navigate with live data all the way.'],
   r: ['第一個推薦就是你會選的那條。', 'The first suggestion is the one you’d pick.'],
   kids: [
-    n('transit-ai', 'ai', ['用說的查路線', 'Just say where you’re going'], ['用一句話查路線、這班為什麼慢', 'Say it to plan, why a train is late'], {
-      p: ['規劃路線要一格一格選起點、終點和時間。', 'Planning meant picking start, end and time field by field.'],
-      i: ['說一句「明天早上八點從新竹車站到台北101」，簡單的由程式讀，有時間的交給 AI 讀成起點、終點和時間，先給你看懂了什麼再查；台鐵誤點時點「晚 N 分」看它現在在哪、什麼時候到你這站。', 'Say “tomorrow 8am from Hsinchu Station to Taipei 101”: plain phrases read by code, a time read by AI into from, to and when, shown as understood before searching; a late train’s “N min late” opens where it is now and when it reaches you.'],
-      r: ['少打很多字，下雨天不會被叫去騎車。', 'Far less typing, and no bike ride into the rain.'],
-      tech: ['/ai 的 transit-say（只讀成 from、to、時間）；手機上的家族筆記 weather.rain；lib/rain.mjs。', '/ai’s transit-say (only from, to and time); the phone’s family notebook weather.rain; lib/rain.mjs.'],
-      links: ['ai', 'ai-family']
-    }),
     n('transit-own', 'spark', ['比原始資料更快、更準', 'Better than the raw feed'], ['我們自己算的部分', 'What we work out ourselves'], {
       kids: [
         n('transit-rank', 'target', ['像人一樣排名', 'Ranked like a person would'], ['分鐘加上「麻煩成本」', 'Minutes plus a cost of bother'], {
@@ -274,12 +260,11 @@ const weather = n('weather', 'cloud', ['Orbit Weather', 'Orbit Weather'], ['一�
   i: ['把好幾個來源混成一個答案，再學會哪個來源在哪裡比較準。', 'Blend several sources into one answer, and learn which is right where.'],
   r: ['一個數字，不用自己比對。', 'One number, nothing to compare yourself.'],
   kids: [
-    n('weather-ask', 'ai', ['問天氣', 'Just ask the weather'], ['程式從預報回答', 'Answered by code from the forecast'], {
+    n('weather-ask', 'search', ['問天氣', 'Just ask the weather'], ['程式從預報回答', 'Answered by code from the forecast'], {
       p: ['想知道「明天竹北會下雨嗎」，要自己找地點、找日期、讀一整排數字。', 'To know “will it rain in Zhubei tomorrow” you had to find the place, the day, and read a row of numbers.'],
-      i: ['在搜尋框直接問，程式找出地點和日期，從預報畫出那天的天空、一句結論、高低溫和降雨機率；只有程式找不到的地名才問 AI 在哪。雷達追蹤的陣雨變成天空卡片上的一塊，說幾點、哪裡會下。', 'Ask in the search box: code finds the place and day and draws that day’s sky, a verdict, low–high and rain chance from the forecast; only a place code can’t find goes to AI. A shower the radar tracks becomes a panel on the sky card saying when and where.'],
+      i: ['在搜尋框直接問，程式找出地點和日期，從預報畫出那天的天空、一句結論、高低溫和降雨機率；雷達追蹤的陣雨變成天空卡片上的一塊，說幾點、哪裡會下。', 'Ask in the search box: code finds the place and day and draws that day’s sky, a verdict, low–high and rain chance from the forecast. A shower the radar tracks becomes a panel on the sky card saying when and where.'],
       r: ['一句話問，一眼看到答案。', 'Ask in a sentence, see the answer at a glance.'],
-      tech: ['lib/ask.mjs；/ai 的 weather-ask 只回答地點；Orbit-Core weather-radar.js 追蹤氣象署雷達回波。', 'lib/ask.mjs; /ai’s weather-ask answers only a place; Orbit-Core weather-radar.js tracks CWA’s radar echoes.'],
-      links: ['ai']
+      tech: ['lib/ask.mjs；Orbit-Core weather-radar.js 追蹤氣象署雷達回波。', 'lib/ask.mjs; Orbit-Core weather-radar.js tracks CWA’s radar echoes.']
     }),
     n('weather-own', 'spark', ['比原始資料更準', 'Better than the raw feed'], ['我們自己算的部分', 'What we work out ourselves'], {
       kids: [
@@ -343,11 +328,11 @@ const classApp = n('class', 'school', ['Orbit Class', 'Orbit Class'], ['現在�
   i: ['每秒照時鐘重算現在第幾節，一張卡片回答「今天還剩什麼」。', 'Work out the period from the clock every second; one card answers “what’s left today”.'],
   r: ['打開就知道現在、下一節、幾點放學。', 'Open it to see now, next and when school’s out.'],
   kids: [
-    n('class-more', 'ai', ['學校公告、待辦和問課表', 'School news, to-dos, ask your timetable'], ['和課表放在一起', 'Kept with the timetable'], {
+    n('class-more', 'list', ['學校公告和待辦', 'School news and to-dos'], ['和課表放在一起', 'Kept with the timetable'], {
       p: ['學校網站的公告一大堆，真正跟你有關的很難找；作業和要帶的東西也要另外記。', 'A school site’s notices are endless and the ones that matter are hard to find; homework and things to bring were kept somewhere else.'],
-      i: ['學校公告每小時讀學校自己的網站，分成考試、升學、活動、獎助，「跟你有關」放最前面，轉知的另放，有新的、跟你有關的會發通知；待辦自己打進去，作業、考試、要帶的東西跟課表放一起；「問我的課表」在課表編輯器裡直接問；上課前一鍵打開到學校的路線，下課提醒背五個單字。', 'School news reads the school’s own site every hour, sorted into exams, admissions, events and awards, what concerns you first and notices passed on kept apart, a notice sent when something new concerns you; to-dos are typed in, homework, tests and things to bring beside the timetable; ask your timetable in its editor; before class, one tap opens the trip to school, and a break offers five words to review.'],
+      i: ['學校公告每小時讀學校自己的網站，分成考試、升學、活動、獎助，「跟你有關」放最前面，轉知的另放，有新的、跟你有關的會發通知；待辦自己打進去，作業、考試、要帶的東西跟課表放一起；上課前一鍵打開到學校的路線，下課提醒背五個單字。', 'School news reads the school’s own site every hour, sorted into exams, admissions, events and awards, what concerns you first and notices passed on kept apart, a notice sent when something new concerns you; to-dos are typed in, homework, tests and things to bring beside the timetable; before class, one tap opens the trip to school, and a break offers five words to review.'],
       r: ['每天要看的東西都在一個 App 裡。', 'What you check every school day, in one app.'],
-      tech: ['Orbit-Core class-news.js（R2，45 天）；/ai 的 class-ask；src/todos.js；家族筆記把下兩週的課告訴其他 App。', 'Orbit-Core class-news.js (R2, 45 days); /ai’s class-ask; src/todos.js; the family notebook tells the other apps the next two weeks of classes.'],
+      tech: ['Orbit-Core class-news.js（R2，45 天）；src/todos.js；家族筆記把下兩週的課告訴其他 App。', 'Orbit-Core class-news.js (R2, 45 days); src/todos.js; the family notebook tells the other apps the next two weeks of classes.'],
       links: ['ai', 'ai-family']
     }),
     n('class-own', 'spark', ['自己算的部分', 'What it works out'], ['規則都在一個地方', 'Every rule in one place'], {
@@ -446,13 +431,6 @@ const beats = n('beats', 'play', ['Orbit Beats', 'Orbit Beats'], ['永不停的�
   i: ['手機自己作曲：和弦、旋律、鼓、編曲、混音全部在手機上算出來，聲音不會上傳。', 'The phone composes: chords, melodies, drums, arrangement and mix, all worked out on the phone, nothing uploaded.'],
   r: ['按一下就有一首首不重複的歌。', 'One tap, and songs that never repeat.'],
   kids: [
-    n('beats-say', 'ai', ['用說的選電台', 'Say what to play'], ['程式先聽懂', 'Code understands first'], {
-      p: ['想聽「讀書用的 lo-fi」，要自己在一堆類型裡找。', 'For “lo-fi to study” you had to dig through genres.'],
-      i: ['說想聽什麼，程式把它讀成律動、場景和速度，馬上換成那種歌；程式讀不懂的字才問 AI，AI 只回答律動和速度，從不碰聲音。別的 App 開始出聲，Beats 就停下，不會自己再開。自己做的歌透過 Pass 同步到每支手機。', 'Say what you’d like; code reads it into grooves, a scene and a tempo and the radio switches at once; only words code can’t place go to AI, which answers grooves and a tempo, never sound. When another app starts sound, Beats stops and never restarts itself. Songs you make sync to every phone through the Pass.'],
-      r: ['說一句就換歌，也不會跟別的聲音搶。', 'One sentence changes the music, and it never fights other sound.'],
-      tech: ['lib/say.mjs；/ai 的 beats-say；歌曲以配方（每首約 300 bytes）存在 Pass。', 'lib/say.mjs; /ai’s beats-say; songs kept on the Pass as recipes (about 300 bytes each).'],
-      links: ['ai']
-    }),
     n('beats-radio', 'live', ['無限電台', 'An endless radio'], ['每首歌都是新寫的', 'Every song freshly written'], {
       p: ['自動產生的音樂聽幾首就膩。', 'Generated music gets boring fast.'],
       i: ['每首歌有自己的樂團、調性、和弦和曲式（前奏、主歌、副歌、橋段）；下一首規定換曲風、換調、速度差 15 BPM 以上；最近六首不重複同一種律動。', 'Each song has its own band, key, chords and form (intro, verse, hook, bridge); the next must change groove family, key and tempo by 15 BPM or more; no groove repeats within six.'],
@@ -522,7 +500,7 @@ const law = n('law', 'shield', ['Orbit Law', 'Orbit Law'], ['法規、裁判、�
       p: ['一般 AI 回答法律問題會亂編條文。', 'A general AI makes up articles.'],
       i: ['先在 App 自己的資料裡找出最多 14 條相關條文，加上類似判決、釋字、行政規則、最新公告；AI 只能用這些回答，每一點的引用都被檢查過，還要判斷誰可能有理、罰則和下一步。拍下合約一起問，它會逐條幫你看。', 'First find up to 14 articles in the app’s own data, plus similar rulings, constitutional interpretations, agency rules and notices; the AI may answer only from these, every cite is checked, and it must judge who is likely right, penalties and next steps. Attach a photo of a contract and it goes through it clause by clause.'],
       r: ['每一點都能點開原文。', 'Every point opens its source.'],
-      tech: ['Orbit-Core law-chat.js（計畫用 Flash-Lite，回答用 Claude Sonnet，忙的時候換 GPT 同級的模型；五個模型用十個真實問題盲測後選的）、law-ground.js、law-more.js、law-local.js（議會和代表會）；條文交給主管機關定的，也跟去找那個辦法；記得前 8 題；每人每天 30 次；只有點了才問。', 'Orbit-Core law-chat.js (plan on Flash-Lite, answered by Claude Sonnet, a GPT model of its class when busy; picked by a blind test of five models on ten real questions), law-ground.js, law-more.js, law-local.js (councils and township councils); an article that leaves the details to a regulation is followed to it; remembers 8 questions back; 30 a day a Pass; only on a tap.'],
+      tech: ['Orbit-Core law-chat.js（計畫用 Flash-Lite，回答用 Claude Sonnet，忙的時候換 GPT 同級的模型；五個模型用十個真實問題盲測後選的）、law-ground.js、law-more.js、law-local.js（議會和代表會）；條文交給主管機關定的，也跟去找那個辦法；記得前 8 題；每問一次用掉點數；只有點了才問。', 'Orbit-Core law-chat.js (plan on Flash-Lite, answered by Claude Sonnet, a GPT model of its class when busy; picked by a blind test of five models on ten real questions), law-ground.js, law-more.js, law-local.js (councils and township councils); an article that leaves the details to a regulation is followed to it; remembers 8 questions back; each ask uses points; only on a tap.'],
       links: ['cloud-relay', 'cheap-caps']
     }),
     n('law-live', 'tv', ['立法院直播', 'The legislature live'], ['真的在播才說直播中', 'Live only when it really is'], {
@@ -627,7 +605,7 @@ const money = n('money', 'wallet', ['Orbit Money', 'Orbit Money'], ['記自己�
       p: ['只會讀發票的功能太窄：收據、帳單、App 截圖、轉帳通知、價目牌都還是要手打。', 'A tool that only read invoices was too narrow: receipts, bills, app screenshots, transfer notices and price tags still had to be typed.'],
       i: ['紙本電子發票的 QR code 先在手機上直接讀（不用 AI），店名查經濟部的登記；其他任何東西，AI 讀出金額、日期、店名、品項、分類和付款方式（只用你自己的分類和付款方式），變成一筆填好的帳，存之前先看一眼；已經記過一樣的（同金額、一天內），會問要不要合併，不會記兩次。', 'A paper e-invoice’s QR codes are read on the phone itself first (no AI), the store named from the company register; anything else, AI reads the amount, day, store, items, category and way to pay (only from your own lists) into a filled-in entry to check before saving; one already logged (same amount, within a day) is offered to merge, never added twice.'],
       r: ['一張照片就是一筆帳，原本的發票掃描、對獎和載具匯入都拿掉了。', 'One photo, one entry; the old invoice scanning, prize checking and carrier import are gone.'],
-      tech: ['views/photo.mjs；代理的 /money-read 用 Gemini Flash-Lite 讀圖並檢查（真的日期、整數金額、分類只能從清單裡選），每個 Pass 一天 30 次。', 'views/photo.mjs; the proxy’s /money-read reads the picture with Gemini Flash-Lite and checks it (real days, whole totals, categories only from the list), 30 a day a Pass.']
+      tech: ['views/photo.mjs；代理的 /money-read 用 Gemini Flash-Lite 讀圖並檢查（真的日期、整數金額、分類只能從清單裡選），每次用掉點數。', 'views/photo.mjs; the proxy’s /money-read reads the picture with Gemini Flash-Lite and checks it (real days, whole totals, categories only from the list), each for a few points.']
     }),
     n('money-calls', 'pencil', ['Jay 的決定', 'Jay’s calls'], ['真的錢不能亂編', 'Real money is never invented'], {
       tech: ['從不自己生出帳目、餘額或分類；一組十五大類給所有人，不再先選「學生／上班族／家庭」；每個預設分類都能刪、能改名、能加回來；帳戶有現金、銀行、信用卡、儲值卡、電子支付。', 'Never invents entries, balances or categories; one set of fifteen categories for everyone, no more picking student, office worker or family first; every default can be deleted, renamed and added back; accounts are cash, bank, credit card, stored-value card and e-payment.']

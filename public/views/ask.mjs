@@ -14,7 +14,7 @@
 // never asked again; no pass, the day's answers spent, offline: the tree's
 // cards that share the question's words (lib/ask.mjs), as they are.
 import { aiBar, aiAnswer, aiAnswerWait } from '#kit/ai.mjs';
-import { sheet } from '#kit/ui.mjs';
+import * as kitUI from '#kit/ui.mjs';
 import { h, t, ico, en } from '../shell.mjs';
 import { askCards } from '../lib/ask.mjs';
 import { NODES } from '../lib/tree.mjs';
@@ -177,19 +177,23 @@ export function openAsk(q = '') {
     bar.clear();
     bar.busy(true);
     drawChips();
-    requestAnimationFrame(() => x.box.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    log?.asked(x.box);
     await x.done;
+    log?.answered();
     bar.busy(false);
   }
   hello.hidden = thread.length > 0;
   drawChips();
-  open = sheet({
+  const foot = h('div', { class: 'q-sheet-foot sc-ask-foot' }, [bar]);
+  // (As small as its words until the first question, then full: never a tall empty sheet, Jay 12-29. An older kit: full from the start.)
+  const log = kitUI.chatLog?.(list, { foot });
+  open = kitUI.sheet({
     title: t(['問 Orbit', 'Ask Orbit']),
     lead: h('span', { class: 'sc-ask-mark', 'aria-hidden': 'true' }, [ico('ai')]),
     body: [h('div', { class: 'sc-ask-body' }, [hello, list, chips])],
-    foot: h('div', { class: 'q-sheet-foot sc-ask-foot' }, [bar]),
+    foot,
     cls: 'sc-asksheet',
-    detent: 'large',
+    detent: log && !thread.length ? '' : 'large',
     closeLabel: t(['關閉', 'Close']),
     onClose: () => {
       open = null;

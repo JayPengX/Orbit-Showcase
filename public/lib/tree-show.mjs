@@ -34,29 +34,20 @@ const S = {
   'ai-backup': {
     flow: [['ai', ['一家忙', 'One maker busy']], ['swap', ['同等級的另一家', 'Its class at another']], ['check', ['照樣回答', 'Still answers']]]
   },
-  'sports-ai': {
-    flow: [['chat', ['湖人排第幾', 'Where are the Lakers?']], ['list', ['手機排好表', 'The phone lays out tables']], ['ai', ['AI 挑表、寫一句', 'AI picks, writes a line']], ['check', ['數字程式再算', 'Code rechecks numbers']]]
-  },
-  'transit-ai': {
-    flow: [['chat', ['明天八點到台北101', '8am tomorrow to Taipei 101']], ['ai', ['讀成起點、終點、時間', 'Read into from, to, when']], ['map', ['看路線', 'The routes']]]
-  },
   'weather-ask': {
     flow: [['chat', ['明天竹北會下雨嗎', 'Rain in 竹北 tomorrow?']], ['cloud', ['程式讀預報', 'Code reads the forecast']], ['sun', ['畫出那天', 'That day, drawn']]]
   },
   'class-more': {
-    tags: [['bell', ['學校公告', 'School news']], ['check', ['待辦', 'To-dos']], ['ai', ['問我的課表', 'Ask your timetable']], ['bus', ['上學路線', 'The trip to school']], ['book', ['下課背五個字', 'Five words at the break']]]
+    tags: [['bell', ['學校公告', 'School news']], ['check', ['待辦', 'To-dos']], ['bus', ['上學路線', 'The trip to school']], ['book', ['下課背五個字', 'Five words at the break']]]
   },
   'words-ai': {
     tags: [['chat', ['用新字聊天', 'Chat with new words']], ['camera', ['拍照找單字', 'Words from a photo']], ['pencil', ['用它造句', 'Make a sentence']]]
-  },
-  'beats-say': {
-    flow: [['chat', ['讀書用的 lo-fi', 'lo-fi to study']], ['list', ['程式讀成律動和速度', 'Code reads grooves, tempo']], ['play', ['馬上換歌', 'The radio switches']]]
   },
   'sec-ai': {
     flow: [['chat', ['用 5 萬買台積電零股', '50,000 of TSMC odd lots']], ['list', ['程式算股數', 'Code counts shares']], ['check', ['填好的單，你確認', 'A filled ticket to confirm']]]
   },
   'money-ai': {
-    flow: [['chat', ['這個月吃飯花多少', 'Food this month?']], ['chart', ['手機加總', 'The phone adds up']], ['ai', ['AI 挑表、寫一句', 'AI picks, writes a line']], ['check', ['數字程式再算', 'Code rechecks numbers']]]
+    flow: [['chat', ['午餐 120、飲料 65', 'lunch 120, a drink 65']], ['list', ['手機讀成兩筆', 'The phone reads two entries']], ['check', ['你看過再存', 'You check, then save']]]
   },
   'news-more': {
     tags: [['star', ['今天五則', 'Today’s five']], ['user', ['你關心的', 'What you follow']], ['history', ['沒看過的先看', 'Unseen first']], ['book', ['提到的法案', 'The bills named']]]
@@ -240,7 +231,7 @@ const S = {
   'law-ai': {
     // (Measured: 9.5–11.9 s a question before 2026-10-30, nothing shown until done; the first words 3.4–4.3 s after, streamed, on Sonnet 11-11.)
     pairs: [[['以前 10–12 秒才看到回答', 'Once 10–12 s before any answer'], ['3–4 秒就開始出現', 'Now it starts in 3–4 s']]],
-    nums: [['30', ['每人每天能問的次數', 'asks a person a day']], ['14', ['每次最多引用的條文', 'articles at most a chat']]]
+    nums: [['14', ['每次最多引用的條文', 'articles at most a chat']]]
   },
 
   // ---- Securities ----
