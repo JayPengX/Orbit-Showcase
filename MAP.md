@@ -67,9 +67,8 @@ Jay 12-08: "jaypengx.com is my site and everything I got, Orbit is the branding 
 opening its own, and the Orbit Pass), then the tools beside Orbit (大學選系), then how it was made (the
 numbers read live from `/showcase/data/stats.json`, the showcase, GitHub, hello@). The icons are
 Orbit-Core's (`/Orbit-Core/brand/`, same site); everything else is in the file
-(`tests/narrow.test.mjs`: it fits at 320). 大學選系 (the Apply-116 repo, not an Orbit app) is put at https://jaypengx.com/apply/
-by the deploy, from its main (`.github/workflows/deploy.yml`; the hourly look, day and night, deploys again when its
-main moves on: `scripts/demo/stale.mjs`).
+(`tests/narrow.test.mjs`: it fits at 320). 大學選系 (the Apply repo, not an Orbit app) is at https://jaypengx.com/apply/
+by a publish of its own (Orbit-Core `apply-site.yml`), started by its push: nothing here deploys it.
 
 The views are `public/views/*.mjs`; `public/shell.mjs` holds what they share (language, icons, app titles, screenshot addresses, a card's problem → idea → result). The look is the kit's
 (`Orbit-Core/kit`), with the showcase's own `public/showcase.css`.
